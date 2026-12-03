@@ -14,6 +14,7 @@ function matchesGivens(givens,values){return /^[0-9]{81}$/.test(givens)&&values.
 const api={dailyId,chooseId,matchesGivens,levels,levelProgress};root.SudokuLibrary=api;if(typeof module!=='undefined')module.exports=api;
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),dialog=$('library-dialog'),levelSelect=$('library-level'),status=$('library-status'),start=$('library-start'),daily=$('library-daily');
+const quickStart=$('new-sudoku'),openPicker=$('open-library');
 const notesPreference=$('library-notes');let autoNotes=notesPreference.checked;
 try{const savedNotes=localStorage.getItem('sudoku-library-notes');if(savedNotes!==null)autoNotes=savedNotes==='true';notesPreference.checked=autoNotes;}catch{}
 api.setAutoNotes=value=>{if(typeof value!=='boolean')return false;autoNotes=value;notesPreference.checked=value;let saved=true;try{localStorage.setItem('sudoku-library-notes',String(value));}catch{saved=false;}if(typeof root.Event==='function')document.dispatchEvent?.(new root.Event('sudoku-library-notes-change'));return saved;};
@@ -41,14 +42,91 @@ function countLabel(){if(!manifest)return;const progress=levelProgress(manifest.
 async function json(file){const response=await fetch(new URL('puzzles/'+file,document.baseURI));if(!response.ok)throw Error('library-fetch');return response.json();}
 function getManifest(){if(!manifestPromise)manifestPromise=json(preview?'technique-levels.json':'manifest.json').then(data=>{if(data.format!==1||!pickerLevels.every(l=>data.levels?.[l]?.chunks?.length))throw Error('manifest');manifest=data;if(preview){for(const l of previewLevels)for(const c of data.levels[l.id].chunks)for(const r of recent.values())if(c.ids.includes(r.id))r.previewLevel=l.id;persist();api.onRender(initial.values.join(''),state.values.every(Boolean)&&!Sudoku.conflicts(state.values).some(Boolean),state.values);}return data;}).catch(error=>{manifestPromise=null;throw error;});return manifestPromise;}
 function getChunk(file){if(!/^(easy|medium|hard|expert)-\d+\.json$/.test(file))return Promise.reject(Error('chunk'));if(!cache.has(file))cache.set(file,json(file).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
-function setBusy(busy){start.disabled=busy;daily.disabled=busy;levelSelect.disabled=busy;for(const input of levelInputs)input.disabled=busy;}
+function setBusy(busy){quickStart.disabled=openPicker.disabled=start.disabled=daily.disabled=busy;levelSelect.disabled=busy;for(const input of levelInputs)input.disabled=busy;}
 api.onRender=(givens,solved,values)=>{current=recent.get(givens)||null;const info=$('library-current');info.hidden=!current;if(current)info.textContent=preview&&current.previewLevel?`Poziom: ${previewLevels.find(l=>l.id===current.previewLevel)?.label||labels[current.level]} · Sudoku #${current.id}`:`Poziom: ${labels[current.level]} · Sudoku #${current.id} · Ocena SE: ${current.rating.toFixed(1)}`;if(current&&solved&&matchesGivens(current.givens,values)&&!completed.has(current.id)){completed.add(current.id);persist();countLabel();}if(preview)root.SudokuTechniqueRewards?.onBoard(current,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});if(!isolated&&(!preview||!current||current.previewLevel))root.SudokuProgress?.onBoard(current?{...current,techniqueLevel:current.previewLevel}:null,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});};
-$('open-library').onclick=async()=>{const request=++epoch;notesPreference.checked=autoNotes;dialog.showModal();setBusy(true);status.textContent='Wczytywanie biblioteki…';try{await getManifest();if(request!==epoch||!dialog.open)return;countLabel();status.textContent='';}catch{if(request===epoch&&dialog.open)status.textContent='Nie udało się wczytać biblioteki. Sprawdź internet i spróbuj ponownie.';}finally{if(request===epoch)setBusy(false);}};
-dialog.addEventListener('close',()=>{epoch++;setBusy(false);});levelSelect.onchange=countLabel;
-async function loadPuzzle(isDaily){if(start.disabled||daily.disabled)return;const request=++epoch;setBusy(true);status.textContent='Wczytywanie planszy…';try{const data=await getManifest(),level=selectedLevel(),entries=data.levels[level].chunks,ids=entries.flatMap(c=>c.ids),id=isDaily?dailyId(ids):chooseId(ids,completed,Math.random,current?.id),chunk=entries.find(c=>c.ids.includes(id)),records=await getChunk(chunk.file),record=records.find(p=>p.id===id);if(!record||!/^[0-9]{81}$/.test(record.givens)||!Number.isFinite(record.rating))throw Error('puzzle');if(request!==epoch||!dialog.open)return;
- const sourceLevel=preview?chunk.file.split('-')[0]:level,previewLevel=preview?level:undefined;
- const board=Sudoku.validate({values:[...record.givens].map(Number),givens:[...record.givens].map(Number)});if($('library-notes').checked)board.notes=board.values.map((_,i)=>Sudoku.candidates(board.values,i));dialog.close();let accepted=false;replace(board,isDaily?'Wczytano dzisiejszą łamigłówkę. Miłego rozwiązywania!':'Wczytano sudoku z biblioteki. Miłego rozwiązywania!',()=>{if(accepted)return;accepted=true;recent.delete(record.givens);recent.set(record.givens,{id:record.id,givens:record.givens,level:sourceLevel,previewLevel,rating:record.rating,dailyDate:isDaily?new Date().toISOString().slice(0,10):null});while(recent.size>1000)recent.delete(recent.keys().next().value);persist();if(preview)root.SudokuTechniqueRewards?.begin({...record,previewLevel});if(!isolated)root.SudokuProgress?.begin({...record,level:sourceLevel,techniqueLevel:previewLevel},isDaily?new Date().toISOString().slice(0,10):null);});
- }catch{if(request===epoch&&dialog.open)status.textContent='Nie udało się wczytać planszy. Spróbuj ponownie; obecne sudoku pozostaje bez zmian.';}finally{if(request===epoch)setBusy(false);}}
+function lastChoice(){
+ const record=[...recent.values()].at(-1);
+ const level=preview?record?.previewLevel:record?.level;
+ return pickerLevels.includes(level)?{level,isDaily:Boolean(record.dailyDate)}:null;
+}
+const restoredChoice=lastChoice();
+if(restoredChoice){
+ levelSelect.value=restoredChoice.level;
+ for(const [index,input] of levelInputs.entries())input.checked=pickerLevels[index]===restoredChoice.level;
+}
+async function showPicker(){
+ if(start.disabled)return;
+ const request=++epoch;
+ notesPreference.checked=autoNotes;
+ dialog.showModal();
+ setBusy(true);
+ status.textContent='Wczytywanie biblioteki…';
+ try{
+  await getManifest();
+  if(request!==epoch||!dialog.open)return;
+  countLabel();
+  status.textContent='';
+ }catch{
+  if(request===epoch&&dialog.open)status.textContent='Nie udało się wczytać biblioteki. Sprawdź internet i spróbuj ponownie.';
+ }finally{
+  if(request===epoch)setBusy(false);
+ }
+}
+openPicker.onclick=showPicker;
+quickStart.onclick=()=>{
+ const choice=lastChoice();
+ return choice?loadPuzzle(choice.isDaily,choice.level):showPicker();
+};
+dialog.addEventListener('close',()=>{epoch++;setBusy(false);});
+levelSelect.onchange=countLabel;
+
+async function loadPuzzle(isDaily,level=selectedLevel()){
+ if(start.disabled)return;
+ const fromPicker=dialog.open;
+ const request=++epoch;
+ const dailyDate=isDaily?new Date().toISOString().slice(0,10):null;
+ setBusy(true);
+ if(fromPicker)status.textContent='Wczytywanie planszy…';
+ try{
+  const data=await getManifest();
+  const entries=data.levels[level].chunks;
+  const ids=entries.flatMap(c=>c.ids);
+  const id=isDaily?dailyId(ids,dailyDate):chooseId(ids,completed,Math.random,current?.id);
+  const chunk=entries.find(c=>c.ids.includes(id));
+  const records=await getChunk(chunk.file);
+  const record=records.find(p=>p.id===id);
+  if(!record||!/^[0-9]{81}$/.test(record.givens)||!Number.isFinite(record.rating))throw Error('puzzle');
+  if(request!==epoch||(fromPicker&&!dialog.open))return;
+  if(!fromPicker&&document.querySelector('dialog[open]'))return;
+
+  const sourceLevel=preview?chunk.file.split('-')[0]:level,previewLevel=preview?level:undefined;
+  const values=[...record.givens].map(Number);
+  const board=Sudoku.validate({values,givens:values});
+  if(autoNotes)board.notes=board.values.map((_,i)=>Sudoku.candidates(board.values,i));
+  if(fromPicker)dialog.close();
+  let accepted=false;
+  replace(board,isDaily?'Wczytano dzisiejszą łamigłówkę. Miłego rozwiązywania!':'Wczytano sudoku z biblioteki. Miłego rozwiązywania!',()=>{
+   if(accepted)return;
+   accepted=true;
+   recent.delete(record.givens);
+   recent.set(record.givens,{id:record.id,givens:record.givens,level:sourceLevel,previewLevel,rating:record.rating,dailyDate});
+   while(recent.size>1000)recent.delete(recent.keys().next().value);
+   persist();
+   if(preview)root.SudokuTechniqueRewards?.begin({...record,previewLevel});
+   if(!isolated)root.SudokuProgress?.begin({...record,level:sourceLevel,techniqueLevel:previewLevel},dailyDate);
+  });
+ }catch{
+  if(request!==epoch||(fromPicker&&!dialog.open))return;
+  const error='Nie udało się wczytać planszy. Spróbuj ponownie; obecne sudoku pozostaje bez zmian.';
+  if(!fromPicker){
+   if(document.querySelector('dialog[open]'))return;
+   dialog.showModal();
+  }
+  status.textContent=error;
+ }finally{
+  if(request===epoch)setBusy(false);
+ }
+}
 api.restart=()=>{if(!current)return;if(preview)root.SudokuTechniqueRewards?.begin({...current,previewLevel:current.previewLevel});if(!isolated)root.SudokuProgress?.begin({...current,techniqueLevel:current.previewLevel},current.dailyDate||null);};
 api.hintOptions=()=>preview&&current?.previewLevel?{maxTier:previewLevels.find(l=>l.id===current.previewLevel)?.tier}:{};
 start.onclick=()=>loadPuzzle(false);daily.onclick=()=>loadPuzzle(true);

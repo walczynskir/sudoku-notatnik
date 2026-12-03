@@ -1,5 +1,5 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-(async()=>{const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});try{
+(async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']});try{
 for(const [width,height] of [[320,740],[390,850],[850,390],[1280,900]]){
  const context=await browser.newContext({viewport:{width,height},hasTouch:true,serviceWorkers:'block'});
  await context.route('**/*',r=>{const u=new URL(r.request().url());if(u.hostname!=='localhost')return r.abort();const f=path.resolve(__dirname,'../dist','.'+(u.pathname==='/'?'/index.html':u.pathname));return fs.existsSync(f)?r.fulfill({path:f}):r.fulfill({status:404})});
@@ -9,7 +9,7 @@ for(const [width,height] of [[320,740],[390,850],[850,390],[1280,900]]){
  await page.evaluate(({large,full})=>{document.documentElement.dataset.textSize=large?'large':'normal';document.body.classList.toggle('sudoku-fullscreen',full)},{large,full});
  await page.waitForTimeout(100);
  const boxes=await page.locator('#play-launch button').evaluateAll(bs=>bs.map(b=>{const r=b.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,label:b.getAttribute('aria-label')}}));
- assert.equal(boxes.length,6);for(let i=0;i<boxes.length;i++){const b=boxes[i];assert(b.w>=43.9&&b.h>=43.9,JSON.stringify(b));assert(b.x>=0&&b.x+b.w<=width+1,JSON.stringify({width,large,full,b}));assert(b.label);if(i)assert(boxes[i-1].x+boxes[i-1].w<=b.x+1);}
+ assert.equal(boxes.length,8);for(let i=0;i<boxes.length;i++){const b=boxes[i];assert(b.w>=(i===boxes.length-1?43.9:32)&&b.h>=43.9,JSON.stringify(b));assert(b.x>=0&&b.x+b.w<=width+1,JSON.stringify({width,large,full,b}));assert(b.label);if(i)assert(boxes[i-1].x+boxes[i-1].w<=b.x+1);}
  assert.equal(await page.locator('#undo').count(),1);
  }
  await page.evaluate(()=>{document.body.classList.remove('sudoku-fullscreen');const d=empty();replace(d,'test');change(()=>state.values[0]=1)});

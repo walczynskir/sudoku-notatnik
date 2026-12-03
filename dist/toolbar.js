@@ -22,11 +22,21 @@
  let queued=false;
  function fit(){
   queued=false;
-  bar.classList.remove('toolbar-compact','toolbar-icons','toolbar-new-icon','toolbar-picker-icon','toolbar-overflow');
+  bar.classList.remove('toolbar-compact','toolbar-icons','toolbar-new-icon','toolbar-picker-icon','toolbar-tight','toolbar-overflow');
   const css=getComputedStyle(bar);
   const available=bar.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight);
-  const required=()=>Math.ceil(document.getElementById('open-library').getBoundingClientRect().width+bar.querySelector('.game-secondary').getBoundingClientRect().width+parseFloat(css.columnGap));
-  for(const mode of ['toolbar-compact','toolbar-icons','toolbar-new-icon','toolbar-picker-icon','toolbar-overflow']) if(required()>available)bar.classList.add(mode);
+  const newGame=bar.querySelector('.new-game-buttons');
+  const secondary=bar.querySelector('.game-secondary');
+  const required=()=>Math.ceil(newGame.getBoundingClientRect().width+secondary.getBoundingClientRect().width+parseFloat(css.columnGap));
+  for(const mode of ['toolbar-compact','toolbar-icons','toolbar-new-icon','toolbar-picker-icon']) if(required()>available)bar.classList.add(mode);
+  if(required()>available){
+    bar.classList.add('toolbar-tight');
+    const actions=secondary.querySelectorAll('button:not([hidden])').length;
+    const gaps=parseFloat(css.columnGap)+parseFloat(getComputedStyle(secondary).columnGap)*(actions-1);
+    const compactWidth=Math.min(44,Math.max(32,Math.floor((available-44-gaps)/(actions+1))));
+    bar.style.setProperty('--toolbar-button-width',compactWidth+'px');
+    if(required()>available)bar.classList.add('toolbar-overflow');
+  }
  }
  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(fit)}};
  new ResizeObserver(schedule).observe(bar);

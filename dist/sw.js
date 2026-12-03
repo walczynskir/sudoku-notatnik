@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.36.0';
+const cacheName = cachePrefix + '1.37.0';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-theme-components.css",

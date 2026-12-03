@@ -45,7 +45,7 @@ test('pending replacement does not change library storage and commits once on ac
  const elements=new Map(),handlers={},storage={},begun=[];
  let accept;
  const c={save(){},render(){},Sudoku:S,initial:{values:Array(81).fill(0)},state:{values:Array(81).fill(0)},
- document:{baseURI:'http://localhost/',getElementById(id){
+ document:{baseURI:'http://localhost/',querySelector(){return null;},getElementById(id){
   if(!elements.has(id))elements.set(id,{value:'easy',checked:false,open:false,classList:{toggle(){}},
    addEventListener(name,fn){handlers[name]=fn;},showModal(){this.open=true;},close(){this.open=false;handlers.close?.();}});
   return elements.get(id);
@@ -70,4 +70,13 @@ test('pending replacement does not change library storage and commits once on ac
  storage['sudoku-library-v1']=JSON.stringify({...saved,completed:[saved.recent[0].id,saved.recent[0].id]});
  vm.runInContext(source,c);
  assert.equal(c.SudokuLibrary.levelProgress([saved.recent[0].id],new Set(JSON.parse(storage['sudoku-library-v1']).completed)).count,1);
+ // The shortcut uses the accepted difficulty even after the picker previews another level.
+ elements.get('library-level').value='hard';
+ await elements.get('new-sudoku').onclick();
+ assert.equal(elements.get('library-dialog').open,false);
+ assert.equal(JSON.parse(storage['sudoku-library-v1']).recent.at(-1).id,saved.recent[0].id);
+ accept();
+ const shortcut=JSON.parse(storage['sudoku-library-v1']).recent.at(-1);
+ assert.equal(shortcut.level,'easy');
+ assert.notEqual(shortcut.id,saved.recent[0].id);
 });

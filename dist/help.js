@@ -3,7 +3,7 @@
 'use strict';
 const steps=[
  ['Zasady sudoku','Wypełnij puste pola cyframi od 1 do 9. W każdym wierszu, każdej kolumnie i każdym bloku 3 × 3 każda cyfra występuje dokładnie raz. Liczb początkowych nie zmieniamy.'],
- ['Zacznij od nowej gry','Wybierz „Nowa gra” i poziom „Na początek” lub „Łatwy”. Dotknij pustego pola. Gruba ramka oznacza pole, do którego wpiszesz cyfrę.'],
+ ['Zacznij od nowej gry','Strzałka obok przycisku nowej gry otwiera wybór poziomu i rodzaju łamigłówki. Wybierz poziom „Na początek” lub „Łatwy”, a potem dotknij pustego pola. Gruba ramka wskazuje miejsce wpisu.'],
  ['Wpisuj i cofaj','Wybierz cyfrę na klawiaturze pod planszą lub wpisz ją z klawiatury komputera. Tutaj wpisujemy 4. „Cofnij” i „Przywróć” pozwalają poprawiać ruchy oraz notatki.'],
  ['Notuj kandydatów','Kandydaci to możliwe cyfry, a nie odpowiedzi. W tym polu pasują 1, 2 i 4. „Oblicz kandydatów” uzupełnia notatki; w trybie „Kandydaci” możesz je samodzielnie dodawać i usuwać.'],
  ['Podpowiedź bez pośpiechu','Najpierw odkrywasz nazwę techniki. Możesz rozwinąć jej opis, a dopiero potem pokazać pola i wyjaśnienie ruchu.']

@@ -1,3 +1,7 @@
+# 1.37.0
+
+- Rozdzielono „Nową grę” na szybki start z ostatnio użytym poziomem i rodzajem łamigłówki oraz strzałkę otwierającą wybór. Rozmiary przycisków dopasowują się do szerokości ekranu.
+
 # 1.36.0
 
 - Dodano Pana do menu „Inne gry”.
