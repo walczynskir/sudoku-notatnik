@@ -24,6 +24,8 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
     const selectors = new Map();
     return {
       children,
+      dataset: {},
+      contains() { return false; },
       querySelector(selector) {
         if (!selectors.has(selector)) selectors.set(selector, element());
         return selectors.get(selector);
@@ -48,6 +50,8 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
   }));
   vm.runInNewContext(readFileSync(require.resolve('../dist/games-chest-menu.js'), 'utf8'), {
     document, URL, URLSearchParams, Event, performance,
+    window: { addEventListener() {} },
+    navigator: { onLine: false },
     location: { search: '?gc-recent=sudoku,piec-w-rzedzie,garibaldka' },
     MutationObserver: class { observe() {} },
     fetch: async () => ({ ok: true, json: async () => catalog })
@@ -59,7 +63,8 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
     ['/piec-w-rzedzie', '/garibaldka', '/domino', '/eight-aces', '/kierki']);
   for (const link of links) {
     assert.equal(link.target, undefined);
-    assert.equal(link.children[1].textContent, 'Gra ' + new URL(link.href).pathname.slice(1));
+    const id = new URL(link.href).pathname.slice(1);
+    assert.equal(link.children[1].textContent, id === 'piec-w-rzedzie' ? 'Gomoku' : 'Gra ' + id);
   }
   assert.equal(picker.querySelector('.all-games').textContent, 'Wszystkie gry');
 });
