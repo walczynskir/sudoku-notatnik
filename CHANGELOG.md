@@ -1,3 +1,7 @@
+# 1.38.0
+
+- Dodano kafelek Tysiąca w menu „Inne gry”. Menu korzysta ze wspólnej listy wydanych gier.
+
 # 1.37.0
 
 - Rozdzielono „Nową grę” na szybki start z ostatnio użytym poziomem i rodzajem łamigłówki oraz strzałkę otwierającą wybór. Rozmiary przycisków dopasowują się do szerokości ekranu.

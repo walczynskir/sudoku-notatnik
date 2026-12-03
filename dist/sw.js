@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.37.0';
+const cacheName = cachePrefix + '1.38.0';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-theme-components.css",
@@ -32,7 +32,7 @@ const assetNames = [
   "favicon.svg",
   "forma.css",
   "games-chest-menu.css",
-  "games-chest/games.json", "games-chest/pan-icon.png",
+  "games-chest/games.json", "games-chest/pan-icon.png", "games-chest/tysiac-icon.svg",
   "games-chest/sudoku-logo.svg",
   "games-chest/domino-logo.svg",
   "games-chest/eightaces-icon.png",
