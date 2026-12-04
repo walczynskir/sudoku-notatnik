@@ -1,3 +1,7 @@
+# 1.39.2
+
+- Nowy wspólny puchar zwycięstwa pojawia się na środku planszy lub stołu.
+
 # 1.39.1
 
 - Zmniejszono odstępy w menu „Inne gry” na bardzo niskim ekranie poziomym.

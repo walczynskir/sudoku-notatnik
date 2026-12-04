@@ -18,7 +18,7 @@
 
 - Udostępniaj nowe gry pod stałym adresem HTTPS, tak jak Domino i Sudoku, i otwieraj gotową wersję w prawym panelu Codexa. Przy wdrożeniach przez Sites zachowuj identyfikator strony i jej ustawienia dostępu. Przed podaniem adresu potwierdź zakończenie wdrożenia.
 - Przy opcjach ustawień dodawaj przyciski ⓘ na wzór Sudoku i Domino. Krótki opis ma wyjaśniać działanie opcji i moment zastosowania zmiany. Tłumacz opisy i udostępniaj je klawiaturą oraz dotykiem.
-- Przy zwycięstwie używaj wspólnych `shared-victory.js` i `shared-victory.css`. Kopiuj oba pliki bez zmian z `sudoku/dist/` do katalogu `dist/` każdej gry. We wszystkich motywach pokazuj ten sam puchar na środku ekranu i krótkie konfetti z poszanowaniem ustawienia ograniczonego ruchu.
+- Przy zwycięstwie używaj tych samych plików `shared-victory.js` i `shared-victory.css` z szablonu Games Chest. Przekaż element planszy lub stołu oraz przetłumaczony komunikat, żeby puchar pojawił się nad środkiem rozgrywki.
 
 - Przycisk pełnego ekranu umieszczaj na pasku gry. Na szerokim ekranie pokazuj przetłumaczony tekst „Pełny ekran” lub „Wyjdź z pełnego ekranu”. Na wąskim ekranie pokazuj wspólną ikonę ⛶. W obu układach aktualizuj dostępną nazwę i stan `aria-pressed`.
 
