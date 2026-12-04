@@ -1,3 +1,7 @@
+# 1.40.0
+
+- Krótkie wprowadzenie pokazuje zasady i sterowanie przy uruchomieniu. Zawiera pole „Nie wyświetlaj więcej” i można do niego wrócić z Ustawień.
+
 # 1.39.2
 
 - Nowy wspólny puchar zwycięstwa pojawia się na środku planszy lub stołu.
