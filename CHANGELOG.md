@@ -1,3 +1,7 @@
+# 1.41.0
+
+- Wspólna galeria motywów pokazuje miniatury gry, aktywny motyw oraz postęp w odblokowaniu nagród.
+
 # 1.40.0
 
 - Krótkie wprowadzenie pokazuje zasady i sterowanie przy uruchomieniu. Zawiera pole „Nie wyświetlaj więcej” i można do niego wrócić z Ustawień.
