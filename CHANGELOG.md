@@ -1,3 +1,7 @@
+# 1.43.1
+
+- Galeria motywów korzysta ze wspólnego przycisku zamykania z wyraźnym symbolem × i polem dotykowym 44 × 44 px.
+
 # 1.43.0
 
 - Galeria zawiera dziesięć motywów standardowych. Zapisany motyw ilustrowany jest zastępowany Klasycznym przy uruchomieniu, a odblokowania pozostają w zapisie i kopiach postępu.
