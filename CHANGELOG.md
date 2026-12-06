@@ -1,3 +1,7 @@
+# 1.43.0
+
+- Galeria zawiera dziesięć motywów standardowych. Zapisany motyw ilustrowany jest zastępowany Klasycznym przy uruchomieniu, a odblokowania pozostają w zapisie i kopiach postępu.
+
 # 1.42.4
 
 - Odblokowane motywy ilustrowane wyświetlają tło w obszarze rozgrywki. Pola i cyfry zachowują jednolite tło.

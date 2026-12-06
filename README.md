@@ -1,6 +1,6 @@
 # Trener Sudoku
 
-Aplikacja internetowa do rozwiązywania sudoku 9 × 9. Biblioteka zawiera 10 000 sprawdzonych plansz w sześciu poziomach według technik: Na początek, Łatwy, Wymagający, Ekspert, Ekstremalny i Arcymistrzowski oraz osobną, wspólną dla wszystkich łamigłówkę dnia na każdym poziomie. Pozwala wpisywać liczby, obliczać i edytować kandydatów oraz wczytywać plansze z tekstu, plików i zdjęć. Podpowiedzi najpierw ujawniają tylko technikę, a na życzenie pola i wyjaśnienie. Interfejs, komunikaty i wyjaśnienia technik są dostępne po polsku, angielsku, hiszpańsku, niemiecku, w chińskim uproszczonym, hindi, francusku, arabsku, włosku i ukraińsku. Język można wybrać w nagłówku. Przycisk motywu obok języka pokazuje nazwę i próbkę kolorów oraz otwiera pełną galerię. Ilustracje motywów za osiągnięcia pojawiają się wokół planszy. Klasyczny jest domyślny dla nowych graczy. Osobne kontrolki Kontrast i A+ zmieniają dostępność. Aplikacja wcześniej nosiła nazwę Sudoku · Notatnik; adresy, repozytorium i zapisane dane pozostają takie same.
+Aplikacja internetowa do rozwiązywania sudoku 9 × 9. Biblioteka zawiera 10 000 sprawdzonych plansz w sześciu poziomach według technik: Na początek, Łatwy, Wymagający, Ekspert, Ekstremalny i Arcymistrzowski oraz osobną, wspólną dla wszystkich łamigłówkę dnia na każdym poziomie. Pozwala wpisywać liczby, obliczać i edytować kandydatów oraz wczytywać plansze z tekstu, plików i zdjęć. Podpowiedzi najpierw ujawniają tylko technikę, a na życzenie pola i wyjaśnienie. Interfejs, komunikaty i wyjaśnienia technik są dostępne po polsku, angielsku, hiszpańsku, niemiecku, w chińskim uproszczonym, hindi, francusku, arabsku, włosku i ukraińsku. Język można wybrać w nagłówku. Przycisk motywu obok języka pokazuje nazwę i próbkę kolorów oraz otwiera pełną galerię. Galeria zawiera dziesięć motywów bez ilustracji. Zapisane odblokowania dawnych ilustrowanych motywów pozostają w danych postępu i kopiach zapasowych. Klasyczny jest domyślny dla nowych graczy. Osobne kontrolki Kontrast i A+ zmieniają dostępność. Aplikacja wcześniej nosiła nazwę Sudoku · Notatnik; adresy, repozytorium i zapisane dane pozostają takie same.
 
 **Strona:** https://rsudoku.pl/
 
@@ -64,7 +64,7 @@ Nie wybrano jeszcze licencji dla kodu projektu. Publiczny dostęp do aplikacji n
 
 ## Wersje
 
-Aktualne wydanie: **1.42.4**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
+Aktualne wydanie: **1.43.0**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
 
 Wersja 1.x obejmuje analizę i wyjaśnienia technik, także Unique Rectangles, kolorowania i łańcuchów. Dokładne warianty i ograniczenia: [Zakres technik](docs/TECHNIKI.md). Generowanie plansz do nauki, ścieżki treningowe i ewentualny płatny dostęp są planowane na wersję 2; nie są częścią obecnej aplikacji.
 

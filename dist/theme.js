@@ -6,6 +6,7 @@ const catalogue=root.GamesChestThemeGallery?.catalogue;
 const standardIds=['sage','porcelain','ink','ukraine','herbal','studio','forma','energy','tangerine','navy'];
 const themes=[...standardIds,'contrast'],key=techniquePreview?'sudoku-technique-theme-preview':'sudoku-theme',sizeKey='sudoku-large-text',previousKey=techniquePreview?'sudoku-technique-previous-theme-preview':'sudoku-previous-theme';
 const rewardEnabled=['localhost','127.0.0.1','[::1]','rsudoku.pl','www.rsudoku.pl','walczynskir.github.io'].includes(root.location?.hostname)&&new URLSearchParams(root.location?.search||'').get('features')?.split(',').includes('no-gamification')!==true;
+const illustratedRewards = false;
 const defaultTheme='sage';
 const featured = standardIds.slice(0, 4);
 let completedPuzzles = 0;
@@ -13,20 +14,29 @@ let current=defaultTheme,largeText=false,previousTheme=defaultTheme;
 let updateTrigger;
 const {collectionGoals,archivedRewardIds,rewardIds} = root.SudokuProgressBackup ||
   (typeof require === 'function' ? require('./progress-backup.js') : {});
+const appearanceRewardIds = illustratedRewards ? rewardIds : archivedRewardIds;
+const supportsTheme = id => standardIds.includes(id) || appearanceRewardIds.includes(id);
 const archivedNames = {aurora:'Zorza',obsidian:'Obsydian',crown:'Korona'};
 const localSlot = id => ({sage:'classic',herbal:'sage','night-sky':'starry-sky'})[id] ?? id;
 const collectionRewards=Object.freeze(Object.entries(collectionGoals).map(([id,goal]) =>
   Object.freeze({id,name:catalogue?.name(localSlot(id)) || id,goal}))
 );
 function syncCollectionRewards(total){
- if(!rewardEnabled)return;
+ if(!rewardEnabled || !illustratedRewards)return;
  completedPuzzles = total;
  for(const {id,goal} of collectionRewards){
   if(total>=goal&&!themes.includes(id))themes.push(id);
  }
  ensureRewardOption(document.getElementById('theme-select'));
 }
-if(rewardEnabled){try{for(const id of JSON.parse(localStorage.getItem('sudoku-unlocked-themes-v1')||'[]'))if(rewardIds.includes(id)&&!themes.includes(id))themes.push(id);}catch{}}
+function restoreUnlocks(ids) {
+  if (!rewardEnabled) return;
+  for (const id of ids) {
+    if (appearanceRewardIds.includes(id) && !themes.includes(id)) themes.push(id);
+  }
+  ensureRewardOption(document.getElementById('theme-select'));
+}
+if(rewardEnabled){try{restoreUnlocks(JSON.parse(localStorage.getItem('sudoku-unlocked-themes-v1')||'[]'));}catch{}}
 function readProgressIds(key,select){
  try{return select(JSON.parse(localStorage.getItem(key)||'{}'));}catch{return [];}
 }
@@ -57,7 +67,7 @@ function openGallery(trigger) {
         id, label: themeName(id), available: themes.includes(id),
         reward: { goal, description: themeText('Ukończone łamigłówki'), count: completedPuzzles }
       })) : [])],
-    featured, current: active, trigger,
+    featured, current: active, trigger, illustratedRewards,
     preview: ({ id }) => GamesChestThemeGallery.scene({ palette: id === 'herbal' ? 'sage' : themePalette(id),
       image: catalogue.pictures[localSlot(id)], layout: 'board', columns: 7,
       items: [...'5  639  68  2  4 791   2  8  63  1 '] }),
@@ -69,7 +79,7 @@ function apply(value) {
  const html=document.documentElement;
  const palette=themePalette(current);
  html.dataset.theme=palette;
- if(Object.hasOwn(collectionGoals,current)) html.dataset.scenicReward=localSlot(current);
+ if(illustratedRewards && Object.hasOwn(collectionGoals,current)) html.dataset.scenicReward=localSlot(current);
  else delete html.dataset.scenicReward;
  const meta=document.querySelector('meta[name="theme-color"]');
  if(meta){
@@ -97,7 +107,9 @@ try{if(current!=='contrast'&&['localhost','127.0.0.1','[::1]'].includes(root.loc
 try{const demo=new URLSearchParams(root.location?.search||'').get('preview');if(techniquePreview&&['obsidian','crown'].includes(demo)){if(!themes.includes(demo))themes.push(demo);current=demo;}}catch{}
 if(current!=='contrast'&&themes.includes(current))previousTheme=current;
 apply(current);applySize(largeText);
-const api={themes,collectionRewards,get rewardsEnabled(){return rewardEnabled;},get baseTheme(){return current==='contrast'?previousTheme:current;},restoreUnlocks(ids){if(rewardEnabled)for(const id of ids)if(rewardIds.includes(id)&&!themes.includes(id))themes.push(id);ensureRewardOption(document.getElementById('theme-select'));},syncCollectionRewards,registerTechniqueTheme(id){if(!rewardEnabled||!['obsidian','crown'].includes(id))return false;if(!themes.includes(id))themes.push(id);ensureRewardOption(document.getElementById('theme-select'));return true;},registerRewardTheme(){if(!rewardEnabled)return false;if(!themes.includes('aurora'))themes.push('aurora');return true;},get current(){return current;},get largeText(){return largeText;},set(value){if(!themes.includes(value))return false;if(value!=='contrast')previousTheme=value;else if(current!=='contrast')previousTheme=current;apply(value);try{localStorage.setItem(key,current);localStorage.setItem(previousKey,previousTheme);}catch{}return true;},toggleContrast(){return api.set(current==='contrast'?previousTheme:'contrast');},setLargeText(value){if(typeof value!=='boolean')return false;applySize(value);try{localStorage.setItem(sizeKey,String(value));}catch{}return true;}};
+const api={themes,illustratedRewards,supportsTheme,themeName,restoreUnlocks,syncCollectionRewards,
+ collectionRewards:illustratedRewards?collectionRewards:[],
+ get rewardsEnabled(){return rewardEnabled;},get baseTheme(){return current==='contrast'?previousTheme:current;},registerTechniqueTheme(id){if(!rewardEnabled||!['obsidian','crown'].includes(id))return false;if(!themes.includes(id))themes.push(id);ensureRewardOption(document.getElementById('theme-select'));return true;},registerRewardTheme(){if(!rewardEnabled)return false;if(!themes.includes('aurora'))themes.push('aurora');return true;},get current(){return current;},get largeText(){return largeText;},set(value){if(!themes.includes(value))return false;if(value!=='contrast')previousTheme=value;else if(current!=='contrast')previousTheme=current;apply(value);try{localStorage.setItem(key,current);localStorage.setItem(previousKey,previousTheme);}catch{}return true;},toggleContrast(){return api.set(current==='contrast'?previousTheme:'contrast');},setLargeText(value){if(typeof value!=='boolean')return false;applySize(value);try{localStorage.setItem(sizeKey,String(value));}catch{}return true;}};
 root.SudokuTheme=api;if(typeof module!=='undefined')module.exports=api;
 function renderThemeTrigger() {
   updateTrigger?.(themeName(api.baseTheme), themeText('Wygląd'));

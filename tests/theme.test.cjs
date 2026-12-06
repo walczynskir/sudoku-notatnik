@@ -33,18 +33,21 @@ test('technique reward themes restore only in the local preview and use a separa
 
 test('earned technique themes restore in production, retain contrast return, and respect opt-out',()=>{const location={hostname:'rsudoku.pl',search:''},rewards=JSON.stringify({badges:{advanced:{puzzleId:'a'},extreme:{puzzleId:'b'}}});for(const id of ['obsidian','crown']){const b=boot(id,false,undefined,location,undefined,undefined,rewards);assert.equal(b.root.dataset.theme,id);b.handlers['contrast-click']();b.handlers['contrast-click']();assert.equal(b.root.dataset.theme,id);}assert.equal(boot('crown',false,undefined,location).root.dataset.theme,'sage');assert.equal(boot('crown',false,undefined,{...location,search:'?preview=crown'}).root.dataset.theme,'sage');assert.equal(boot('crown',false,undefined,{...location,search:'?features=no-gamification'},undefined,undefined,rewards).root.dataset.theme,'sage');});
 
-test('collection rewards count distinct legacy and current library completions',()=>{
+test('illustrated rewards stay unavailable after restoring unlocks or completing puzzles',()=>{
  const location={hostname:'rsudoku.pl',search:''};
  const ids=Array.from({length:10},(_,i)=>i.toString(16).padStart(16,'0'));
  const library=JSON.stringify({completed:ids.slice(0,2)});
  const progress=count=>JSON.stringify({records:Object.fromEntries(ids.slice(1,count).map(id=>[id,{help:true}]))});
- const restore=(id,count)=>boot(id,false,undefined,location,undefined,progress(count),undefined,library);
- assert.equal(restore('copper',2).root.dataset.theme,'sage');
- assert.equal(restore('copper',3).root.dataset.theme,'copper');
- const game=restore('night-sky',9);
+ const game=boot('night-sky',false,undefined,location,undefined,progress(10),undefined,library);
+ const theme=game.c.SudokuTheme;
  assert.equal(game.root.dataset.theme,'sage');
- assert.equal(game.c.SudokuTheme.set('night-sky'),false);
- game.c.SudokuTheme.syncCollectionRewards(10);
- assert.equal(game.c.SudokuTheme.set('night-sky'),true);
- assert.equal(restore('night-sky',10).root.dataset.theme,'night-sky');
+ assert.equal(game.storage.get('sudoku-theme'),'night-sky');
+ theme.restoreUnlocks(['copper','night-sky','obsidian']);
+ theme.syncCollectionRewards(10);
+ assert.equal(theme.set('night-sky'),false);
+ assert.equal(theme.supportsTheme('copper'),false);
+ assert.equal(theme.supportsTheme('navy'),true);
+ assert.equal(theme.collectionRewards.length,0);
+ assert.equal(game.root.dataset.scenicReward,undefined);
+ assert.equal(theme.set('obsidian'),true);
 });
