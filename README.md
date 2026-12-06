@@ -89,3 +89,7 @@ Od 1.27.0 **⚙ Preferencje gry** obok pomocy zbiera oznaczanie błędnych cyfr,
 ## Kopia konfiguracji i postępów
 
 W ustawieniach wybierz **Eksportuj kopię**, aby przenieść konfigurację, ukończone sudoku, cele, plakietki i odblokowane motywy na inne urządzenie. **Importuj kopię** pokazuje zakres przed zatwierdzeniem i łączy dorobek bez duplikatów. Bieżąca plansza i historia pozostają na urządzeniu. Dotychczasowy przycisk Zapisz nadal pobiera planszę i kandydatów. Szczegóły: [Kopia konfiguracji i postępów](docs/KOPIA-POSTEPOW.md).
+
+## Wspólna galeria motywów
+
+Gotowa gra w `dist/` zawiera galerię, palety i ilustracje z pakietu `@games-chest/ui`. Komplet tych plików generuje `npm run sync:ui` do świeżego katalogu `dist/vendor/games-chest-ui`. Przypięty commit pakietu zapisują `package.json`, `package-lock.json` i manifest publikacji. Pobrany pakiet można sprawdzić poleceniem `npm run check:ui`. `npm run test:gallery` uruchamia test przeglądarkowy po zainstalowaniu przeglądarki poleceniem `npx playwright install chromium`.

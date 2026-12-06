@@ -1,25 +1,13 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.42.0';
+const cacheName = cachePrefix + '1.42.1';
 const scope = self.registration.scope;
 const assetNames = [
-  'andromeda-portrait.webp',
-  'starry-sky.webp',
-  'copper-portrait.webp',
-  'copper-table.webp',
-  'orange-grove.webp',
-  'beach.webp',
-  'tropics.webp',
-  'garden.webp',
-
-  "shared-theme-gallery.js", "shared-theme-gallery.css",
   "shared-welcome.js", "shared-welcome.css",
-  "shared-theme-components.css",
   "game-update.js",
   "game-install.js",
   "shared-footer.css",
   "shared-footer.js",
   "games-chest/domino-icon.png",
-
   "statistics-reset.js",
   "progress-summary.css",
   "backup-recovery.js",
@@ -30,7 +18,6 @@ const assetNames = [
   "backup-strings.js",
   "backup-ui.js",
   "backup.css",
-
   "accessibility.css",
   "app.js",
   "apple-touch-icon.png",
@@ -127,7 +114,6 @@ const assetNames = [
   "puzzles/technique-levels.json",
   "settings-gear.svg",
   "shared-game.css",
-  "shared-palettes.css",
   "shared-victory.css",
   "shared-victory.js",
   "studio.css",
@@ -137,7 +123,22 @@ const assetNames = [
   "technique-rewards.js",
   "theme.js",
   "themes.css",
-  "ukraine.css"
+  "ukraine.css",
+  // Games Chest UI assets
+  "vendor/games-chest-ui/andromeda-portrait.webp",
+  "vendor/games-chest-ui/beach.webp",
+  "vendor/games-chest-ui/copper-portrait.webp",
+  "vendor/games-chest-ui/copper-table.webp",
+  "vendor/games-chest-ui/garden.webp",
+  "vendor/games-chest-ui/orange-grove.webp",
+  "vendor/games-chest-ui/shared-palettes.css",
+  "vendor/games-chest-ui/shared-theme-components.css",
+  "vendor/games-chest-ui/shared-theme-gallery.css",
+  "vendor/games-chest-ui/shared-theme-gallery.js",
+  "vendor/games-chest-ui/starry-sky.webp",
+  "vendor/games-chest-ui/tropics.webp",
+  "vendor/games-chest-ui/manifest.json",
+  // End Games Chest UI assets
 ];
 const assets = new Set(assetNames.map(name => new URL(name, scope).href));
 
