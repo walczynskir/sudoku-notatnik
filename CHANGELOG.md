@@ -1,3 +1,7 @@
+# 1.42.2
+
+- Przycisk z nazwą i próbką kolorów bieżącego motywu otwiera bezpośrednio galerię.
+
 # 1.42.1
 
 - Galeria, palety i ilustracje są generowane z przypiętego pakietu Games Chest UI.

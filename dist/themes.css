@@ -154,6 +154,12 @@
 .header-preferences{display:flex;align-items:center;gap:12px;margin-inline-start:auto;margin-inline-end:20px;min-width:0}
 header .header-preferences .language-picker{margin:0;min-width:0}
 .theme-picker{display:flex;align-items:center;gap:5px;min-width:0}
+.header-preferences .gc-theme-trigger { font-size: inherit; max-inline-size: 15rem; }
+[data-text-size="large"] .header-preferences .gc-theme-trigger { font-size: 16px; }
+@media (max-width: 640px) {
+  .header-preferences .gc-theme-trigger { max-inline-size: 100%; }
+}
+
 .theme-picker>span{font-size:22px;line-height:1;color:var(--ink)}
 .theme-picker select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:40px;max-width:180px}
 [data-theme="ink"] .theme-picker select,[data-theme="contrast"] .theme-picker select{border-radius:2px}

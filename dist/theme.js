@@ -10,6 +10,7 @@ const defaultTheme='sage';
 const featured = standardIds.slice(0, 4);
 let completedPuzzles = 0;
 let current=defaultTheme,largeText=false,previousTheme=defaultTheme;
+let updateTrigger;
 const {collectionGoals,archivedRewardIds,rewardIds} = root.SudokuProgressBackup ||
   (typeof require === 'function' ? require('./progress-backup.js') : {});
 const archivedNames = {aurora:'Zorza',obsidian:'Obsydian',crown:'Korona'};
@@ -48,16 +49,15 @@ function ensureRewardOption(select) {
   select.replaceChildren(...ids.map(id => new Option(themeName(id), id)), new Option(GamesChestThemeGallery.more, 'gallery'));
   select.value = ids.includes(active) ? active : defaultTheme;
 }
-function openGallery(select) {
+function openGallery(trigger) {
   const active = current === 'contrast' ? previousTheme : current;
-  select.value = active;
   GamesChestThemeGallery.open(document.getElementById('theme-gallery'), {
     entries: [...standardIds.map(id => ({ id, label: themeName(id) })),
       ...(rewardEnabled ? collectionRewards.map(({ id, goal }) => ({
         id, label: themeName(id), available: themes.includes(id),
         reward: { goal, description: themeText('Ukończone łamigłówki'), count: completedPuzzles }
       })) : [])],
-    featured, current: active, trigger: select,
+    featured, current: active, trigger,
     preview: ({ id }) => GamesChestThemeGallery.scene({ palette: id === 'herbal' ? 'sage' : themePalette(id),
       image: catalogue.pictures[localSlot(id)], layout: 'board', columns: 7,
       items: [...'5  639  68  2  4 791   2  8  63  1 '] }),
@@ -81,6 +81,7 @@ function apply(value) {
  const select=document.getElementById('theme-select');
  ensureRewardOption(select);
  if(select)select.value=current==='contrast'?previousTheme:current;
+ renderThemeTrigger();
  updateContrastControl();
  return current;
 }
@@ -98,5 +99,28 @@ if(current!=='contrast'&&themes.includes(current))previousTheme=current;
 apply(current);applySize(largeText);
 const api={themes,collectionRewards,get rewardsEnabled(){return rewardEnabled;},get baseTheme(){return current==='contrast'?previousTheme:current;},restoreUnlocks(ids){if(rewardEnabled)for(const id of ids)if(rewardIds.includes(id)&&!themes.includes(id))themes.push(id);ensureRewardOption(document.getElementById('theme-select'));},syncCollectionRewards,registerTechniqueTheme(id){if(!rewardEnabled||!['obsidian','crown'].includes(id))return false;if(!themes.includes(id))themes.push(id);ensureRewardOption(document.getElementById('theme-select'));return true;},registerRewardTheme(){if(!rewardEnabled)return false;if(!themes.includes('aurora'))themes.push('aurora');return true;},get current(){return current;},get largeText(){return largeText;},set(value){if(!themes.includes(value))return false;if(value!=='contrast')previousTheme=value;else if(current!=='contrast')previousTheme=current;apply(value);try{localStorage.setItem(key,current);localStorage.setItem(previousKey,previousTheme);}catch{}return true;},toggleContrast(){return api.set(current==='contrast'?previousTheme:'contrast');},setLargeText(value){if(typeof value!=='boolean')return false;applySize(value);try{localStorage.setItem(sizeKey,String(value));}catch{}return true;}};
 root.SudokuTheme=api;if(typeof module!=='undefined')module.exports=api;
-document.addEventListener('DOMContentLoaded',()=>{apply(current);const contrast=document.getElementById('contrast-toggle');if(contrast)contrast.addEventListener('click',()=>api.toggleContrast());const select=document.getElementById('theme-select');if(select){ensureRewardOption(select);select.value=current==='contrast'?previousTheme:current;select.addEventListener('change',()=>select.value==='gallery'?openGallery(select):api.set(select.value));document.addEventListener('sudoku-language-change',()=>ensureRewardOption(select));}const input=document.getElementById('large-text');if(input){input.checked=largeText;input.addEventListener('change',()=>api.setLargeText(input.checked));}});
+function renderThemeTrigger() {
+  updateTrigger?.(themeName(api.baseTheme), themeText('Wygląd'));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const trigger = document.getElementById('theme-trigger');
+  if (trigger) {
+    const dialog = document.getElementById('theme-gallery');
+    updateTrigger = GamesChestThemeGallery.mountTrigger(trigger, { dialog, open: () => openGallery(trigger) });
+  }
+  apply(current);
+  document.getElementById('contrast-toggle')?.addEventListener('click', () => api.toggleContrast());
+  const select = document.getElementById('theme-select');
+  select?.addEventListener('change', () => api.set(select.value));
+  document.addEventListener('sudoku-language-change', () => {
+    ensureRewardOption(select);
+    renderThemeTrigger();
+  });
+  const input = document.getElementById('large-text');
+  if (input) {
+    input.checked = largeText;
+    input.addEventListener('change', () => api.setLargeText(input.checked));
+  }
+});
 })(globalThis);

@@ -1,6 +1,6 @@
 # Trener Sudoku
 
-Aplikacja internetowa do rozwiązywania sudoku 9 × 9. Biblioteka zawiera 10 000 sprawdzonych plansz w sześciu poziomach według technik: Na początek, Łatwy, Wymagający, Ekspert, Ekstremalny i Arcymistrzowski oraz osobną, wspólną dla wszystkich łamigłówkę dnia na każdym poziomie. Pozwala wpisywać liczby, obliczać i edytować kandydatów oraz wczytywać plansze z tekstu, plików i zdjęć. Podpowiedzi najpierw ujawniają tylko technikę, a na życzenie pola i wyjaśnienie. Interfejs, komunikaty i wyjaśnienia technik są dostępne po polsku, angielsku, hiszpańsku, niemiecku, w chińskim uproszczonym, hindi, francusku, arabsku, włosku i ukraińsku. Język można wybrać w nagłówku. Selektor **Wygląd** obok języka oferuje kolejno: Porcelana, Atrament i papier, Szałwia, Pracownia, Forma, Energia i Mandarynka. Osobne przyciski Kontrast i Większy tekst ułatwiają dostęp do ustawień dostępności. Domyślnym motywem nowych użytkowników jest Porcelana; zapisane wcześniej wybory są zachowane. Aplikacja wcześniej nosiła nazwę Sudoku · Notatnik; adresy, repozytorium i zapisane dane pozostają takie same.
+Aplikacja internetowa do rozwiązywania sudoku 9 × 9. Biblioteka zawiera 10 000 sprawdzonych plansz w sześciu poziomach według technik: Na początek, Łatwy, Wymagający, Ekspert, Ekstremalny i Arcymistrzowski oraz osobną, wspólną dla wszystkich łamigłówkę dnia na każdym poziomie. Pozwala wpisywać liczby, obliczać i edytować kandydatów oraz wczytywać plansze z tekstu, plików i zdjęć. Podpowiedzi najpierw ujawniają tylko technikę, a na życzenie pola i wyjaśnienie. Interfejs, komunikaty i wyjaśnienia technik są dostępne po polsku, angielsku, hiszpańsku, niemiecku, w chińskim uproszczonym, hindi, francusku, arabsku, włosku i ukraińsku. Język można wybrać w nagłówku. Przycisk motywu obok języka pokazuje nazwę i próbkę kolorów oraz otwiera pełną galerię. Klasyczny jest domyślny dla nowych graczy. Osobne kontrolki Kontrast i A+ zmieniają dostępność. Aplikacja wcześniej nosiła nazwę Sudoku · Notatnik; adresy, repozytorium i zapisane dane pozostają takie same.
 
 **Strona:** https://rsudoku.pl/
 
@@ -64,7 +64,7 @@ Nie wybrano jeszcze licencji dla kodu projektu. Publiczny dostęp do aplikacji n
 
 ## Wersje
 
-Aktualne wydanie: **1.18.0**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
+Aktualne wydanie: **1.42.2**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
 
 Wersja 1.x obejmuje analizę i wyjaśnienia technik, także Unique Rectangles, kolorowania i łańcuchów. Dokładne warianty i ograniczenia: [Zakres technik](docs/TECHNIKI.md). Generowanie plansz do nauki, ścieżki treningowe i ewentualny płatny dostęp są planowane na wersję 2; nie są częścią obecnej aplikacji.
 
@@ -84,7 +84,7 @@ W pasku nad planszą przycisk **Nowa gra** (**+** na wąskim ekranie) uruchamia 
 
 Od 1.27.0 **⚙ Preferencje gry** obok pomocy zbiera oznaczanie błędnych cyfr, zapamiętany wybór kandydatów dla nowych plansz i cel dzienny. Cel i kandydaci są wspólne z dotychczasowymi kontrolkami; język, motyw, kontrast i większy tekst pozostają w nagłówku.
 
-Źródłem wspólnych palet jest `dist/shared-palettes.css` w Sudoku. Po zmianie skopiuj arkusz bez zmian do katalogów `dist/` Domino i Ośmiu Asów. Sudoku przypisuje wspólne kolory własnym elementom w arkuszach motywów.
+Wspólne palety pochodzą z pakietu `@games-chest/ui`. Arkusze Sudoku przypisują ich kolory do elementów gry.
 
 ## Kopia konfiguracji i postępów
 
