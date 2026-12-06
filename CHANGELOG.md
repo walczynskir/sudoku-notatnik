@@ -1,3 +1,7 @@
+# 1.42.4
+
+- Odblokowane motywy ilustrowane wyświetlają tło w obszarze rozgrywki. Pola i cyfry zachowują jednolite tło.
+
 # 1.42.3
 
 - Wspólny przycisk motywu pokazuje nazwę i próbkę kolorów oraz otwiera galerię bezpośrednio.

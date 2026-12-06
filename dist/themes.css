@@ -224,7 +224,38 @@ header .header-preferences .language-picker{margin:0;min-width:0}
   border-color: var(--palette-control-line);
 }
 
-:root[data-scenic-reward] .gc-theme-scene-page {
-  min-block-size: 100dvh;
-  background: var(--gc-scene-display, none) center / cover no-repeat var(--bg);
+.sudoku-scenery {
+  display: none;
+}
+
+:root[data-scenic-reward] .workspace {
+  position: relative;
+  isolation: isolate;
+}
+
+:root[data-scenic-reward] .sudoku-scenery {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -.4rem;
+  inset-inline: -.4rem;
+  block-size: min(100%, 100svh);
+  border-radius: 1rem;
+  opacity: .8;
+  pointer-events: none;
+}
+
+:root[data-scenic-reward] #play-launch button.secondary {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+:root[data-scenic-reward] #play-launch button:disabled {
+  background-color: var(--paper);
+  color: var(--muted);
+  opacity: 1;
+}
+
+:root[data-scenic-reward] .sudoku-fullscreen .sudoku-scenery {
+  inset-inline: 0;
 }
