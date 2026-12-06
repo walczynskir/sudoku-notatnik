@@ -1,3 +1,7 @@
+# 1.42.3
+
+- Wspólny przycisk motywu pokazuje nazwę i próbkę kolorów oraz otwiera galerię bezpośrednio.
+
 # 1.42.2
 
 - Przycisk z nazwą i próbką kolorów bieżącego motywu otwiera bezpośrednio galerię.
