@@ -2,7 +2,9 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.SudokuProgressBackup=api;})(globalThis,()=>{
  'use strict';
  const levels=['easy','medium','hard','expert'],techniques=['starter','gentle','regular','demanding','advanced','extreme'];
- const rewardIds=['aurora','obsidian','crown','copper','night-sky'];
+ const collectionGoals=Object.freeze({garden:1,tropics:5,beach:7,'orange-grove':15,copper:3,'night-sky':10});
+ const archivedRewardIds=Object.freeze(['aurora','obsidian','crown']);
+ const rewardIds=[...archivedRewardIds,...Object.keys(collectionGoals)];
  const badgeIds=[...['100','200','500','1000'].map(n=>'hundreds-'+n),...['3','7','15','30'].map(n=>'rhythm-'+n),...levels.map(n=>'level-'+n)];
  const fields=['completed','records','goals','awards','dailyGoals','dailyAwards','badges','techniqueBadges','unlockedThemes'];
  const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
@@ -31,7 +33,7 @@
   p.completed=[...new Set([...(library.completed||[]),...Object.keys(p.records)])].sort();
   p.techniqueBadges=structuredClone(technique.badges||{});
   const rewards=new Set([...(progress.unlockedThemes||[]),...unlocked]);
-  if(p.completed.length>=3)rewards.add('copper');if(p.completed.length>=10)rewards.add('night-sky');
+  for(const [id,goal] of Object.entries(collectionGoals))if(p.completed.length>=goal)rewards.add(id);
   if(p.techniqueBadges.advanced)rewards.add('obsidian');if(p.techniqueBadges.extreme)rewards.add('crown');
   p.unlockedThemes=rewardIds.filter(k=>rewards.has(k));return p;
  }
@@ -40,7 +42,7 @@
   const result=empty();result.completed=[...new Set([...local.completed,...incoming.completed])].sort();
   for(const k of fields.filter(k=>!['completed','unlockedThemes'].includes(k)))result[k]=structuredClone({...incoming[k],...local[k]});
   const unlocked=new Set([...local.unlockedThemes,...incoming.unlockedThemes]);
-  if(result.completed.length>=3)unlocked.add('copper');if(result.completed.length>=10)unlocked.add('night-sky');
+  for(const [id,goal] of Object.entries(collectionGoals))if(result.completed.length>=goal)unlocked.add(id);
   if(result.techniqueBadges.advanced)unlocked.add('obsidian');if(result.techniqueBadges.extreme)unlocked.add('crown');
   result.unlockedThemes=rewardIds.filter(k=>unlocked.has(k));return result;
  }
@@ -88,5 +90,5 @@
   };
   return {storage,get blocked(){return blocked;},recover(){startRecovery();if(blocked)throw Error('backup recovery pending');},commit(entries){writable();try{write(native,entries);}catch(error){try{if(native.getItem(journal)!==null)block();}catch{block();}throw error;}}};
  }
- return {fields,rewardIds,empty,validProgress,snapshot,merge,summary,readLegacy,write,target,weekly,journal,transactionKeys,readJournal,recover,createStorageGuard};
+ return {fields,collectionGoals,archivedRewardIds,rewardIds,empty,validProgress,snapshot,merge,summary,readLegacy,write,target,weekly,journal,transactionKeys,readJournal,recover,createStorageGuard};
 });

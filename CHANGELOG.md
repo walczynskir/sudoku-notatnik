@@ -1,3 +1,8 @@
+# 1.42.0
+
+- Galeria pokazuje 10 motywów standardowych i 6 ilustrowanych nagród we wspólnej kolejności Games Chest. Domyślny jest Klasyczny.
+- Po ukończeniu 1, 5, 7 i 15 różnych plansz pojawiają się odpowiednio Ogród, Tropiki, Plaża i Pomarańczowy gaj. Zachowano progi Miedzi i patyny (3) oraz Nocnego nieba (10). Zorza, Obsydian i Korona są nadal dostępne przez dotychczasowe ścieżki nagród i skrócony wybór po odblokowaniu.
+
 # 1.41.0
 
 - Wspólna galeria motywów pokazuje miniatury gry, aktywny motyw oraz postęp w odblokowaniu nagród.

@@ -202,8 +202,23 @@ header .header-preferences .language-picker{margin:0;min-width:0}
   --accent: var(--palette-wash);
   --paper: var(--palette-paper);
 }
-:where([data-theme="sage"]) :is(.card, dialog) { background-color: var(--paper); }
-:where([data-theme="sage"]) .cell { --cell-paper: var(--paper); }
+:root[data-theme="herbal"] {
+  --bg: #dfe9dc;
+  --ink: #20372d;
+  --muted: #4a665a;
+  --green: #2f5c46;
+  --line: #a7baab;
+  --accent: #c9dbc9;
+  --paper: #eff5e9;
+}
+
+:where([data-theme="sage"], [data-theme="herbal"]) :is(.card, dialog) { background-color: var(--paper); }
+:where([data-theme="sage"], [data-theme="herbal"]) .cell { --cell-paper: var(--paper); }
 [data-theme="ink"] :is(header, .quick-toolbar, .game-actions) :is(button:not(.primary), summary, select):not(:disabled) {
   border-color: var(--palette-control-line);
+}
+
+:root[data-scenic-reward] .gc-theme-scene-page {
+  min-block-size: 100dvh;
+  background: var(--gc-scene-display, none) center / cover no-repeat var(--bg);
 }

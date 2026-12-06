@@ -2950,6 +2950,7 @@
     "في الوضع الحالي: {0}",
     "Nella posizione attuale: {0}"
   , "У поточній сітці: {0}"],
+  "Ilustracje sześciu motywów nagrodowych pochodzą z gry Osiem Asów i powstały w OpenAI ImageGen.": ["The six reward theme illustrations come from Eight Aces and were created with OpenAI ImageGen.", "Las ilustraciones de los seis temas de recompensa proceden de Ocho Ases y se crearon con OpenAI ImageGen.", "Die Illustrationen der sechs Belohnungsdesigns stammen aus Acht Asse und wurden mit OpenAI ImageGen erstellt.", "六款奖励主题的插图来自《八张A》，由 OpenAI ImageGen 创作。", "छह इनामी थीम के चित्र आठ इक्कों से लिए गए हैं और OpenAI ImageGen से बनाए गए हैं।", "Les illustrations des six thèmes de récompense proviennent de Huit As et ont été créées avec OpenAI ImageGen.", "الرسوم الخاصة بسمات المكافآت الست مأخوذة من لعبة الآسات الثمانية، وقد أُنشئت باستخدام OpenAI ImageGen.", "Le illustrazioni dei sei temi premio provengono da Otto Assi e sono state create con OpenAI ImageGen.", "Ілюстрації шести нагородних тем походять із гри «Вісім тузів» і створені за допомогою OpenAI ImageGen."],
   "Autorzy i licencje": [
     "Credits and licences",
     "Créditos y licencias",

@@ -1,7 +1,16 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.41.0';
+const cacheName = cachePrefix + '1.42.0';
 const scope = self.registration.scope;
 const assetNames = [
+  'andromeda-portrait.webp',
+  'starry-sky.webp',
+  'copper-portrait.webp',
+  'copper-table.webp',
+  'orange-grove.webp',
+  'beach.webp',
+  'tropics.webp',
+  'garden.webp',
+
   "shared-theme-gallery.js", "shared-theme-gallery.css",
   "shared-welcome.js", "shared-welcome.css",
   "shared-theme-components.css",
