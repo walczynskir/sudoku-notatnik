@@ -1,3 +1,8 @@
+# 1.43.9
+
+- Galeria motywów ma neutralne kolory i prostokątne kafelki. Kolory poszczególnych motywów widać w miniaturach plansz i stołów.
+- Miniatura Sudoku pokazuje zaznaczoną komórkę. Motyw Ukraina wykorzystuje niebieską ramkę planszy i żółte zaznaczenie.
+
 # 1.43.8
 
 - Kafelki standardowe mają ten sam układ i próbki kolorów. Podglądy w ramkach ładują się w miarę przewijania galerii.
