@@ -8,7 +8,7 @@
 [data-theme="obsidian"] .header-text-size input{accent-color:#d2ac67}
 [data-theme="obsidian"] main{padding-top:24px}
 [data-theme="obsidian"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
-[data-theme="obsidian"] .board-panel{background:#1d2a3c;border:1px solid #405069;border-radius:24px;padding:18px;box-shadow:0 8px 26px #f0e9dc05}
+[data-theme="obsidian"] .board-panel{background:#1d2a3c;border:1px solid #405069;box-shadow:0 8px 26px #f0e9dc05}
 [data-theme="obsidian"] button:not(.cell){background:#1d2a3c;color:#f0e9dc;font-weight:600}
 [data-theme="obsidian"] button.primary{background:#d2ac67;color:#f0e9dc;border-color:#d2ac67}
 [data-theme="obsidian"] .secondary{background:#263449;border-color:#52647b;color:#f0e9dc}
@@ -73,7 +73,6 @@
 @media(max-width:640px){
  [data-theme="obsidian"] header{padding:12px 14px;border-radius:0 0 22px 22px}
  [data-theme="obsidian"] main{padding:12px 8px 20px}
- [data-theme="obsidian"] .board-panel{padding:10px;border-radius:20px}
  [data-theme="obsidian"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
  [data-theme="obsidian"] .quick-toolbar .toolbar-action,[data-theme="obsidian"] .quick-toolbar summary{padding-inline:1px}
  html[lang="pl"][data-theme="obsidian"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,
@@ -103,7 +102,7 @@
 [data-theme="crown"] .header-text-size input{accent-color:#8b661e}
 [data-theme="crown"] main{padding-top:24px}
 [data-theme="crown"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
-[data-theme="crown"] .board-panel{background:#fff;border:1px solid #e1d4b5;border-radius:24px;padding:18px;box-shadow:0 8px 26px #342c2405}
+[data-theme="crown"] .board-panel{background:#fff;border:1px solid #e1d4b5;box-shadow:0 8px 26px #342c2405}
 [data-theme="crown"] button:not(.cell){background:#fff;color:#342c24;font-weight:600}
 [data-theme="crown"] button.primary{background:#8b661e;color:#342c24;border-color:#8b661e}
 [data-theme="crown"] .secondary{background:#f6eedc;border-color:#d9c69b;color:#342c24}
@@ -168,7 +167,6 @@
 @media(max-width:640px){
  [data-theme="crown"] header{padding:12px 14px;border-radius:0 0 22px 22px}
  [data-theme="crown"] main{padding:12px 8px 20px}
- [data-theme="crown"] .board-panel{padding:10px;border-radius:20px}
  [data-theme="crown"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
  [data-theme="crown"] .quick-toolbar .toolbar-action,[data-theme="crown"] .quick-toolbar summary{padding-inline:1px}
  html[lang="pl"][data-theme="crown"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,

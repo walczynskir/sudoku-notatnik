@@ -1,3 +1,7 @@
+# 1.45.2
+
+- Główny panel planszy przyjmuje kształt aktywnego motywu i ma większy odstęp pod komunikatem gry.
+
 # 1.45.1
 
 - Kształt przycisków narzędzi planszy, klawiatury 1–9 oraz paneli szybkich akcji i narzędzi wynika z aktywnego motywu.

@@ -8,7 +8,7 @@
 [data-theme="ukraine"] .header-text-size input{accent-color:var(--palette-accent)}
 [data-theme="ukraine"] main{padding-top:24px}
 [data-theme="ukraine"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
-[data-theme="ukraine"] .board-panel{background:var(--palette-paper);border:1px solid var(--palette-line);border-radius:24px;padding:18px;box-shadow:0 8px 26px #102c4a05}
+[data-theme="ukraine"] .board-panel{background:var(--palette-paper);border:1px solid var(--palette-line);box-shadow:0 8px 26px #102c4a05}
 [data-theme="ukraine"] button:not(.cell){background:var(--palette-paper);color:var(--palette-ink);font-weight:600}
 [data-theme="ukraine"] button.primary{background:var(--palette-accent);color:var(--palette-ink);border-color:var(--palette-accent)}
 [data-theme="ukraine"] .secondary{background:#f0f3f6;border-color:#c8d4df;color:var(--palette-ink)}
@@ -73,7 +73,6 @@
 @media(max-width:640px){
  [data-theme="ukraine"] header{padding:12px 14px;border-radius:0 0 22px 22px}
  [data-theme="ukraine"] main{padding:12px 8px 20px}
- [data-theme="ukraine"] .board-panel{padding:10px;border-radius:20px}
  [data-theme="ukraine"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
  [data-theme="ukraine"] .quick-toolbar .toolbar-action,[data-theme="ukraine"] .quick-toolbar summary{padding-inline:1px}
  html[lang="pl"][data-theme="ukraine"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,

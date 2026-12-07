@@ -8,7 +8,7 @@
 [data-theme="aurora"] .header-text-size input{accent-color:#654391}
 [data-theme="aurora"] main{padding-top:24px}
 [data-theme="aurora"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
-[data-theme="aurora"] .board-panel{background:#fff;border:1px solid #ded7ea;border-radius:24px;padding:18px;box-shadow:0 8px 26px #342a5205}
+[data-theme="aurora"] .board-panel{background:#fff;border:1px solid #ded7ea;box-shadow:0 8px 26px #342a5205}
 [data-theme="aurora"] button:not(.cell){background:#fff;color:#342a52;font-weight:600}
 [data-theme="aurora"] button.primary{background:#66509a;color:#342a52;border-color:#66509a}
 [data-theme="aurora"] .secondary{background:#f1edf7;border-color:#cdc0df;color:#342a52}
@@ -73,7 +73,6 @@
 @media(max-width:640px){
  [data-theme="aurora"] header{padding:12px 14px;border-radius:0 0 22px 22px}
  [data-theme="aurora"] main{padding:12px 8px 20px}
- [data-theme="aurora"] .board-panel{padding:10px;border-radius:20px}
  [data-theme="aurora"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
  [data-theme="aurora"] .quick-toolbar .toolbar-action,[data-theme="aurora"] .quick-toolbar summary{padding-inline:1px}
  html[lang="pl"][data-theme="aurora"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,
