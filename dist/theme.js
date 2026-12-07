@@ -59,6 +59,21 @@ function ensureRewardOption(select) {
   select.replaceChildren(...ids.map(id => new Option(themeName(id), id)), new Option(GamesChestThemeGallery.more, 'gallery'));
   select.value = ids.includes(active) ? active : defaultTheme;
 }
+const galleryPuzzle = [
+  '530070000', '600195000', '098000060',
+  '800060003', '400803001', '700020006',
+  '060000280', '000419005', '000080079'
+].join('');
+function previewBoard(theme) {
+  const board = document.createElement('span');
+  board.className = 'gc-gallery-sudoku-grid';
+  for (const digit of galleryPuzzle) {
+    const cell = document.createElement('span');
+    if (digit !== '0') cell.textContent = digit;
+    board.append(cell);
+  }
+  return GamesChestThemeGallery.scene({ theme, image: catalogue.pictures[theme], layout: 'sudoku', items: [board] });
+}
 function openGallery(trigger) {
   const active = current === 'contrast' ? previousTheme : current;
   GamesChestThemeGallery.open(document.getElementById('theme-gallery'), {
@@ -68,9 +83,7 @@ function openGallery(trigger) {
         reward: { goal, description: themeText('Ukończone łamigłówki'), count: completedPuzzles }
       })) : [])],
     featured, current: active, trigger, illustratedRewards,
-    preview: ({ id }) => GamesChestThemeGallery.scene({ theme: localSlot(id),
-      image: catalogue.pictures[localSlot(id)], layout: 'board', columns: 7,
-      items: [...'5  639  68  2  4 791   2  8  63  1 '] }),
+    preview: ({ id }) => previewBoard(localSlot(id)),
     choose: id => api.set(id)
   });
 }

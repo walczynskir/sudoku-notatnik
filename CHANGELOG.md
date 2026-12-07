@@ -1,3 +1,8 @@
+# 1.43.7
+
+- Kafelek i próbka motywu Ukraina pokazują niebieski oraz żółty z palety.
+- Miniatury motywów pokazują planszę Sudoku 9 × 9 z blokami 3 × 3.
+
 # 1.43.6
 
 - Pasek „Moje postępy” ma taki sam promień narożników jak kontrolki aktywnego motywu.
