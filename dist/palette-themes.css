@@ -90,6 +90,25 @@
 }
 [data-theme="night-sky"] .notes { font-weight: 600; }
 
+/* Keep board controls on the same shape as the shared game toolbar. */
+:root .quick-toolbar > button,
+:root .quick-toolbar > .toolbar-menu > summary,
+:root .quick-toolbar .toolbar-dropdown > button,
+#entry-controls .segmented,
+#entry-controls :is(.segmented, .keypad) > button,
+#fullscreen-shortcuts > button,
+:root .workspace aside button,
+:root .camera-actions > button {
+  border-radius: var(--palette-control-radius);
+}
+
+/* Panels use the palette shape with a smaller maximum radius for long menus. */
+:root .quick-toolbar,
+:root .quick-toolbar .toolbar-dropdown,
+:root .workspace aside > .card {
+  border-radius: min(var(--palette-control-radius), 16px);
+}
+
 /* Shade the board surface with the theme's accent, independently of digit color. */
 [data-theme] .cell {
   --cell-shade: var(--green);

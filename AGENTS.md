@@ -89,6 +89,8 @@ Stosuj [wspólne zasady wersjonowania Games Chest](docs/RELEASES.md) i skrypt `s
 
 - Palety motywów edytuj w `assets/base/shared-palettes.css` pakietu Games Chest UI. Rozgrywka i miniatury ustawiają `data-gc-palette` według katalogu. Style gry mapują wspólne zmienne na własne elementy planszy i stołu.
 
+- Przyciski narzędzi planszy, przełącznik trybu, klawiaturę 1–9 oraz panele szybkich akcji i narzędzi powiąż z `--palette-control-radius` w `palette-themes.css`. Zachowaj to przypisanie w układzie mobilnym i pełnoekranowym.
+
 - W motywie Klasyczny kontrolki nagłówka, przyciski belki i pasek „Moje postępy” mają prostokątne narożniki (0 px). W Szałwii promień wspólnych kontrolek wynosi 8 px.
 
 - Galeria motywów ma własne prostokątne kafelki, neutralną paletę i wariant wysokiego kontrastu. Kolory poszczególnych motywów pokazują miniatury plansz i stołów.

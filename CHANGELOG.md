@@ -1,3 +1,7 @@
+# 1.45.1
+
+- Kształt przycisków narzędzi planszy, klawiatury 1–9 oraz paneli szybkich akcji i narzędzi wynika z aktywnego motywu.
+
 # 1.45.0
 
 - Okno „Nowa gra” korzysta ze wspólnego układu, przycisku zamykania i obsługi fokusu.
