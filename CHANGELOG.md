@@ -1,3 +1,8 @@
+# 1.43.8
+
+- Kafelki standardowe mają ten sam układ i próbki kolorów. Podglądy w ramkach ładują się w miarę przewijania galerii.
+- Zmniejszono pracę przy rysowaniu plansz w galerii i pominięto dodatkowe tłumaczenie jej etykiet.
+
 # 1.43.7
 
 - Kafelek i próbka motywu Ukraina pokazują niebieski oraz żółty z palety.

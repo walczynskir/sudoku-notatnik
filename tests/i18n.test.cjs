@@ -61,7 +61,7 @@ test('footer mutations do not rewrite an unchanged document language',()=>{
   querySelector:()=>null,dispatchEvent(){}
  };
  const context={
-  document,navigator:{languages:['pl']},NodeFilter:{SHOW_TEXT:4},
+  document,navigator:{languages:['pl']},Node:{ELEMENT_NODE:1},NodeFilter:{SHOW_TEXT:4},
   Event:class{},localStorage:{getItem:()=>null,setItem(){}},
   MutationObserver:class{constructor(callback){observeBody=callback; }observe(){}},
   queueMicrotask:callback=>pending.push(callback)
@@ -70,7 +70,11 @@ test('footer mutations do not rewrite an unchanged document language',()=>{
  context.SudokuI18n.setLanguage('ar');
  assert.deepEqual(values,{lang:'ar',dir:'rtl'});
  assert.deepEqual(writes,['lang','dir']);
- observeBody();
+ const gallery={nodeType:1,closest:selector=>selector.includes('.gc-theme-gallery')?gallery:null};
+ observeBody([{target:gallery}]);
+ assert.equal(pending.length,0);
+ const footer={nodeType:1,closest:()=>null};
+ observeBody([{target:footer}]);
  pending.shift()();
  assert.deepEqual(writes,['lang','dir']);
 });

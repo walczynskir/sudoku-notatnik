@@ -30,6 +30,7 @@ function text(source,lang=language,depth=0){
 const api={languages,resolveLanguage,text,get language(){return language;}};root.SudokuI18n=api;if(typeof module!=='undefined')module.exports=api;
 if(typeof document==='undefined')return;
 const originalText=new WeakMap(),originalAttributes=new WeakMap();
+const localizedGallery='.gc-theme-gallery, #theme-trigger';
 function translateNode(node){
  const value=node.nodeValue;if(!value?.trim()||node.parentElement?.closest('script,style,textarea,#language-select,[translate="no"]'))return;
  const saved=originalText.get(node),source=saved&&value===saved.translated?saved.source:value;
@@ -37,7 +38,7 @@ function translateNode(node){
  originalText.set(node,{source,translated});if(value!==translated)node.nodeValue=translated;
 }
 function translateElement(el){
- if(el.closest('#language-select'))return;
+ if(el.closest('#language-select, '+localizedGallery))return;
  let stored=originalAttributes.get(el);if(!stored){stored={};originalAttributes.set(el,stored);}
  for(const attr of ['aria-label','title','placeholder']){if(!el.hasAttribute(attr))continue;const value=el.getAttribute(attr),old=stored[attr],source=old&&old.translated===value?old.source:value,translated=text(source);stored[attr]={source,translated};if(value!==translated)el.setAttribute(attr,translated);}
 }
@@ -55,5 +56,9 @@ try{const saved=localStorage.getItem('sudoku-language');language=languages.inclu
 api.setLanguage=lang=>{if(!languages.includes(lang))return;language=lang;select.value=lang;try{localStorage.setItem('sudoku-language',lang);}catch{}apply();document.dispatchEvent(new Event('sudoku-language-change'));};
 select.value=language;select.addEventListener('change',()=>api.setLanguage(select.value));
 apply();document.dispatchEvent(new Event('sudoku-language-change'));let queued=false;
-new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;apply();});}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
+new MutationObserver(records=>{
+ if(queued||records.every(({target})=>(target.nodeType===Node.ELEMENT_NODE?target:target.parentElement)?.closest(localizedGallery)))return;
+ queued=true;
+ queueMicrotask(()=>{queued=false;apply();});
+}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
 })(globalThis);

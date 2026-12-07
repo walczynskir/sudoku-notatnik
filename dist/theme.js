@@ -67,9 +67,12 @@ const galleryPuzzle = [
 function previewBoard(theme) {
   const board = document.createElement('span');
   board.className = 'gc-gallery-sudoku-grid';
-  for (const digit of galleryPuzzle) {
+  for (const [index, digit] of Array.from(galleryPuzzle).entries()) {
+    if (digit === '0') continue;
     const cell = document.createElement('span');
-    if (digit !== '0') cell.textContent = digit;
+    cell.style.insetBlockStart = `${Math.floor(index / 9) * 100 / 9}%`;
+    cell.style.insetInlineStart = `${(index % 9) * 100 / 9}%`;
+    cell.textContent = digit;
     board.append(cell);
   }
   return GamesChestThemeGallery.scene({ theme, image: catalogue.pictures[theme], layout: 'sudoku', items: [board] });
