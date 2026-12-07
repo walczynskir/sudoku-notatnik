@@ -1,3 +1,7 @@
+# 1.45.4
+
+- Belka najpierw zmniejsza odstępy między ikonami, a dopiero w razie potrzeby otwiera miejsce na przycisk „…”.
+
 # 1.45.3
 
 - Na telefonach główny panel ma szerokość pozostałych paneli, a plansza zachowuje dotychczasowy rozmiar i wyśrodkowanie.
