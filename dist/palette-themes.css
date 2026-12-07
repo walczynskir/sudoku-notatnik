@@ -36,7 +36,7 @@
     background: var(--palette-paper);
     border-color: var(--line);
   }
-  & :is(.quick-toolbar, .segmented, .solved-banner, #board-state, #hint-guide, #my-progress, .difficulty-tile) {
+  & :is(.quick-toolbar, .segmented, .solved-banner, #board-state, #hint-guide, .difficulty-tile) {
     background: var(--accent);
     color: var(--ink);
     border-color: var(--line);
