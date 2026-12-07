@@ -68,7 +68,7 @@ function openGallery(trigger) {
         reward: { goal, description: themeText('Ukończone łamigłówki'), count: completedPuzzles }
       })) : [])],
     featured, current: active, trigger, illustratedRewards,
-    preview: ({ id }) => GamesChestThemeGallery.scene({ palette: id === 'herbal' ? 'sage' : themePalette(id),
+    preview: ({ id }) => GamesChestThemeGallery.scene({ theme: localSlot(id),
       image: catalogue.pictures[localSlot(id)], layout: 'board', columns: 7,
       items: [...'5  639  68  2  4 791   2  8  63  1 '] }),
     choose: id => api.set(id)
@@ -79,6 +79,7 @@ function apply(value) {
  const html=document.documentElement;
  const palette=themePalette(current);
  html.dataset.theme=palette;
+ html.dataset.gcPalette=localSlot(current);
  if(illustratedRewards && Object.hasOwn(collectionGoals,current)) html.dataset.scenicReward=localSlot(current);
  else delete html.dataset.scenicReward;
  const meta=document.querySelector('meta[name="theme-color"]');

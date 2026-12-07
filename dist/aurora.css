@@ -1,5 +1,5 @@
 /* Zorza: local reward theme; pale mint, plum and white. */
-:root[data-theme="aurora"]{--bg:#f4f2fa;--ink:#342a52;--muted:#706582;--green:#654391;--line:#ded7ea;--accent:#eee6f7;--aurora-orange:#66509a;--aurora-amber:#66509a}
+:root[data-theme="aurora"]{--bg:var(--palette-bg);--ink:var(--palette-ink);--muted:var(--palette-muted);--green:#654391;--line:var(--palette-line);--accent:var(--palette-wash);--aurora-orange:#66509a;--aurora-amber:#66509a}
 [data-theme="aurora"] body{background:#f4f2fa;color:#342a52}
 [data-theme="aurora"] header{background:#66509a;border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #65439108}
 [data-theme="aurora"] .brand,[data-theme="aurora"] .logo,[data-theme="aurora"] .header-text-size{color:#342a52}

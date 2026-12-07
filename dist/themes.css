@@ -209,13 +209,13 @@ header .header-preferences .language-picker{margin:0;min-width:0}
   --paper: var(--palette-paper);
 }
 :root[data-theme="herbal"] {
-  --bg: #dfe9dc;
-  --ink: #20372d;
-  --muted: #4a665a;
-  --green: #2f5c46;
-  --line: #a7baab;
-  --accent: #c9dbc9;
-  --paper: #eff5e9;
+  --bg: var(--palette-bg);
+  --ink: var(--palette-ink);
+  --muted: var(--palette-muted);
+  --green: var(--palette-accent);
+  --line: var(--palette-line);
+  --accent: var(--palette-wash);
+  --paper: var(--palette-paper);
 }
 
 :where([data-theme="sage"], [data-theme="herbal"]) :is(.card, dialog) { background-color: var(--paper); }

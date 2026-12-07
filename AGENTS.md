@@ -26,8 +26,6 @@
 
 - W pełnym ekranie centruj grupy przycisków gry względem stołu i uwzględniaj bezpieczne odstępy ekranu, na wzór Domino. Sprawdź układ na szerokim ekranie i telefonie w poziomie.
 
-- Wspólne kolory motywów edytuj w sudoku/dist/shared-palettes.css i kopiuj plik bez zmian do Domino i Ośmiu Asów. W arkuszu danej gry mapuj wspólne zmienne na jej własne elementy interfejsu.
-
 - Przed zmianą lub publikacją pobierz aktualny main źródeł i GitHub Pages, porównaj oba z kopią roboczą i zachowaj nowsze zmiany. Zachowaj wspólny identyfikator Umami Games Chest oraz tag eight-aces. Po publikacji sprawdź publiczny adres i zapisz oba commity.
 
 # Wydania Sudoku
@@ -86,6 +84,8 @@ Stosuj [wspólne zasady wersjonowania Games Chest](docs/RELEASES.md) i skrypt `s
 - Gra przekazuje miniatury, katalog i warunki odblokowania. Komponent obsługuje podział na motywy zwykłe i nagrody, postęp, wybór i fokus.
 
 ## Wybór motywu i galeria
+
+- Palety motywów edytuj w `assets/base/shared-palettes.css` pakietu Games Chest UI. Rozgrywka i miniatury ustawiają `data-gc-palette` według katalogu. Style gry mapują wspólne zmienne na własne elementy planszy i stołu.
 
 - Przycisk zamykania galerii korzysta ze wspólnej okrągłej kontrolki z ikoną × i polem dotykowym 44 × 44 px. Jego wygląd definiuje biblioteka.
 
