@@ -17,7 +17,6 @@
 /* Game actions stay outside the board panel, in the same place for every theme. */
 html[data-theme] .workspace{row-gap:12px}
 html[data-theme] .game-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;min-width:0;margin:0 0 2px;direction:ltr}
-html[data-theme] .game-actions button{max-width:100%;min-height:44px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;border-radius:var(--palette-toolbar-radius,var(--contrast-control-radius,8px))}
 html[data-theme] .game-actions #open-help{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 html[data-theme] .game-actions .help-open-label{display:inline}
 html[data-theme] .game-actions button:not(.shared-settings-button){min-width:0;padding:10px 16px}

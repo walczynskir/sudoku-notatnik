@@ -41,10 +41,11 @@
     document.getElementById(open ? 'fullscreen-hint' : 'hint-home').append(hintResult);
     hintReveal.textContent = open ? 'Pokaż pola' : 'Pokaż pola i wyjaśnienie ruchu';
     const label = open ? 'Wyjdź z pełnego ekranu' : 'Pełny ekran';
-    button.querySelector('.fullscreen-label').textContent = label;
+    document.getElementById('fullscreen-label').textContent = label;
     button.setAttribute('aria-label', label);
     button.title = label;
     button.setAttribute('aria-pressed', String(open));
+    globalThis.SudokuToolbar.refresh();
     window.scrollTo(0, open ? 0 : previousScroll);
     if (open) fitBoard();
     else {
@@ -76,7 +77,7 @@
         !compact() || document.querySelector('dialog[open]')) return;
     event.preventDefault();
     setLayout(false);
-    button.focus();
+    GamesChestToolbar.focus(button);
   });
   window.addEventListener('resize', fitBoard);
   const observer = new ResizeObserver(fitBoard);

@@ -54,8 +54,10 @@ if(restoredChoice){
  levelSelect.value=restoredChoice.level;
  for(const [index,input] of levelInputs.entries())input.checked=pickerLevels[index]===restoredChoice.level;
 }
-async function showPicker(){
+let pickerOpener;
+async function showPicker(opener){
  if(start.disabled)return;
+ pickerOpener=opener;
  const request=++epoch;
  notesPreference.checked=autoNotes;
  dialog.showModal();
@@ -72,12 +74,12 @@ async function showPicker(){
   if(request===epoch)setBusy(false);
  }
 }
-openPicker.onclick=showPicker;
+openPicker.onclick=()=>showPicker(openPicker);
 quickStart.onclick=()=>{
  const choice=lastChoice();
- return choice?loadPuzzle(choice.isDaily,choice.level):showPicker();
+ return choice?loadPuzzle(choice.isDaily,choice.level):showPicker(quickStart);
 };
-dialog.addEventListener('close',()=>{epoch++;setBusy(false);});
+dialog.addEventListener('close',()=>{epoch++;setBusy(false);pickerOpener?.focus?.({preventScroll:true});});
 levelSelect.onchange=countLabel;
 
 async function loadPuzzle(isDaily,level=selectedLevel()){
