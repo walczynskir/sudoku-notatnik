@@ -29,7 +29,7 @@
    modal.style.cssText='box-sizing:border-box;max-width:calc(100% - 24px);width:480px;max-height:90dvh;overflow:auto;padding:22px;background:var(--bg,#fff);color:var(--ink,#111);font:inherit;line-height:1.5';
    const title=document.createElement('h2');title.id='backup-recovery-title';title.style.cssText='font-size:1.25em;line-height:1.4;margin-top:0';
    const description=document.createElement('p');description.id='backup-recovery-message';
-   const retry=document.createElement('button');retry.type='button';retry.id='backup-recovery-retry';retry.style.cssText='min-width:44px;min-height:44px;padding:8px 16px;font:inherit;white-space:normal';
+   const retry=document.createElement('button');retry.type='button';retry.id='backup-recovery-retry';retry.className='gc-dialog-button';retry.style.cssText='min-width:44px;min-height:44px;padding:8px 16px;font:inherit;white-space:normal';
    retry.onclick=()=>{try{guard.recover();modal.close();document.dispatchEvent(new Event('sudoku-storage-recovered'));}catch{show();}};
    modal.addEventListener('cancel',event=>event.preventDefault());
    modal.append(title,description,retry);document.body.append(modal);

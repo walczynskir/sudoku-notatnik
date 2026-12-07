@@ -7,7 +7,6 @@
 #preferences-dialog .settings-summary{direction:inherit}
 [dir="rtl"] #preferences-dialog .settings-summary{direction:rtl}
 #preferences-dialog .settings-heading form{flex:none;margin:0}
-#preferences-dialog button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--contrast-control-radius,8px)}
 #preferences-dialog .setting-info{font-size:20px}
 #preferences-dialog .setting-row input{accent-color:var(--green)}
 #preferences-dialog .setting-description .help{color:var(--ink);margin:0 0 8px}

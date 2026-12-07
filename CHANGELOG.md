@@ -1,3 +1,7 @@
+# 1.45.6
+
+- Ustawienia i okna dialogowe korzystają ze wspólnych stylów przycisków zależnych od motywu.
+
 # 1.45.5
 
 - W motywie Klasyczny przyciski mają wyraźniejsze obramowanie ze wspólnej palety.

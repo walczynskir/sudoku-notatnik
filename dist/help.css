@@ -1,8 +1,8 @@
 /* A demonstration, deliberately separate from the playable cells. */
 #help-dialog{width:min(620px,calc(100% - 24px));max-height:90dvh;padding:22px;color:var(--ink);font:inherit;line-height:1.6;overflow:auto;overscroll-behavior:contain}
 #help-dialog .help-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
-#help-dialog h2{font-size:24px;margin:0}#help-dialog h3{font-size:17px;line-height:1.4;margin:16px 0 8px}#help-dialog p{margin:8px 0 12px}#help-dialog #help-close{font-size:24px;min-width:44px;padding:4px 10px;color:var(--ink);background:var(--bg)}
-#help-dialog .help-demo-controls{display:flex;gap:8px;margin-top:16px}#help-dialog .help-demo-controls button{flex:1;min-width:0;min-height:44px;padding:8px;font-size:13px;border:1px solid var(--line);color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+#help-dialog h2{font-size:24px;margin:0}#help-dialog h3{font-size:17px;line-height:1.4;margin:16px 0 8px}#help-dialog p{margin:8px 0 12px}
+#help-dialog .help-demo-controls{display:flex;gap:8px;margin-top:16px}#help-dialog .help-demo-controls button{flex:1;font-size:13px}
 #help-dialog #help-step{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);margin-bottom:0}#help-dialog #help-description{min-height:5em}#help-dialog #help-scene{background:var(--bg);border:1px solid var(--line);padding:16px;border-radius:8px;display:grid;place-items:center}
 #help-dialog .help-demo-grid{width:min(270px,100%);aspect-ratio:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));border:2px solid var(--ink);background:var(--bg)}
 #help-dialog .help-demo-cell{display:grid;place-items:center;min-width:0;min-height:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:500 18px/1 system-ui,sans-serif;color:var(--ink)}
