@@ -1,3 +1,7 @@
+# 1.43.3
+
+- Przycisk „Kontrast” korzysta ze wspólnego kształtu aktywnego motywu.
+
 # 1.43.2
 
 - Rozgrywka i galeria korzystają ze wspólnych palet Games Chest UI.
