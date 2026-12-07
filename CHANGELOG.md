@@ -1,3 +1,7 @@
+# 1.45.0
+
+- Okno „Nowa gra” korzysta ze wspólnego układu, przycisku zamykania i obsługi fokusu.
+
 # 1.44.0
 
 - Wspólna belka dopasowuje przyciski i przenosi akcje do menu „Więcej opcji” przy braku miejsca.

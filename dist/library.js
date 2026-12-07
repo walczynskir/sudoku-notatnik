@@ -60,7 +60,7 @@ async function showPicker(opener){
  pickerOpener=opener;
  const request=++epoch;
  notesPreference.checked=autoNotes;
- dialog.showModal();
+ showNewGameDialog({opener});
  setBusy(true);
  status.textContent='Wczytywanie biblioteki…';
  try{
@@ -79,7 +79,8 @@ quickStart.onclick=()=>{
  const choice=lastChoice();
  return choice?loadPuzzle(choice.isDaily,choice.level):showPicker(quickStart);
 };
-dialog.addEventListener('close',()=>{epoch++;setBusy(false);pickerOpener?.focus?.({preventScroll:true});});
+dialog.addEventListener('close',()=>{epoch++;setBusy(false);});
+const showNewGameDialog=root.GamesChestNewGameDialog.mount(dialog);
 levelSelect.onchange=countLabel;
 
 async function loadPuzzle(isDaily,level=selectedLevel()){
@@ -116,13 +117,13 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
    persist();
    if(preview)root.SudokuTechniqueRewards?.begin({...record,previewLevel});
    if(!isolated)root.SudokuProgress?.begin({...record,level:sourceLevel,techniqueLevel:previewLevel},dailyDate);
-  });
+  },fromPicker?pickerOpener:quickStart);
  }catch{
   if(request!==epoch||(fromPicker&&!dialog.open))return;
   const error='Nie udało się wczytać planszy. Spróbuj ponownie; obecne sudoku pozostaje bez zmian.';
   if(!fromPicker){
    if(document.querySelector('dialog[open]'))return;
-   dialog.showModal();
+   showNewGameDialog({opener:quickStart});
   }
   status.textContent=error;
  }finally{

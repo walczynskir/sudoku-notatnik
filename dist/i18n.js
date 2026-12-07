@@ -30,7 +30,7 @@ function text(source,lang=language,depth=0){
 const api={languages,resolveLanguage,text,get language(){return language;}};root.SudokuI18n=api;if(typeof module!=='undefined')module.exports=api;
 if(typeof document==='undefined')return;
 const originalText=new WeakMap(),originalAttributes=new WeakMap();
-const localizedGallery='.gc-theme-gallery, #theme-trigger, .gc-toolbar-panel, .gc-toolbar-more, .gc-new-game';
+const localizedGallery='.gc-theme-gallery, #theme-trigger, .gc-toolbar-panel, .gc-toolbar-more, .gc-new-game, .gc-new-game-dialog__close, [data-gc-dialog-cancel]';
 function translateNode(node){
  const value=node.nodeValue;if(!value?.trim()||node.parentElement?.closest('script,style,textarea,#language-select,[translate="no"]'))return;
  const saved=originalText.get(node),source=saved&&value===saved.translated?saved.source:value;

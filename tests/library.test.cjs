@@ -1,3 +1,4 @@
+const dialogComponent={mount: dialog=>()=>dialog.showModal()};
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),S=require('../dist/logic.js'),L=require('../dist/library.js'),{validatePuzzle}=require('../scripts/library/validate.cjs');
 const base=path.join(__dirname,'../dist/puzzles'),manifest=JSON.parse(fs.readFileSync(path.join(base,'manifest.json'),'utf8'));
 test('10,000 unique catalog records are intact and uniquely solvable, with complete solving profiles',()=>{
@@ -11,7 +12,7 @@ test('offline validator rejects malformed, conflicting and nonunique puzzles',()
 
 test('completion tracking persists once and does not count a board with altered starting clues',()=>{
  const vm=require('node:vm'),source=fs.readFileSync(require.resolve('../dist/library.js'),'utf8'),givens='530070000600195000098000060800060003400803001700020006060000280000419005000080079',solution=[...'534678912672195348198342567859761423426853791713924856961537284287419635345286179'].map(Number),record={id:'0123456789abcdef',givens,level:'easy',rating:1.2};
- function context(){const storage={value:JSON.stringify({recent:[record],completed:[]})},elements=new Map(),c={save(){},render(){},Sudoku:S,initial:{values:[...givens].map(Number)},state:{values:[...givens].map(Number)},document:{getElementById(id){if(!elements.has(id))elements.set(id,{value:'medium',classList:{toggle(){}},addEventListener(){}});return elements.get(id);}},localStorage:{getItem:()=>storage.value,setItem:(k,v)=>storage.value=v},Map,Set,Date,URL,fetch(){throw Error('unexpected fetch');}};vm.createContext(c);vm.runInContext(source,c);return {c,storage,elements};}
+ function context(){const storage={value:JSON.stringify({recent:[record],completed:[]})},elements=new Map(),c={save(){},render(){},Sudoku:S,initial:{values:[...givens].map(Number)},state:{values:[...givens].map(Number)},document:{getElementById(id){if(!elements.has(id))elements.set(id,{value:'medium',classList:{toggle(){}},addEventListener(){}});return elements.get(id);}},localStorage:{getItem:()=>storage.value,setItem:(k,v)=>storage.value=v},Map,Set,Date,URL,fetch(){throw Error('unexpected fetch');}};c.GamesChestNewGameDialog=dialogComponent;vm.createContext(c);vm.runInContext(source,c);return {c,storage,elements};}
  let {c,storage,elements}=context();assert.equal(c.state.givens.join(''),givens);for(const level of ['easy','medium','hard','expert']){const input=elements.get('library-level-'+level);input.value=level;input.checked=true;input.onchange();assert.equal(elements.get('library-level').value,level);}c.SudokuLibrary.onRender(givens,true,solution);c.SudokuLibrary.onRender(givens,true,solution);assert.deepEqual(JSON.parse(storage.value).completed,[record.id]);assert.equal(elements.get('library-current').hidden,false);c.SudokuLibrary.onRender('0'.repeat(81),false,Array(81).fill(0));assert.equal(elements.get('library-current').hidden,true);
  ({c,storage}=context());const wrong=[...solution];wrong[0]=3;c.SudokuLibrary.onRender(givens,true,wrong);assert.deepEqual(JSON.parse(storage.value).completed,[]);
 });
@@ -19,14 +20,14 @@ test('completion tracking persists once and does not count a board with altered 
 test('closing the picker during a delayed puzzle load never replaces the existing board',async()=>{
  const vm=require('node:vm'),source=fs.readFileSync(require.resolve('../dist/library.js'),'utf8'),elements=new Map(),handlers={},pending={};let replaced=0;
  const c={save(){},render(){},Sudoku:S,initial:{values:Array(81).fill(0)},state:{values:Array(81).fill(0)},document:{baseURI:'http://localhost/',getElementById(id){if(!elements.has(id))elements.set(id,{value:'medium',checked:false,open:false,classList:{toggle(){}},addEventListener(name,fn){handlers[name]=fn;},showModal(){this.open=true;},close(){this.open=false;handlers.close?.();}});return elements.get(id);}},localStorage:{getItem:()=>null,setItem(){}},URL,replace(){replaced++;},fetch:async url=>{if(url.pathname.endsWith('manifest.json'))return {ok:true,json:async()=>manifest};return new Promise(resolve=>{pending.resolve=()=>resolve({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(base,path.basename(url.pathname)),'utf8'))});});}};
- vm.createContext(c);vm.runInContext(source,c);await elements.get('open-library').onclick();const load=elements.get('library-start').onclick();await new Promise(resolve=>setImmediate(resolve));assert(pending.resolve);elements.get('library-dialog').close();pending.resolve();await load;assert.equal(replaced,0);
+ c.GamesChestNewGameDialog=dialogComponent;vm.createContext(c);vm.runInContext(source,c);await elements.get('open-library').onclick();const load=elements.get('library-start').onclick();await new Promise(resolve=>setImmediate(resolve));assert(pending.resolve);elements.get('library-dialog').close();pending.resolve();await load;assert.equal(replaced,0);
 });
 
 for(const level of L.levels)test('daily button loads the chosen difficulty: '+level,async()=>{
  const vm=require('node:vm'),source=fs.readFileSync(require.resolve('../dist/library.js'),'utf8'),elements=new Map(),handlers={},requests=[];let loaded=null,saved=null;
  class FixedDate extends Date{constructor(...args){super(...(args.length?args:['2026-11-01T12:00:00Z']));}}
  const c={save(){},render(){},Sudoku:S,initial:{values:Array(81).fill(0)},state:{values:Array(81).fill(0)},Date:FixedDate,URL,document:{baseURI:'http://localhost/',getElementById(id){if(!elements.has(id))elements.set(id,{value:'medium',checked:false,open:false,classList:{toggle(){}},addEventListener(name,fn){handlers[name]=fn;},showModal(){this.open=true;},close(){this.open=false;handlers.close?.();}});return elements.get(id);}},localStorage:{getItem:()=>null,setItem(k,v){saved=JSON.parse(v);}},replace(board,label,accept){loaded=board;accept();},fetch:async url=>{const file=path.basename(url.pathname);requests.push(file);return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(base,file),'utf8'))};}};
- vm.createContext(c);vm.runInContext(source,c);await elements.get('open-library').onclick();const radio=elements.get('library-level-'+level);radio.value=level;radio.checked=true;radio.onchange();await elements.get('library-daily').onclick();
+ c.GamesChestNewGameDialog=dialogComponent;vm.createContext(c);vm.runInContext(source,c);await elements.get('open-library').onclick();const radio=elements.get('library-level-'+level);radio.value=level;radio.checked=true;radio.onchange();await elements.get('library-daily').onclick();
  const ids=manifest.levels[level].chunks.flatMap(c=>c.ids),expectedId=L.dailyId(ids,'2026-11-01'),chunk=manifest.levels[level].chunks.find(c=>c.ids.includes(expectedId)),record=JSON.parse(fs.readFileSync(path.join(base,chunk.file),'utf8')).find(r=>r.id===expectedId);
  assert(loaded);assert.equal(loaded.values.join(''),record.givens);assert.equal(saved.recent[0].level,level);assert.equal(saved.recent[0].id,expectedId);assert.deepEqual(requests,['manifest.json',chunk.file]);
 });
@@ -54,7 +55,7 @@ test('pending replacement does not change library storage and commits once on ac
  URL,replace(board,label,fn){accept=fn;},
  SudokuProgress:{begin:r=>begun.push(r.id),onBoard(){}},
  fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(base,path.basename(url.pathname)),'utf8'))})};
- vm.createContext(c);vm.runInContext(source,c);
+ c.GamesChestNewGameDialog=dialogComponent;vm.createContext(c);vm.runInContext(source,c);
  await elements.get('open-library').onclick();
  await elements.get('library-start').onclick();
  assert.equal(storage['sudoku-library-v1'],undefined);
