@@ -1,3 +1,7 @@
+# 1.45.5
+
+- W motywie Klasyczny przyciski mają wyraźniejsze obramowanie ze wspólnej palety.
+
 # 1.45.4
 
 - Belka najpierw zmniejsza odstępy między ikonami, a dopiero w razie potrzeby otwiera miejsce na przycisk „…”.

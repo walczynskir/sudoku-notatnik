@@ -27,4 +27,7 @@ html[data-theme] .game-actions button:not(.shared-settings-button){min-width:0;p
 /* Related preferences join help on the right without hiding either action. */
 html[data-theme] .game-secondary{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-left:auto;min-width:0;max-width:100%}
 html[data-theme] .game-actions #open-preferences{flex:none;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+:root[data-gc-palette="classic"] .game-actions :is(#open-help, #open-preferences) {
+  border-color: var(--palette-control-line);
+}
 @media(max-width:640px){html[data-theme] .game-secondary{gap:6px}}
