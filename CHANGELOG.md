@@ -1,3 +1,7 @@
+# 1.43.12
+
+- Przy małej szerokości przycisku motywu próbka koloru przesuwa się nad nazwę, która zachowuje rozmiar tekstu.
+
 # 1.43.11
 
 - Skrócono polską nazwę motywu „Pomarańczowy gaj” do „Pomarańcze”.
