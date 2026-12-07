@@ -1,3 +1,7 @@
+# 1.45.3
+
+- Na telefonach główny panel ma szerokość pozostałych paneli, a plansza zachowuje dotychczasowy rozmiar i wyśrodkowanie.
+
 # 1.45.2
 
 - Główny panel planszy przyjmuje kształt aktywnego motywu i ma większy odstęp pod komunikatem gry.

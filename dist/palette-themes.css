@@ -111,7 +111,8 @@
 }
 
 :root .board-panel {
-  padding: clamp(10px, 2.5vw, 18px);
+  --sudoku-board-panel-inset: clamp(10px, 2.5vw, 18px);
+  padding: var(--sudoku-board-panel-inset);
   padding-block-end: 18px;
 }
 
