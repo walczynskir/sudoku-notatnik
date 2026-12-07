@@ -1,3 +1,7 @@
+# 1.43.4
+
+- Wybór języka i motywu oraz pasek „Moje postępy” przejmują kształt aktywnego motywu.
+
 # 1.43.3
 
 - Przycisk „Kontrast” korzysta ze wspólnego kształtu aktywnego motywu.

@@ -6,9 +6,7 @@
 .progress-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .progress-calendar span{padding:8px 3px;text-align:center;border:1px solid var(--line);border-radius:6px;font-size:12px}
 .progress-calendar .day-done{background:var(--green);color:white;font-weight:bold}
-html[data-theme] #my-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;width:100%;max-width:100%;padding:10px 14px;margin:0 0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:start;white-space:normal;border-radius:14px}
-html[data-theme="ink"] #my-progress,html[data-theme="studio"] #my-progress{border-radius:3px}
-html[data-theme="sage"] #my-progress{border-radius:8px}
+html[data-theme] #my-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;width:100%;max-width:100%;padding:10px 14px;margin:0 0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:start;white-space:normal;}
 .goal-settings{display:grid;gap:10px}.goal-settings label{font-weight:bold}.goal-settings select{width:100%;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .goal-summary{font-weight:600;line-height:1.5;margin:0}.progress-details{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.progress-details>summary{font-weight:600;cursor:pointer;padding-block:8px}
 
@@ -26,7 +24,6 @@ html[data-theme="sage"] #my-progress{border-radius:8px}
 .badge-state{font-weight:bold}.badge-toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;max-width:min(420px,calc(100vw - 24px));padding:12px 18px;margin:0;background:var(--bg);color:var(--ink);border:2px solid var(--green);border-radius:12px;box-shadow:0 4px 18px #0002;pointer-events:none;font-size:13px}
 html[data-theme="contrast"] .badge-card,html[data-theme="contrast"] .badge-emblem{background:#fff!important;color:#000!important;border:2px solid #000;clip-path:none}
 @media(max-width:360px){.badge-card{padding:10px 7px}.badge-card strong{font-size:12px}}
-
 
 /* Keep the complete progress panel in one UI font, including native details. */
 :root{--progress-font:Arial,Helvetica,sans-serif}
