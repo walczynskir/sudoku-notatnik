@@ -1,3 +1,7 @@
+# 1.45.8
+
+- W Granacie selektory, przycisk „Kontrast” i przyciski Sudoku korzystają z promienia narożników wspólnej palety.
+
 # 1.45.7
 
 - Wspólny układ pól języka i motywu zachowuje pełne nazwy motywów także z A+.

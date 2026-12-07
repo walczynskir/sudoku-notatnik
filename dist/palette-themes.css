@@ -6,7 +6,6 @@
   --line: var(--palette-line);
   --green: var(--palette-accent);
   --accent: var(--palette-wash);
-  --contrast-control-radius: 999px;
   --hint-a-bg: #dceefb;
   --hint-a-ink: #15537d;
   --hint-b-bg: #f0e2fa;
@@ -47,8 +46,8 @@
     border-color: var(--line);
   }
   & #review-grid input { background: var(--palette-paper); color: var(--ink); border-color: var(--line); }
-  & :is(button:not(.cell), .quick-toolbar summary) {
-    border-radius: var(--contrast-control-radius);
+  & button:where(:not(.cell)) {
+    border-radius: var(--palette-control-radius);
   }
   & :is(button.primary, .toolbar-save, .segmented .active, .difficulty-choice input:checked + .difficulty-tile) {
     background: var(--palette-primary-bg);

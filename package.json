@@ -1,7 +1,7 @@
 {
   "name": "sudoku-notatnik",
   "private": true,
-  "version": "1.45.7",
+  "version": "1.45.8",
   "gamesChestUI": {
     "game": "sudoku-notatnik",
     "site": "dist",
