@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.47.6';
+const cacheName = cachePrefix + '1.47.7';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-footer.css",
