@@ -1,3 +1,7 @@
+# 1.45.9
+
+- Okno „Nowa gra” ma nagłówek na wzór „Ustawień” i ten sam przycisk zamykania ×.
+
 # 1.45.8
 
 - W Granacie selektory, przycisk „Kontrast” i przyciski Sudoku korzystają z promienia narożników wspólnej palety.
