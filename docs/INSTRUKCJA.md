@@ -6,7 +6,7 @@ Język zmienisz listą z symbolem globu w nagłówku. Dostępne: polski, angiels
 
 1. Kliknij wyróżniony przycisk **Nowa gra** po lewej stronie paska tuż nad panelem gry.
 2. W otwartym oknie zaznacz poziom: **Na początek**, **Łatwy**, **Wymagający**, **Ekspert**, **Ekstremalny** lub **Arcymistrzowski**. Wybrany poziom ma mocno wyróżnione tło; na telefonie kafelki układają się w dwa rzędy.
-3. Opcjonalnie zaznacz **Pokaż kandydatów od razu**, a potem kliknij **Losuj sudoku** lub **Łamigłówka dnia**. Liczebność wybranego poziomu widać przy liczniku ukończeń. Notatki można też obliczyć później.
+3. Opcjonalnie zaznacz **Pokaż kandydatów od razu**, a potem kliknij **Zagraj** lub **Sudoku dnia**. Liczebność wybranego poziomu widać przy liczniku ukończeń. Notatki można też obliczyć później.
 
 Przycisk nad planszą ma tę samą nazwę i kolor na komputerze i telefonie. Po prawej stronie tego samego paska znajdziesz **? Jak grać?**. Oba napisy pozostają widoczne również na telefonie. Opis poziomów, łamigłówki dnia i źródła plansz znajdziesz w **Jak grać?**, w sekcji **Jak działa biblioteka?**.
 
@@ -123,7 +123,7 @@ Przycisk **Przywróć** obok Cofnij ponawia ostatnią cofniętą zmianę. Można
 
 **Wypełnij pojedynczych kandydatów** wpisuje cyfry w puste pola z dokładnie jednym kandydatem w bieżących notatkach. Nie oblicza notatek od nowa. Powtarza wpisy i eliminacje aż nie będzie kolejnych pojedynczych pól. Cała kaskada jest jedną operacją; błąd także w późniejszej rundzie anuluje wszystkie jej wpisy. Ręczne notatki muszą być poprawne; kontrola zgodności z planszą nie gwarantuje poprawności arbitralnych ręcznych wykluczeń. W przypadku wykrytego konfliktu lub pozbawienia innego pola możliwości operacja nie zmienia planszy. Wszystkie wpisy i eliminacje z jednego kliknięcia można razem cofnąć i przywrócić.
 
-Po poprawnym wypełnieniu wszystkich 81 pól pod planszą pojawia się zielony baner **Sudoku rozwiązane!** (na telefonie pod klawiaturą, w kompaktowej formie). Pełna plansza z powtórzeniami nie wyświetla tego komunikatu. Cofnięcie lub usunięcie wpisu usuwa baner. Ukończenie nie zmienia rozmiaru planszy, belki ani klawiatury.
+Po poprawnym wypełnieniu planszy pojawia się puchar, a bezpośrednio pod planszą widać czas rozwiązania i użyte narzędzia. Cofnięcie lub usunięcie wpisu ukrywa wynik przy planszy.
 
 ## Belka szybkich akcji
 

@@ -30,18 +30,10 @@ function persist(){
 function register(){for(const id of tracker.unlocked())root.SudokuTheme?.registerTechniqueTheme(id);}
 function paint(){
  register();
- for(const badge of document.querySelectorAll('[data-level-achievement]'))badge.hidden=!tracker.earned(badge.dataset.levelAchievement);
  root.SudokuProgress?.refreshTechniqueBadges?.();
 }
 api.bind=()=>{
  if(notice)return;
- for(const {id} of D.levels){
-  const badge=document.createElement('span');
-  badge.className='level-achievement';
-  badge.dataset.levelAchievement=id;
-  badge.textContent='✓ Samodzielnie';
-  document.getElementById('library-level-'+id).nextElementSibling.append(badge);
- }
  notice=document.createElement('p');
  notice.className='badge-toast';
  notice.setAttribute('role','status');

@@ -1,4 +1,9 @@
-# 1.47.0
+# 1.47.1
+
+- Akcja główna okna „Nowa gra” nazywa się „Zagraj”. Plakietki są widoczne w „Moich postępach”.
+- Czas i użyte narzędzia pojawiają się bezpośrednio pod planszą, przed klawiaturą.
+
+# 1.47.0 (podgląd lokalny)
 
 - Czas rozwiązania z pauzą zasłaniającą planszę. Podsumowanie pokazuje użyte narzędzia, a najlepsze czasy bez pomocy trafiają do „Moich postępów” i kopii zapasowej.
 - Po ukończeniu planszy „Nowa gra” od razu powtarza wybór poziomu i rodzaju łamigłówki. Ostrzeżenie o zastąpieniu aktywnej planszy ma jedno zdanie.

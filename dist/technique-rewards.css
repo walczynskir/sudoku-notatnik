@@ -189,7 +189,5 @@
 [data-theme="obsidian"] button.primary,[data-theme="obsidian"] .quick-toolbar #open-library,[data-theme="obsidian"] .segmented .active,[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile,[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{background:#d2ac67;border-color:#d2ac67;color:#131d2b}
 [data-theme="obsidian"] header{border-bottom:3px solid #d2ac67}
 [data-theme="crown"] header{border-bottom:3px solid #b38b32}
-html[data-theme] .level-achievement:not([hidden]){display:block;font-family:inherit;font-size:10px;line-height:1.4;font-weight:700}
-html[data-text-size="large"] .level-achievement:not([hidden]){font-size:14px}
 [data-theme="obsidian"] .contrast-toggle{background:#d2ac67;color:#131d2b;border-color:#d2ac67}
 [data-theme="obsidian"] .cell.selected,[data-theme="crown"] .cell.selected{box-shadow:inset 0 0 0 2px var(--ink)}

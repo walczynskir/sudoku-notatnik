@@ -60,7 +60,7 @@
 
 .fill-singles{margin-bottom:0}.fill-singles+.help{margin-top:7px}
 
-.solved-banner{border:1px solid #86a56f;background:#e2efd8;color:#284c36;padding:17px 18px;border-radius:10px;margin-bottom:14px;display:flex;flex-direction:column;gap:5px}.solved-banner strong{font:700 22px/1.3 Manrope,sans-serif}.solved-banner span{font-size:12px;line-height:1.5}.board.solved{border-color:#558147;box-shadow:0 0 0 3px #a7c68b70}@media(max-width:640px){.solved-banner{padding:10px 12px;margin-bottom:8px}.solved-banner strong{font-size:18px}.solved-banner span{font-size:10px}}
+.solved-banner{border:1px solid #86a56f;background:#e2efd8;color:#284c36;padding:8px 10px;border-radius:10px;margin:8px 0 0}.board.solved{border-color:#558147;box-shadow:0 0 0 3px #a7c68b70}
 
 .quick-toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;background:#ecefe4;border:1px solid #dce2d2;margin-bottom:16px;position:relative;z-index:3}
 .quick-toolbar>button,.quick-toolbar summary{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 4px;min-height:44px;border:1px solid #dce2d2;background:#fcfcf7;font-size:12px;font-weight:600;cursor:pointer;margin:0;width:100%;color:var(--ink);list-style:none}
@@ -121,8 +121,6 @@
 .difficulty-picker{border:0;margin:22px 0 12px;padding:0;min-width:0}.difficulty-picker legend{font-size:15px;font-weight:700;margin-bottom:12px}.difficulty-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.difficulty-choice{position:relative;min-width:0;cursor:pointer}.difficulty-choice input{position:absolute;opacity:0;width:1px;height:1px}.difficulty-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 5px;border:2px solid #dfe3d5;background:#f6f7f0;font-weight:700;font-size:13px;min-height:90px;overflow-wrap:anywhere;text-align:center}.difficulty-bars{color:#7c9470;font-size:21px;letter-spacing:1px;line-height:1}.difficulty-choice input:checked+.difficulty-tile{border-color:#355e4c;background:#355e4c;color:#fff}.difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#dbe9cb}.difficulty-choice input:focus-visible+.difficulty-tile{outline:3px solid #8baf81;outline-offset:3px}.difficulty-choice input:disabled+.difficulty-tile{opacity:.5;cursor:wait}#library-dialog #library-progress{margin:8px 0 16px}@media(max-width:420px){.difficulty-options{grid-template-columns:repeat(2,minmax(0,1fr))}.difficulty-tile{min-height:70px;padding:10px 5px;gap:6px}.difficulty-picker{margin-top:16px}}
 
 /* Completion never changes the width or position of the board and entry controls. */
-.solved-banner{margin:12px 0 0}
-@media(max-width:640px){.solved-banner{padding:8px 10px;margin:8px 0 0}.solved-banner strong{font-size:15px;line-height:1.4}.solved-banner span{display:none}}
 
 /* Optional support links stay below the game and inherit each theme palette. */
 html[data-theme] footer{flex-wrap:wrap}
@@ -190,7 +188,7 @@ html[data-text-size="large"] .support-causes .support-note{font-size:14px}
   text-align: center;
 }
 [data-sudoku-paused] :is(#board .cell, #entry-controls, #hint-result) { visibility: hidden; }
-#solve-result { margin: 0; overflow-wrap: anywhere; }
+#solve-result { overflow-wrap: anywhere; }
 #solve-times-summary { margin-block-end: 1em; }
 #solve-times-summary h3, #solve-times-summary p { margin-block: 0 .4em; }
 #solve-times-summary dl { margin-block: .4em 0; }

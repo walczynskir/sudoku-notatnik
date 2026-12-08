@@ -1,7 +1,8 @@
 (function(root){const catalog={
   "Sudoku dnia": ["Daily puzzle","Sudoku del día","Tagesrätsel","每日数独","आज का सूडोकू","Sudoku du jour","سودوكو اليوم","Sudoku del giorno","Судоку дня"],
   "Dziś": ["Daily","De hoy","Heute","今日","आज","Du jour","اليوم","Di oggi","Сьогодні"],
-  "Losuj": ["Random","Al azar","Zufall","随机","यादृच्छिक","Au hasard","عشوائي","Casuale","Випадково"],
+  "Zagraj": ["Play","Jugar","Spielen","开始","खेलें","Jouer","العب","Gioca","Грати"],
+  "Zagraj w nowe sudoku": ["Play a new Sudoku","Jugar un sudoku nuevo","Ein neues Sudoku spielen","开始新的数独","नया सूडोकू खेलें","Jouer un nouveau sudoku","العب سودوكو جديدة","Gioca un nuovo sudoku","Зіграти в нове судоку"],
   "Wstrzymaj pomiar czasu": ["Pause timer", "Pausar el cronómetro", "Zeitmessung pausieren", "暂停计时", "समय रोकें", "Mettre le chronomètre en pause", "إيقاف المؤقت مؤقتًا", "Metti in pausa il timer", "Призупинити таймер"],
   "Wznów pomiar czasu": ["Resume timer", "Reanudar el cronómetro", "Zeitmessung fortsetzen", "继续计时", "समय फिर शुरू करें", "Reprendre le chronomètre", "استئناف المؤقت", "Riprendi il timer", "Відновити таймер"],
   "Gra wstrzymana": ["Game paused", "Partida en pausa", "Spiel pausiert", "游戏已暂停", "खेल रुका हुआ है", "Partie en pause", "اللعبة متوقفة مؤقتًا", "Partita in pausa", "Гру призупинено"],
@@ -99,9 +100,7 @@
   "Korona": ["Crown","Corona","Krone","王冠","मुकुट","Couronne","التاج","Corona","Корона"],
   "Obsydian · nagroda": ["Obsidian · reward","Obsidiana · recompensa","Obsidian · Belohnung","黑曜石 · 奖励","ऑब्सिडियन · इनाम","Obsidienne · récompense","السبج · مكافأة","Ossidiana · premio","Обсидіан · нагорода"],
   "Korona · nagroda": ["Crown · reward","Corona · recompensa","Krone · Belohnung","王冠 · 奖励","मुकुट · इनाम","Couronne · récompense","التاج · مكافأة","Corona · premio","Корона · нагорода"],
-  "✓ Samodzielnie": ["✓ Unaided","✓ Sin ayuda","✓ Selbstständig","✓ 独立完成","✓ अपने दम पर","✓ Sans aide","✓ دون مساعدة","✓ Senza aiuto","✓ Самостійно"],
   "◇ Plakietka": ["◇ Badge","◇ Insignia","◇ Abzeichen","◇ 徽章","◇ बैज","◇ Badge","◇ شارة","◇ Distintivo","◇ Відзнака"],
-  "Losuj sudoku": ["Random puzzle","Sudoku al azar","Zufälliges Sudoku","随机数独","यादृच्छिक सुडोकू","Sudoku aléatoire","سودوكو عشوائي","Sudoku casuale","Випадкове судоку"],
   "Plakietki samodzielności": ["Unaided solve badges","Insignias sin ayuda","Abzeichen für selbstständiges Lösen","独立解题徽章","बिना मदद के हल करने के बैज","Badges de résolution sans aide","شارات الحل دون مساعدة","Distintivi per le soluzioni senza aiuto","Значки за самостійне розв’язання"],
   "Plakietkę zdobywasz za pierwsze samodzielne rozwiązanie na danym poziomie. Podpowiedzi techniki i oznaczanie błędów wykluczają zaliczenie. Kandydaci i wypełnianie pojedynczych są dozwolone.": ["Earn a badge for your first unaided solve at each level. Technique hints and error highlighting prevent an unaided award. Candidates and filling singles are allowed.","Gana una insignia por tu primera solución sin ayuda en cada nivel. Las pistas de técnicas y el marcado de errores impiden obtenerla. Se permiten candidatos y rellenar únicos.","Für die erste selbstständige Lösung jeder Stufe gibt es ein Abzeichen. Technikhinweise und Fehlermarkierung schließen diese Auszeichnung aus. Kandidaten und das Ausfüllen einzelner Kandidaten sind erlaubt.","首次独立完成每个难度可获得徽章。使用技巧提示或错误标记将无法获得独立完成徽章。允许使用候选数和自动填入唯一候选数。","हर स्तर पर पहली बार अपने दम पर हल करने पर बैज मिलता है। तकनीक संकेत या गलती चिह्नांकन लेने पर यह बैज नहीं मिलता। उम्मीदवार और अकेले उम्मीदवार भरना मान्य हैं।","Obtenez un badge pour votre première résolution sans aide à chaque niveau. Les indices de techniques et le marquage des erreurs excluent cette distinction. Les candidats et le remplissage des uniques sont autorisés.","اكسب شارة لأول حل دون مساعدة في كل مستوى. تلميحات التقنيات وإبراز الأخطاء تمنع هذه الشارة. يُسمح بالمرشحين وملء المرشحين الوحيدين.","Ottieni un distintivo per la prima soluzione senza aiuto a ogni livello. Gli indizi sulle tecniche e la segnalazione degli errori escludono il premio. Sono consentiti candidati e riempimento dei singoli.","Отримай значок за перше самостійне розв’язання на кожному рівні. Підказки технік і позначення помилок виключають нагороду. Кандидати й заповнення одиночних дозволені."],
   "Motyw odblokowany": ["Theme unlocked","Tema desbloqueado","Design freigeschaltet","主题已解锁","थीम अनलॉक हो गई","Thème débloqué","فُتحت السمة","Tema sbloccato","Тему відкрито"],
@@ -460,16 +459,6 @@
     "✓ تم حل السودوكو!",
     "✓ Sudoku risolto!"
   , "✓ Судоку розв’язано!"],
-  "Wszystkie 81 pól jest poprawnie wypełnionych.": [
-    "All 81 cells are filled correctly.",
-    "Las 81 casillas están completas y son correctas.",
-    "Alle 81 Felder sind korrekt ausgefüllt.",
-    "全部 81 个格子均已正确填写。",
-    "सभी 81 खाने सही भरे हैं।",
-    "Les 81 cases sont correctement remplies.",
-    "جميع الخانات الـ81 مكتملة بشكل صحيح.",
-    "Tutte le 81 celle sono compilate correttamente."
-  , "Усі 81 клітинку заповнено правильно."],
   "0 / 81 pól": [
     "0 / 81 cells",
     "0 / 81 casillas",

@@ -114,7 +114,9 @@ function describe(result) {
 
 function displayResult(container, result) {
  container.hidden = !result;
- if (result) container.replaceChildren(time(Math.floor(result.ms / 1000)), ' · ', describe(result));
+ if (!result) return;
+ const label = container === resultElement ? [translate('Czas rozwiązania'), ' '] : [];
+ container.replaceChildren(...label, time(Math.floor(result.ms / 1000)), ' · ', describe(result));
 }
 
 function paintClock() {

@@ -33,7 +33,7 @@ Wyłącznie lokalny jawny podgląd `?features=technique-levels` zapisuje bibliot
 
 ## Plakietki samodzielności i dwa motywy
 
-Biblioteka ma sześć trwałych plakietek, po jednej za pierwsze samodzielne ukończenie każdego poziomu. Plakietki i warunki nagród znajdziesz w „Moich postępach”, w albumie plakietek. Kafelek ukończonego samodzielnie poziomu pokazuje znak „✓ Samodzielnie”. Po zdobyciu plakietki pojawia się krótki komunikat.
+Biblioteka ma sześć trwałych plakietek, po jednej za pierwsze samodzielne ukończenie każdego poziomu. Plakietki i warunki nagród znajdziesz w „Moich postępach”, w albumie plakietek. Po zdobyciu plakietki pojawia się krótki komunikat.
 
 Samodzielnie oznacza brak znalezionej podpowiedzi techniki i brak włączonego oznaczania błędnych wpisów podczas danej próby. Obliczanie i edycja kandydatów oraz rekurencyjne wypełnianie pojedynczych są dozwolone. Flaga użycia pomocy pozostaje po cofnięciu ruchu, wyłączeniu oznaczania, restarcie i odświeżeniu. Świadome wczytanie planszy jako nowej próby rozpoczyna nową historię pomocy; można zdobyć plakietkę przy kolejnym samodzielnym rozwiązaniu. Wyniki sprzed dodania śledzenia nie otrzymują nagród wstecz.
 
