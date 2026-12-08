@@ -6,9 +6,9 @@ Język zmienisz listą z symbolem globu w nagłówku. Dostępne: polski, angiels
 
 1. Kliknij wyróżniony przycisk **Nowa gra** po lewej stronie paska tuż nad panelem gry.
 2. W otwartym oknie zaznacz poziom: **Na początek**, **Łatwy**, **Wymagający**, **Ekspert**, **Ekstremalny** lub **Arcymistrzowski**. Wybrany poziom ma mocno wyróżnione tło; na telefonie kafelki układają się w dwa rzędy.
-3. Opcjonalnie zaznacz **Pokaż kandydatów od razu**, a potem kliknij **Nowa gra**. Liczebność wybranego poziomu widać przy liczniku ukończeń. Notatki można też obliczyć później.
+3. Opcjonalnie zaznacz **Pokaż kandydatów od razu**, a potem kliknij **Losuj sudoku** lub **Łamigłówka dnia**. Liczebność wybranego poziomu widać przy liczniku ukończeń. Notatki można też obliczyć później.
 
-Przycisk nad planszą ma tę samą nazwę i kolor na komputerze i telefonie. Po prawej stronie tego samego paska znajdziesz **? Jak grać?**. Oba napisy pozostają widoczne również na telefonie. Dłuższe informacje o bibliotece, ocenach, kandydatach i źródle znajdują się pod przyciskami w rozwijanej sekcji **Jak działa biblioteka?**.
+Przycisk nad planszą ma tę samą nazwę i kolor na komputerze i telefonie. Po prawej stronie tego samego paska znajdziesz **? Jak grać?**. Oba napisy pozostają widoczne również na telefonie. Opis poziomów, łamigłówki dnia i źródła plansz znajdziesz w **Jak grać?**, w sekcji **Jak działa biblioteka?**.
 
 **Łamigłówka dnia** korzysta z zaznaczonego poziomu. Każdy z sześciu poziomów ma własną planszę dnia, wspólną dla wszystkich graczy. Plansze zmieniają się o północy UTC i nie zależą od języka ani lokalnego postępu. Ponowne wybranie tego samego poziomu tego dnia otwiera tę samą planszę, nawet jeśli została już ukończona.
 

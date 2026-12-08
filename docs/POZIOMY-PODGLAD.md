@@ -33,7 +33,7 @@ Wyłącznie lokalny jawny podgląd `?features=technique-levels` zapisuje bibliot
 
 ## Plakietki samodzielności i dwa motywy
 
-Biblioteka ma sześć własnych, trwałych plakietek: po jednej za pierwsze samodzielne ukończenie każdego nowego poziomu. Status widoczny jest przy kafelku poziomu. Szczegóły i warunki motywów są w rozwijanej sekcji „Plakietki i motywy nagrodowe”. Zdobycie plakietki jest ogłaszane krótkim komunikatem bez okna modalnego.
+Biblioteka ma sześć trwałych plakietek, po jednej za pierwsze samodzielne ukończenie każdego poziomu. Plakietki i warunki nagród znajdziesz w „Moich postępach”, w albumie plakietek. Kafelek ukończonego samodzielnie poziomu pokazuje znak „✓ Samodzielnie”. Po zdobyciu plakietki pojawia się krótki komunikat.
 
 Samodzielnie oznacza brak znalezionej podpowiedzi techniki i brak włączonego oznaczania błędnych wpisów podczas danej próby. Obliczanie i edycja kandydatów oraz rekurencyjne wypełnianie pojedynczych są dozwolone. Flaga użycia pomocy pozostaje po cofnięciu ruchu, wyłączeniu oznaczania, restarcie i odświeżeniu. Świadome wczytanie planszy jako nowej próby rozpoczyna nową historię pomocy; można zdobyć plakietkę przy kolejnym samodzielnym rozwiązaniu. Wyniki sprzed dodania śledzenia nie otrzymują nagród wstecz.
 
@@ -42,6 +42,6 @@ Produkcyjne sesje i plakietki mają klucz `sudoku-technique-achievements-v1`. Zd
 - Ekstremalny samodzielnie: **Obsydian** — ciemny granat i złote akcenty.
 - Arcymistrzowski samodzielnie: **Korona** — jasna kość słoniowa i złote/brązowe akcenty.
 
-Motywy odblokowują się trwale, nie są włączane automatycznie. Po zdobyciu można wybrać je w sekcji nagród lub w selektorze motywu. Niezależnie dostępne pozostają kontrast i większy tekst. Awaria pamięci lokalnej pozostawia nagrody tylko na sesję z widocznym komunikatem.
+Po odblokowaniu motyw pojawia się w sekcji „Za osiągnięcia” w galerii „Motywy”. Aby go włączyć, wybierz jego kafelek. Awaria pamięci lokalnej pozostawia nagrody tylko na sesję, a album plakietek pokazuje komunikat o zapisie.
 
 Dwa lokalne linki demonstracyjne pozwalają obejrzeć wygląd bez przyznawania plakietek: `?features=technique-levels&preview=obsidian` i `?features=technique-levels&preview=crown`. Są pomocą do oceny podglądu, nie działają jako odblokowanie na produkcji. Cały mechanizm jest lokalny, bez konta i bez ochrony przed ręczną edycją własnego localStorage.

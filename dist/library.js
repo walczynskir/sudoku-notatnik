@@ -26,9 +26,8 @@ if(preview){
  const fieldset=dialog.querySelector('.difficulty-picker');fieldset.classList.add('technique-picker');fieldset.innerHTML='<legend>Poziom trudności</legend><div class="difficulty-options">'+previewLevels.slice(0,4).map(tile).join('')+'</div><details class="advanced-levels" open><summary>Szukasz ekstremalnego wyzwania?</summary><div class="difficulty-options">'+previewLevels.slice(4).map((l,i)=>tile(l,i+4)).join('')+'</div></details>';
  levelSelect.value='gentle';
  if(isolated){const badge=document.createElement('p');badge.className='help difficulty-preview-note';badge.textContent='Test nowych poziomów. Ukończenia i plakietki są zapisywane osobno.';fieldset.before(badge);}
- const explanations=dialog.querySelector('.library-explanation');const ps=explanations.querySelectorAll('p');ps[0].textContent='Poziomy wynikają z technik użytych w sprawdzonej ścieżce rozwiązania. Pierwsze cztery nie używają Wingów, Skyscraperów, ryb ani łańcuchów.';
  root.SudokuProgress?.onBoard(null,false);
- root.SudokuTechniqueRewards?.bind();
+ root.SudokuTechniqueRewards?.bind?.();
 }
 const levelInputs=pickerLevels.map(level=>$('library-level-'+level));
 function selectedLevel(){return preview?(levelInputs.find(input=>input.checked)?.value||'gentle'):levelSelect.value;}
@@ -43,7 +42,7 @@ async function json(file){const response=await fetch(new URL('puzzles/'+file,doc
 function getManifest(){if(!manifestPromise)manifestPromise=json(preview?'technique-levels.json':'manifest.json').then(data=>{if(data.format!==1||!pickerLevels.every(l=>data.levels?.[l]?.chunks?.length))throw Error('manifest');manifest=data;if(preview){for(const l of previewLevels)for(const c of data.levels[l.id].chunks)for(const r of recent.values())if(c.ids.includes(r.id))r.previewLevel=l.id;persist();api.onRender(initial.values.join(''),state.values.every(Boolean)&&!Sudoku.conflicts(state.values).some(Boolean),state.values);}return data;}).catch(error=>{manifestPromise=null;throw error;});return manifestPromise;}
 function getChunk(file){if(!/^(easy|medium|hard|expert)-\d+\.json$/.test(file))return Promise.reject(Error('chunk'));if(!cache.has(file))cache.set(file,json(file).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
 function setBusy(busy){quickStart.disabled=openPicker.disabled=start.disabled=daily.disabled=busy;levelSelect.disabled=busy;for(const input of levelInputs)input.disabled=busy;}
-api.onRender=(givens,solved,values)=>{current=recent.get(givens)||null;const info=$('library-current');info.hidden=!current;if(current)info.textContent=preview&&current.previewLevel?`Poziom: ${previewLevels.find(l=>l.id===current.previewLevel)?.label||labels[current.level]} · Sudoku #${current.id}`:`Poziom: ${labels[current.level]} · Sudoku #${current.id} · Ocena SE: ${current.rating.toFixed(1)}`;if(current&&solved&&matchesGivens(current.givens,values)&&!completed.has(current.id)){completed.add(current.id);persist();countLabel();}if(preview)root.SudokuTechniqueRewards?.onBoard(current,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});if(!isolated&&(!preview||!current||current.previewLevel))root.SudokuProgress?.onBoard(current?{...current,techniqueLevel:current.previewLevel}:null,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});};
+api.onRender=(givens,solved,values)=>{current=recent.get(givens)||null;const info=$('library-current');info.hidden=!current;if(current)info.textContent=preview&&current.previewLevel?`Poziom: ${previewLevels.find(l=>l.id===current.previewLevel)?.label||labels[current.level]} · Sudoku #${current.id}`:`Poziom: ${labels[current.level]} · Sudoku #${current.id} · Ocena SE: ${current.rating.toFixed(1)}`;if(current&&solved&&matchesGivens(current.givens,values)&&!completed.has(current.id)){completed.add(current.id);persist();countLabel();}if(preview)root.SudokuTechniqueRewards?.onBoard?.(current,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});if(!isolated&&(!preview||!current||current.previewLevel))root.SudokuProgress?.onBoard(current?{...current,techniqueLevel:current.previewLevel}:null,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});};
 function lastChoice(){
  const record=[...recent.values()].at(-1);
  const level=preview?record?.previewLevel:record?.level;
@@ -115,7 +114,7 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
    recent.set(record.givens,{id:record.id,givens:record.givens,level:sourceLevel,previewLevel,rating:record.rating,dailyDate});
    while(recent.size>1000)recent.delete(recent.keys().next().value);
    persist();
-   if(preview)root.SudokuTechniqueRewards?.begin({...record,previewLevel});
+   if(preview)root.SudokuTechniqueRewards?.begin?.({...record,previewLevel});
    if(!isolated)root.SudokuProgress?.begin({...record,level:sourceLevel,techniqueLevel:previewLevel},dailyDate);
   },fromPicker?pickerOpener:quickStart);
  }catch{
@@ -130,7 +129,7 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
   if(request===epoch)setBusy(false);
  }
 }
-api.restart=()=>{if(!current)return;if(preview)root.SudokuTechniqueRewards?.begin({...current,previewLevel:current.previewLevel});if(!isolated)root.SudokuProgress?.begin({...current,techniqueLevel:current.previewLevel},current.dailyDate||null);};
+api.restart=()=>{if(!current)return;if(preview)root.SudokuTechniqueRewards?.begin?.({...current,previewLevel:current.previewLevel});if(!isolated)root.SudokuProgress?.begin({...current,techniqueLevel:current.previewLevel},current.dailyDate||null);};
 api.hintOptions=()=>preview&&current?.previewLevel?{maxTier:previewLevels.find(l=>l.id===current.previewLevel)?.tier}:{};
 start.onclick=()=>loadPuzzle(false);daily.onclick=()=>loadPuzzle(true);
 if(!state.givens&&recent.has(initial.values.join(''))&&matchesGivens(initial.values.join(''),state.values)){state.givens=[...initial.values];initial.givens=[...initial.values];save();render();}

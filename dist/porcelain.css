@@ -63,7 +63,7 @@
 [data-theme="porcelain"] .difficulty-bars{color:#365b80}
 [data-theme="porcelain"] .difficulty-choice input:checked+.difficulty-tile{background:var(--primary-bg);color:var(--primary-ink);border-color:var(--primary-bg)}
 [data-theme="porcelain"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#24364b}
-[data-theme="porcelain"] .library-credit,[data-theme="porcelain"] .library-explanation,[data-theme="porcelain"] footer{border-color:#dce2e8}
+[data-theme="porcelain"] .library-credit,[data-theme="porcelain"] footer{border-color:#dce2e8}
 [data-theme="porcelain"] textarea,[data-theme="porcelain"] #review-grid input,[data-theme="porcelain"] #camera-choice{background:var(--paper);color:#24364b;border-color:#c8d4df}
 [data-theme="porcelain"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}
 [data-theme="porcelain"] .error{color:#a22618}

@@ -63,7 +63,7 @@
 [data-theme="energy"] .difficulty-bars{color:#6235c3}
 [data-theme="energy"] .difficulty-choice input:checked+.difficulty-tile{background:#6235c3;color:#fff;border-color:#6235c3}
 [data-theme="energy"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#ffcc49}
-[data-theme="energy"] .library-credit,[data-theme="energy"] .library-explanation,[data-theme="energy"] footer{border-color:#e1d9ef}
+[data-theme="energy"] .library-credit,[data-theme="energy"] footer{border-color:#e1d9ef}
 [data-theme="energy"] textarea,[data-theme="energy"] #review-grid input,[data-theme="energy"] #camera-choice{background:var(--palette-paper);color:#302441;border-color:#d9cbed}
 [data-theme="energy"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}
 [data-theme="energy"] .error{color:#a22618}

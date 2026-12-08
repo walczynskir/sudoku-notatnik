@@ -68,7 +68,7 @@ button.innerHTML=`
 document.querySelector('.workspace').before(button);
 button.setAttribute('aria-haspopup','dialog');
 button.setAttribute('aria-controls','progress-dialog');
-const dialog=document.createElement('dialog');dialog.id='progress-dialog';dialog.className='progress-summary';dialog.setAttribute('aria-labelledby','progress-heading');dialog.innerHTML='<div class="progress-heading"><h2 id="progress-heading">Moje postępy</h2><form method="dialog"><button class="progress-summary-close gc-dialog-button gc-dialog-close" aria-label="Zamknij" autofocus>×</button></form></div><section class="goal-settings"><label for="daily-goal">Twój cel dzienny</label><select id="daily-goal"><option value="1">1 sudoku</option><option value="3">3 sudoku</option><option value="5">5 sudoku</option><option value="custom">Własny cel</option><option value="0">Bez celu</option></select><label class="custom-goal-label" for="custom-daily-goal" hidden>Ile sudoku dziennie? (1–99)</label><input id="custom-daily-goal" type="number" min="1" max="99" step="1" hidden><p class="goal-error error" role="alert"></p><p class="goal-summary" role="status"></p><p class="help">Nowy dzień, nowy cel. Każda nowa plansza liczy się tak samo — także z pomocą. Cel możesz zmienić lub wyłączyć.</p></section><section class="collection-card"><h3 class="collection-title"></h3><progress class="collection-meter" max="100" aria-label="Postęp kolekcji"></progress><p class="collection-copy"></p><p class="collection-award"></p><p class="help">Każde 100 różnych plansz tworzy kolekcję. Sam wybierasz poziom.</p></section><section class="reward-card"><h3>Motyw nagrodowy: Zorza</h3><div class="reward-swatch" aria-hidden="true"></div><p class="reward-copy"></p><button id="claim-reward-theme" type="button" class="secondary" disabled>Wybierz motyw Zorza</button><p class="help">Nagroda jest trwała i nie zużywa pucharków. Narzędzia i zwykłe motywy są zawsze dostępne.</p></section><details class="progress-details"><summary>Statystyki, osiągnięcia i kalendarz</summary><p class="progress-total"></p><div class="progress-stats"></div><section class="badge-album"><h3>Kolekcje plakietek</h3><p class="badge-album-count"></p><p class="help">Pomoc nie ogranicza plakietek. Dni nie muszą być kolejne.</p><div class="badge-groups"></div></section><h3 class="progress-month">Sudoku dnia — ten miesiąc</h3><div class="progress-calendar"></div><p class="help">● Ukończone Sudoku dnia (lokalna data).</p><p class="help">„Bez podpowiedzi” oznacza brak podpowiedzi techniki i oznaczania błędów. Kandydaci i wypełnianie pojedynczych są dozwolone. Wcześniejsze wyniki nie mają danych o pomocy. Każda plansza liczy się raz.</p></details><p class="progress-storage help"></p>';
+const dialog=document.createElement('dialog');dialog.id='progress-dialog';dialog.className='progress-summary';dialog.setAttribute('aria-labelledby','progress-heading');dialog.innerHTML='<div class="progress-heading"><h2 id="progress-heading">Moje postępy</h2><form method="dialog"><button class="progress-summary-close gc-dialog-button gc-dialog-close" aria-label="Zamknij" autofocus>×</button></form></div><section class="goal-settings"><label for="daily-goal">Twój cel dzienny</label><select id="daily-goal"><option value="1">1 sudoku</option><option value="3">3 sudoku</option><option value="5">5 sudoku</option><option value="custom">Własny cel</option><option value="0">Bez celu</option></select><label class="custom-goal-label" for="custom-daily-goal" hidden>Ile sudoku dziennie? (1–99)</label><input id="custom-daily-goal" type="number" min="1" max="99" step="1" hidden><p class="goal-error error" role="alert"></p><p class="goal-summary" role="status"></p><p class="help">Nowy dzień, nowy cel. Każda nowa plansza liczy się tak samo — także z pomocą. Cel możesz zmienić lub wyłączyć.</p></section><section class="collection-card"><h3 class="collection-title"></h3><progress class="collection-meter" max="100" aria-label="Postęp kolekcji"></progress><p class="collection-copy"></p><p class="collection-award"></p><p class="help">Każde 100 różnych plansz tworzy kolekcję. Sam wybierasz poziom.</p></section><section class="reward-card"><h3>Motyw nagrodowy: Zorza</h3><div class="reward-swatch" aria-hidden="true"></div><p class="reward-copy"></p><p class="help">Nagroda jest trwała i nie zużywa pucharków. Narzędzia i zwykłe motywy są zawsze dostępne.</p></section><details class="progress-details"><summary>Statystyki, osiągnięcia i kalendarz</summary><p class="progress-total"></p><div class="progress-stats"></div><section class="badge-album"><h3>Kolekcje plakietek</h3><p class="badge-album-count"></p><div class="badge-groups"></div></section><h3 class="progress-month">Sudoku dnia — ten miesiąc</h3><div class="progress-calendar"></div><p class="help">● Ukończone Sudoku dnia (lokalna data).</p><p class="help">„Bez podpowiedzi” oznacza brak podpowiedzi techniki i oznaczania błędów. Kandydaci i wypełnianie pojedynczych są dozwolone. Wcześniejsze wyniki nie mają danych o pomocy. Każda plansza liczy się raz.</p></details><p class="progress-storage help"></p>';
 const collectionRewardCards=(root.SudokuTheme?.collectionRewards||[]).map(({id,name,goal})=>{
  const card=document.createElement('section');
  card.className='reward-card';
@@ -96,7 +96,69 @@ const statisticsReset=createStatisticsReset('sudoku-statistics-baseline-v1','#pr
 const toast=document.createElement('p');toast.className='badge-toast';toast.hidden=true;toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.append(toast);let toastTimer;
 tracker.setDailyGoal(tracker.daily().target);tracker.unlockBadges();persist();const knownBadges=new Set(tracker.badges().filter(b=>b.earned).map(b=>b.id));
 function announceBadges(){const fresh=tracker.badges().filter(b=>b.earned&&!knownBadges.has(b.id));if(!fresh.length)return;for(const b of fresh)knownBadges.add(b.id);toast.replaceChildren(document.createTextNode(fresh.length===1?'Nowa plakietka: ':'Nowe plakietki: '));fresh.forEach((b,i)=>{if(i)toast.append(document.createTextNode(', '));const name=document.createElement('span');name.textContent=b.title;toast.append(name);});toast.append(document.createTextNode('!'));toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true;},6000);}
-function paintBadges(){const all=tracker.badges().filter(b=>!root.SudokuDifficulty?.enabled(root.location)||b.group!=='Odkrywca poziomów'||b.earned);dialog.querySelector('.badge-album-count').textContent=`Zdobyte: ${all.filter(b=>b.earned).length} / ${all.length}`;const container=dialog.querySelector('.badge-groups');container.replaceChildren();for(const group of ['Setki','Regularność','Odkrywca poziomów']){if(!all.some(b=>b.group===group))continue;const section=document.createElement('section'),heading=document.createElement('h4'),grid=document.createElement('ul');heading.textContent=group==='Odkrywca poziomów'&&root.SudokuDifficulty?.enabled(root.location)?'Wcześniejsze poziomy':group;grid.className='badge-grid';for(const b of all.filter(b=>b.group===group)){const card=document.createElement('li');card.className='badge-card'+(b.earned?' earned':'');card.dataset.group=group;const icon=document.createElement('span');icon.className='badge-emblem';icon.setAttribute('translate','no');icon.textContent=b.icon;icon.setAttribute('aria-hidden','true');const title=document.createElement('strong');title.textContent=b.title;const condition=document.createElement('p');condition.textContent=b.condition;const status=document.createElement('p');status.className='badge-state';status.dir=b.earned?'auto':'ltr';status.textContent=b.earned?'✓ Zdobyta':`${Math.min(b.value,b.goal)} / ${b.goal}`;const meter=document.createElement('progress');meter.max=b.goal;meter.value=Math.min(b.value,b.goal);meter.setAttribute('aria-label',b.title+' — postęp');card.append(icon,title,condition,status,meter);if(b.earnedAt){const date=document.createElement('small');date.textContent='Odblokowana: '+new Intl.DateTimeFormat(root.SudokuI18n?.language||'pl',{dateStyle:'medium'}).format(dateFromKey(b.earnedAt));card.append(date);}grid.append(card);}section.append(heading,grid);container.append(section);}}
+function paintBadges(){
+ const techniqueLevels=root.SudokuDifficulty?.enabled(root.location);
+ const all=tracker.badges().filter(b=>!techniqueLevels||b.group!=='Odkrywca poziomów'||b.earned);
+ all.push(...(root.SudokuTechniqueRewards?.badges?.()??[]));
+ dialog.querySelector('.badge-album-count').textContent=`Zdobyte: ${all.filter(b=>b.earned).length} / ${all.length}`;
+ const container=dialog.querySelector('.badge-groups');
+ container.replaceChildren();
+ for(const group of new Set(all.map(b=>b.group))){
+  const section=document.createElement('section');
+  const heading=document.createElement('h4');
+  const grid=document.createElement('ul');
+  heading.textContent=group==='Odkrywca poziomów'&&techniqueLevels?'Wcześniejsze poziomy':group;
+  section.append(heading);
+  if(group==='Plakietki samodzielności'){
+   const rules=document.createElement('p');
+   rules.className='help';
+   rules.textContent='Plakietkę zdobywasz za pierwsze samodzielne rozwiązanie na danym poziomie. Podpowiedzi techniki i oznaczanie błędów wykluczają zaliczenie. Kandydaci i wypełnianie pojedynczych są dozwolone.';
+   section.append(rules);
+   if(root.SudokuTechniqueRewards.storageAvailable===false){
+    const warning=document.createElement('p');
+    warning.className='help';
+    warning.textContent='Nie udało się zapisać nagród. Są dostępne tylko w tej sesji.';
+    section.append(warning);
+   }
+  }
+  grid.className='badge-grid';
+  for(const badge of all.filter(b=>b.group===group)){
+   const card=document.createElement('li');
+   card.className='badge-card'+(badge.earned?' earned':'');
+   card.dataset.group=group;
+   const icon=document.createElement('span');
+   icon.className='badge-emblem';
+   icon.setAttribute('translate','no');
+   icon.textContent=badge.icon;
+   icon.setAttribute('aria-hidden','true');
+   const title=document.createElement('strong');
+   title.textContent=badge.title;
+   card.append(icon,title);
+   if(badge.condition){
+    const condition=document.createElement('p');
+    condition.textContent=badge.condition;
+    card.append(condition);
+   }
+   const status=document.createElement('p');
+   status.className='badge-state';
+   status.dir=badge.earned?'auto':'ltr';
+   status.textContent=badge.earned?'✓ Zdobyta':`${Math.min(badge.value,badge.goal)} / ${badge.goal}`;
+   const meter=document.createElement('progress');
+   meter.max=badge.goal;
+   meter.value=Math.min(badge.value,badge.goal);
+   meter.setAttribute('aria-label',badge.title+' — postęp');
+   card.append(status,meter);
+   if(badge.earnedAt){
+    const date=document.createElement('small');
+    date.textContent='Odblokowana: '+new Intl.DateTimeFormat(root.SudokuI18n?.language||'pl',{dateStyle:'medium'}).format(dateFromKey(badge.earnedAt));
+    card.append(date);
+   }
+   grid.append(card);
+  }
+  section.append(grid);
+  container.append(section);
+ }
+}
 function paintLaunch(){
  const c=tracker.collection(),w=tracker.daily();
  root.SudokuTheme?.syncCollectionRewards?.(c.total);
@@ -120,7 +182,7 @@ function paint(){paintLaunch();const w=tracker.daily(),preset=[0,1,3,5].includes
   status.textContent=count===goal?'✓ Zdobyta':`${count} / ${goal}`;
   choose.disabled=count<goal;
  }
- syncReward();const unlocked=root.SudokuTheme?.themes.includes('aurora');dialog.querySelector('.reward-copy').textContent=unlocked?'Motyw odblokowany':`Zdobądź 3 pucharki dnia, aby odblokować Zorzę. Masz ${w.trophies} z 3.`;dialog.querySelector('#claim-reward-theme').disabled=!unlocked;
+ syncReward();const unlocked=root.SudokuTheme?.themes.includes('aurora');dialog.querySelector('.reward-copy').textContent=unlocked?'Motyw odblokowany':`Zdobądź 3 pucharki dnia, aby odblokować Zorzę. Masz ${w.trophies} z 3.`;
 dialog.querySelector('.goal-summary').textContent=w.complete?`🏆 Cel zrealizowany! Ukończono dzisiaj: ${w.count}. Zdobyte puchary: ${w.trophies}.`:w.target?`Ukończono ${w.count} z ${w.target}. ${w.earned?'Zdobyty wcześniej pucharek zachowujesz.':'Pucharek czeka na realizację celu.'}`:`Cel wyłączony. Nadal zapisujemy postępy. Zdobyte puchary: ${w.trophies}.`;const s=tracker.summary();dialog.querySelector('.progress-total').textContent=`${statisticsReset.count('total',s.total)} / 10 000 ukończonych plansz`;dialog.querySelector('.progress-stats').replaceChildren(...[[recentWeekCount(),'Ukończone w tym tygodniu'],[statisticsReset.count('without',s.without),'Bez podpowiedzi'],[statisticsReset.count('withHelp',s.withHelp),'Z pomocą'],[statisticsReset.count('unknown',s.unknown),'Wcześniejsze — brak danych']].map(([n,label])=>{const el=document.createElement('div');el.textContent=`${n} · ${label}`;return el;}));paintBadges();const now=new Date(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();dialog.querySelector('.progress-month').textContent='Sudoku dnia — '+new Intl.DateTimeFormat(root.SudokuI18n?.language||'pl',{month:'long',year:'numeric'}).format(now);dialog.querySelector('.progress-calendar').replaceChildren(...Array.from({length:7},(_,i)=>{const el=document.createElement('b');el.textContent=new Intl.DateTimeFormat(root.SudokuI18n?.language||'pl',{weekday:'short'}).format(new Date(2024,0,1+i));return el;}),...Array.from({length:(new Date(now.getFullYear(),now.getMonth(),1).getDay()+6)%7},()=>document.createElement('i')),...Array.from({length:days},(_,i)=>{const el=document.createElement('span'),key=dateKey(new Date(now.getFullYear(),now.getMonth(),i+1)),done=s.days.includes(key);el.textContent=`${i+1}${done?' ●':''}`;el.className=done?'day-done':'';el.setAttribute('aria-label',`${key}${done?' — ukończone Sudoku dnia':''}`);return el;}));dialog.querySelector('.progress-storage').textContent=storageOK?'Postępy zapisane tylko na tym urządzeniu. Bez konta i synchronizacji.':'Nie udało się zapisać postępów. Dane działają tylko w tej sesji.';}
 button.onclick=()=>{paint();dialog.showModal();};
 dialog.addEventListener('close',()=>button.focus());
@@ -128,9 +190,8 @@ function syncReward(){if(tracker.data.unlockedThemes.includes('aurora'))root.Sud
 function setDaily(target){if(!tracker.setDailyGoal(target)){dialog.querySelector('.goal-error').textContent='Wpisz liczbę całkowitą od 1 do 99.';return false;}dialog.querySelector('.goal-error').textContent='';persist();announceBadges();paint();document.dispatchEvent(new Event('sudoku-goal-change'));return true;}
 dialog.querySelector('#daily-goal').onchange=event=>{if(event.target.value==='custom'){dialog.querySelector('.custom-goal-label').hidden=false;const input=dialog.querySelector('#custom-daily-goal');input.hidden=false;input.value=String(tracker.daily().target||3);input.focus();return;}setDaily(Number(event.target.value));};
 dialog.querySelector('#custom-daily-goal').onchange=event=>{const n=Number(event.target.value);if(n<1){dialog.querySelector('.goal-error').textContent='Wpisz liczbę całkowitą od 1 do 99.';return;}setDaily(n);};
-dialog.querySelector('#claim-reward-theme').onclick=()=>{syncReward();if(root.SudokuTheme?.set('aurora'))paint();};
 persist();syncReward();paintLaunch();
 let displayedDay=dateKey();function refreshDay(){if(displayedDay===dateKey())return;displayedDay=dateKey();tracker.setDailyGoal(tracker.daily().target);persist();paintLaunch();if(dialog.open)paint();}document.addEventListener('visibilitychange',refreshDay);setInterval(refreshDay,60000);
 document.addEventListener('sudoku-language-change',()=>{if(dialog.open){const custom=dialog.querySelector('#daily-goal').value==='custom',draft=dialog.querySelector('#custom-daily-goal').value;paint();if(custom){dialog.querySelector('#daily-goal').value='custom';dialog.querySelector('.custom-goal-label').hidden=false;dialog.querySelector('#custom-daily-goal').hidden=false;dialog.querySelector('#custom-daily-goal').value=draft;}}else paintLaunch();});
-root.SudokuProgress={backupData:()=>structuredClone(tracker.data),restoreBackup(data,completed){for(const key of ['records','goals','awards','dailyGoals','dailyAwards','badges','unlockedThemes','dailyTarget','weeklyTarget'])tracker.data[key]=structuredClone(data[key]);tracker.restoreCompleted(completed);knownBadges.clear();for(const badge of tracker.badges().filter(b=>b.earned))knownBadges.add(badge.id);syncReward();paintLaunch();if(dialog.open)paint();},retrySave(){persist();return storageOK;},get storageAvailable(){return storageOK;},getDailyGoal:()=>tracker.daily().target,setDailyGoal:setDaily,begin(record,dailyDate){tracker.begin(record,dailyDate);persist();},assist(){if(active){tracker.assist(active.id);persist();}},onBoard(record,solved,options={}){active=record;if(!record)return;if(options.errors)tracker.assist(record.id);if(solved)tracker.finish(record);persist();announceBadges();paintLaunch();if(dialog.open)paint();}};
+root.SudokuProgress={refreshTechniqueBadges(){if(dialog.open)paintBadges();},backupData:()=>structuredClone(tracker.data),restoreBackup(data,completed){for(const key of ['records','goals','awards','dailyGoals','dailyAwards','badges','unlockedThemes','dailyTarget','weeklyTarget'])tracker.data[key]=structuredClone(data[key]);tracker.restoreCompleted(completed);knownBadges.clear();for(const badge of tracker.badges().filter(b=>b.earned))knownBadges.add(badge.id);syncReward();paintLaunch();if(dialog.open)paint();},retrySave(){persist();return storageOK;},get storageAvailable(){return storageOK;},getDailyGoal:()=>tracker.daily().target,setDailyGoal:setDaily,begin(record,dailyDate){tracker.begin(record,dailyDate);persist();},assist(){if(active){tracker.assist(active.id);persist();}},onBoard(record,solved,options={}){active=record;if(!record)return;if(options.errors)tracker.assist(record.id);if(solved)tracker.finish(record);persist();announceBadges();paintLaunch();if(dialog.open)paint();}};
 })(globalThis);

@@ -86,7 +86,10 @@ function openGallery(trigger) {
       ...(rewardEnabled ? collectionRewards.map(({ id, goal }) => ({
         id, label: themeName(id), available: themes.includes(id),
         reward: { goal, description: themeText('Ukończone łamigłówki'), count: completedPuzzles }
-      })) : [])],
+      })) : []),
+      ...api.unlockedRewardThemes.map(id => ({
+        id, label: themeName(id), reward: { goal: 1 }
+      }))],
     featured, current: active, trigger, illustratedRewards,
     preview: ({ id }) => previewBoard(localSlot(id)),
     choose: id => api.set(id)
@@ -128,6 +131,7 @@ if(current!=='contrast'&&themes.includes(current))previousTheme=current;
 apply(current);applySize(largeText);
 const api={themes,illustratedRewards,supportsTheme,themeName,restoreUnlocks,syncCollectionRewards,
  collectionRewards:illustratedRewards?collectionRewards:[],
+ get unlockedRewardThemes(){return archivedRewardIds.filter(id=>themes.includes(id));},
  get rewardsEnabled(){return rewardEnabled;},get baseTheme(){return current==='contrast'?previousTheme:current;},registerTechniqueTheme(id){if(!rewardEnabled||!['obsidian','crown'].includes(id))return false;if(!themes.includes(id))themes.push(id);ensureRewardOption(document.getElementById('theme-select'));return true;},registerRewardTheme(){if(!rewardEnabled)return false;if(!themes.includes('aurora'))themes.push('aurora');return true;},get current(){return current;},get largeText(){return largeText;},set(value){if(!themes.includes(value))return false;if(value!=='contrast')previousTheme=value;else if(current!=='contrast')previousTheme=current;apply(value);try{localStorage.setItem(key,current);localStorage.setItem(previousKey,previousTheme);}catch{}return true;},toggleContrast(){return api.set(current==='contrast'?previousTheme:'contrast');},setLargeText(value){if(typeof value!=='boolean')return false;applySize(value);try{localStorage.setItem(sizeKey,String(value));}catch{}return true;}};
 root.SudokuTheme=api;if(typeof module!=='undefined')module.exports=api;
 function renderThemeTrigger() {

@@ -1,3 +1,9 @@
+# 1.45.19
+
+- Plakietki samodzielności są w „Moich postępach”, a odblokowane motywy w galerii „Motywy”.
+- Opis biblioteki jest w „Jak grać?”. Stopka „Nowej gry” pokazuje kolejno „Anuluj”, „Łamigłówka dnia” i „Losuj sudoku”, zgodnie z kierunkiem języka.
+- Biblioteka łamigłówek działa także po wyłączeniu postępów i nagród.
+
 # 1.45.18
 
 - Okno „Nowa gra” zaczyna się od wyboru poziomu. Zasady zdobywania plakietek są w sekcji nagród.

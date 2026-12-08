@@ -63,7 +63,7 @@
 [data-theme="ukraine"] .difficulty-bars{color:var(--palette-accent)}
 [data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile{background:var(--palette-accent);color:var(--palette-ink);border-color:var(--palette-accent)}
 [data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:var(--palette-ink)}
-[data-theme="ukraine"] .library-credit,[data-theme="ukraine"] .library-explanation,[data-theme="ukraine"] footer{border-color:var(--palette-line)}
+[data-theme="ukraine"] .library-credit,[data-theme="ukraine"] footer{border-color:var(--palette-line)}
 [data-theme="ukraine"] textarea,[data-theme="ukraine"] #review-grid input,[data-theme="ukraine"] #camera-choice{background:var(--palette-paper);color:var(--palette-ink);border-color:#c8d4df}
 [data-theme="ukraine"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}
 [data-theme="ukraine"] .error{color:#a22618}
