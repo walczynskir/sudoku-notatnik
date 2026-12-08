@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.45.20';
+const cacheName = cachePrefix + '1.45.21';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-welcome.js", "shared-welcome.css",
@@ -133,6 +133,7 @@ const assetNames = [
   "vendor/games-chest-ui/orange-grove.webp",
   "vendor/games-chest-ui/classic-control-borders.css",
   "vendor/games-chest-ui/shared-palettes.css",
+  "vendor/games-chest-ui/game-panel.css",
   "vendor/games-chest-ui/shared-theme-components.css",
   "vendor/games-chest-ui/shared-theme-gallery.css",
   "vendor/games-chest-ui/shared-theme-gallery.js",

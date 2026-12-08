@@ -1,3 +1,7 @@
+# 1.45.21
+
+- Narożniki panelu gry i pól komunikatów korzystają z aktywnego motywu.
+
 # 1.45.20
 
 - Poziomy Ekstremalny i Arcymistrzowski są widoczne w stałej sekcji „Szukasz ekstremalnego wyzwania?”.

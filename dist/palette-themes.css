@@ -104,10 +104,9 @@
 /* Panels and difficulty tiles use the palette shape with a smaller maximum radius. */
 :root .quick-toolbar,
 :root .quick-toolbar .toolbar-dropdown,
-:root .board-panel,
 :root .workspace aside > .card,
 #library-dialog .difficulty-tile {
-  border-radius: min(var(--palette-control-radius), 16px);
+  border-radius: var(--palette-game-panel-radius);
 }
 
 :root .board-panel {
