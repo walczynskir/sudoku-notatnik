@@ -57,7 +57,7 @@ api.setLanguage=lang=>{if(!languages.includes(lang))return;language=lang;select.
 select.value=language;select.addEventListener('change',()=>api.setLanguage(select.value));
 apply();document.dispatchEvent(new Event('sudoku-language-change'));let queued=false;
 new MutationObserver(records=>{
- if(queued||records.every(({target})=>(target.nodeType===Node.ELEMENT_NODE?target:target.parentElement)?.closest(localizedGallery)))return;
+ if(queued||records.every(({target})=>(target.nodeType===Node.ELEMENT_NODE?target:target.parentElement)?.closest(localizedGallery + ', #solve-clock time')))return;
  queued=true;
  queueMicrotask(()=>{queued=false;apply();});
 }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});

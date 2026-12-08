@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.45.21';
+const cacheName = cachePrefix + '1.46.0';
 const scope = self.registration.scope;
 const assetNames = [
   "shared-welcome.js", "shared-welcome.css",
@@ -20,6 +20,7 @@ const assetNames = [
   "backup.css",
   "accessibility.css",
   "app.js",
+  "solve-time.js",
   "apple-touch-icon.png",
   "aurora.css",
   "camera.js",

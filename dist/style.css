@@ -151,3 +151,20 @@ html[data-text-size="large"] .support-causes .support-note{font-size:14px}
 @media (max-width: 640px) {
   #library-dialog .difficulty-picker { margin-block-start: 6px; }
 }
+
+.board-top { flex-wrap: wrap; column-gap: .75em; row-gap: .25em; }
+#solve-clock { color: inherit; }
+#solve-clock time, #solve-result time { font-variant-numeric: tabular-nums; font-weight: 700; }
+#solve-result { margin: 0; overflow-wrap: anywhere; }
+#solve-times-summary { margin-block-end: 1em; }
+#solve-times-summary h3, #solve-times-summary p { margin-block: 0 .4em; }
+#solve-times-summary dl { margin-block: .4em 0; }
+#solve-times-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75em;
+  padding-block: .25em;
+  border-block-end: 1px solid var(--line);
+}
+#solve-times-summary dd { margin: 0; white-space: nowrap; font-weight: 700; }

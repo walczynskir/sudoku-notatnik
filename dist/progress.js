@@ -174,7 +174,7 @@ function paintLaunch(){
  button.querySelector('.goal-trophy').textContent=`🏆 ${number.format(w.trophies)}`;
  button.setAttribute('aria-label',`${title}. Setka ${c.number}: ${c.count} ze 100. Łącznie ${c.total} z 10 000. Zdobyte puchary: ${w.trophies}. Otwórz moje postępy`);
 }
-function paint(){paintLaunch();const w=tracker.daily(),preset=[0,1,3,5].includes(w.target);dialog.querySelector('#daily-goal').value=preset?String(w.target):'custom';dialog.querySelector('.custom-goal-label').hidden=preset;dialog.querySelector('#custom-daily-goal').hidden=preset;if(!preset)dialog.querySelector('#custom-daily-goal').value=String(w.target);
+function paint(){paintLaunch();root.SudokuSolveTime?.paintProgress();const w=tracker.daily(),preset=[0,1,3,5].includes(w.target);dialog.querySelector('#daily-goal').value=preset?String(w.target):'custom';dialog.querySelector('.custom-goal-label').hidden=preset;dialog.querySelector('#custom-daily-goal').hidden=preset;if(!preset)dialog.querySelector('#custom-daily-goal').value=String(w.target);
  const c=tracker.collection();dialog.querySelector('.collection-title').textContent=c.number===1?'Pierwsza setka':`Setka ${c.number}`;dialog.querySelector('.collection-meter').value=c.count;dialog.querySelector('.collection-award').textContent=c.finished?`🏅 Zdobyte odznaki setek: ${c.finished}`:'Pierwsza odznaka czeka za ukończenie 100 różnych plansz.';dialog.querySelector('.collection-copy').textContent=`${c.count} / 100 · Ukończone kolekcje: ${c.finished} · Łącznie ${c.total} / 10 000`;
  for(const {goal,meter,status,choose} of collectionRewardCards){
   const count=Math.min(c.total,goal);

@@ -16,8 +16,22 @@
  const weekly=v=>[0,3,5,7].includes(v);
  const map=(v,key,value)=>object(v)&&Object.keys(v).length<=100000&&Object.entries(v).every(([k,r])=>key(k)&&value(r));
  const unique=(v,check)=>Array.isArray(v)&&v.length<=100000&&new Set(v).size===v.length&&v.every(check);
- function validProgress(p){const completed=new Set(p?.completed||[]);return exact(p,fields)
-  &&unique(p.completed,id)
+ function validTimes(times){
+  return map(times,id,value=>Array.isArray(value)&&value.length===2&&
+   (levels.includes(value[0])||techniques.includes(value[0]))&&Number.isSafeInteger(value[1])&&value[1]>=0);
+ }
+ function mergeTimes(local={},incoming={}){
+  const result={...incoming};
+  for(const [key,value] of Object.entries(local)){
+   const other=result[key];
+   result[key]=other&&other[0]===value[0]&&other[1]<value[1]?other:value;
+  }
+  return result;
+ }
+ function validProgress(p){
+  if(!safeKeys(p,[...fields,'times'],fields)||!unique(p.completed,id))return false;
+  const completed=new Set(p.completed);
+  return (p.times===undefined||(validTimes(p.times)&&Object.keys(p.times).every(key=>completed.has(key))))
   &&map(p.records,id,r=>safeKeys(r,['level','techniqueLevel','help','date','dailyDate'],['level','help','date'])&&levels.includes(r.level)&&(r.techniqueLevel===undefined||techniques.includes(r.techniqueLevel))&&[true,false,null].includes(r.help)&&date(r.date)&&(r.dailyDate===undefined||r.dailyDate===null||date(r.dailyDate)))
   &&Object.keys(p.records).every(k=>completed.has(k))
   &&map(p.goals,date,weekly)&&map(p.dailyGoals,date,target)
@@ -31,6 +45,7 @@
  function snapshot(library={},progress={},technique={},unlocked=[]){
   const p=empty();for(const k of ['records','goals','awards','dailyGoals','dailyAwards','badges'])p[k]=structuredClone(progress[k]||{});
   p.completed=[...new Set([...(library.completed||[]),...Object.keys(p.records)])].sort();
+  if(Object.keys(library.times||{}).length)p.times=structuredClone(library.times);
   p.techniqueBadges=structuredClone(technique.badges||{});
   const rewards=new Set([...(progress.unlockedThemes||[]),...unlocked]);
   for(const [id,goal] of Object.entries(collectionGoals))if(p.completed.length>=goal)rewards.add(id);
@@ -41,6 +56,7 @@
   if(!validProgress(local)||!validProgress(incoming))throw Error('invalid');
   const result=empty();result.completed=[...new Set([...local.completed,...incoming.completed])].sort();
   for(const k of fields.filter(k=>!['completed','unlockedThemes'].includes(k)))result[k]=structuredClone({...incoming[k],...local[k]});
+  if(local.times||incoming.times)result.times=structuredClone(mergeTimes(local.times,incoming.times));
   const unlocked=new Set([...local.unlockedThemes,...incoming.unlockedThemes]);
   for(const [id,goal] of Object.entries(collectionGoals))if(result.completed.length>=goal)unlocked.add(id);
   if(result.techniqueBadges.advanced)unlocked.add('obsidian');if(result.techniqueBadges.extreme)unlocked.add('crown');
@@ -90,5 +106,5 @@
   };
   return {storage,get blocked(){return blocked;},recover(){startRecovery();if(blocked)throw Error('backup recovery pending');},commit(entries){writable();try{write(native,entries);}catch(error){try{if(native.getItem(journal)!==null)block();}catch{block();}throw error;}}};
  }
- return {fields,collectionGoals,archivedRewardIds,rewardIds,empty,validProgress,snapshot,merge,summary,readLegacy,write,target,weekly,journal,transactionKeys,readJournal,recover,createStorageGuard};
+ return {fields,collectionGoals,archivedRewardIds,rewardIds,empty,validProgress,validTimes,mergeTimes,snapshot,merge,summary,readLegacy,write,target,weekly,journal,transactionKeys,readJournal,recover,createStorageGuard};
 });

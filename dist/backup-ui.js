@@ -62,13 +62,13 @@
  $('backup-accept').onclick=()=>{if(!pending||busy)return;busy=true;try{
   const p=plan(pending),pref=p.preferences,active=SudokuAttemptPreferences.get().active;
   const entries=Object.entries({
-   [keys.library]:{...p.source.library,completed:p.merged.completed},[keys.progress]:p.data,
+   [keys.library]:{...p.source.library,completed:p.merged.completed,times:p.merged.times??{}},[keys.progress]:p.data,
    [keys.technique]:{...p.source.technique,badges:p.merged.techniqueBadges},'sudoku-unlocked-themes-v1':p.merged.unlockedThemes,
    'sudoku-active-options-v1':{checkEntries:active}
   }).map(([key,v])=>[key,JSON.stringify(v)]);
   entries.push([keys.theme,pref.contrast?'contrast':pref.theme],[keys.previous,pref.theme],['sudoku-language',pref.language],['sudoku-large-text',String(pref.large)],['sudoku-check-entries',String(pref.checkEntries)],['sudoku-library-notes',String(pref.autoNotes)],['sudoku-show-history',String(pref.showHistory)]);
   try{globalThis.SudokuBackupStorage.commit(entries);}catch{throw Object.assign(Error('write'),{code:'write'});}
-  SudokuLibrary.restoreBackup(p.merged.completed);
+  SudokuLibrary.restoreBackup(p.merged.completed,p.merged.times);
   globalThis.SudokuProgress?.restoreBackup?.(p.data,p.merged.completed);
   SudokuTechniqueRewards.restoreBackup?.(p.merged.techniqueBadges);
   SudokuTheme.restoreUnlocks(p.merged.unlockedThemes);
