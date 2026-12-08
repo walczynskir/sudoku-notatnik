@@ -1,3 +1,7 @@
+# 1.45.11
+
+- Przyciski w stopce okna „Nowa gra” mają równą szerokość i wyrównują się do końca wiersza w każdym języku.
+
 # 1.45.10
 
 - Nagłówek okna „Nowa gra” na całej szerokości korzysta z kolorów głównego przycisku w aktywnym motywie.
