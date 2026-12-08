@@ -115,6 +115,16 @@
   padding-block-end: 18px;
 }
 
+:root .game-update:not([hidden]) {
+  --update-background: var(--palette-ink);
+  --update-text: var(--palette-paper);
+}
+
+:root .game-update > button {
+  background: var(--update-text);
+  color: var(--update-background);
+}
+
 .board-panel > #status {
   margin-block-end: 0;
   overflow-wrap: anywhere;

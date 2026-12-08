@@ -3,6 +3,10 @@
 - Czas rozwiązania jest widoczny przy planszy, po ukończeniu i w „Moich postępach”. Gra wstrzymuje pomiar na ukrytej karcie i zapisuje czas do wznowienia.
 - Wynik pokazuje użyte narzędzia. Rekordy bez pomocy są zapisywane osobno dla każdej planszy z biblioteki i podsumowane według poziomu. Kopia postępów obejmuje te czasy.
 
+# 1.45.22
+
+- Komunikat o aktualizacji i przycisk „Odśwież grę” mają czytelne kolory w motywie Granat.
+
 # 1.45.21
 
 - Narożniki panelu gry i pól komunikatów korzystają z aktywnego motywu.
