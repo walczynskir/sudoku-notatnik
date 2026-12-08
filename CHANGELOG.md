@@ -1,3 +1,7 @@
+# 1.45.13
+
+- Wąskie okno „Nowa gra” wyśrodkowuje pionową kolumnę równych przycisków.
+
 # 1.45.12
 
 - Stopka okna „Nowa gra” układa wszystkie akcje w jednym wierszu lub w jednej kolumnie.
