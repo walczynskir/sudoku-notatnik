@@ -1,3 +1,7 @@
+# 1.45.15
+
+- Nagłówek okna „Nowa gra” zawiera tytuł i przycisk zamykania w jednym wierszu.
+
 # 1.45.14
 
 - Stopka okna „Nowa gra” ma po 14 px odstępu nad i pod przyciskami oraz subtelniejszą kreskę.
