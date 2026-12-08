@@ -23,7 +23,15 @@ notesPreference.onchange=()=>api.setAutoNotes(notesPreference.checked);
 const pickerLevels=preview?previewLevels.map(l=>l.id):levels;
 if(preview){
  const tile=(l,i)=>`<label class="difficulty-choice"><input type="radio" name="library-difficulty" id="library-level-${l.id}" value="${l.id}" ${l.id==='gentle'?'checked':''}><span class="difficulty-tile"><span class="difficulty-bars" aria-hidden="true">${'●'.repeat(i+1)}</span><span>${l.label}</span><small>${l.description}</small></span></label>`;
- const fieldset=dialog.querySelector('.difficulty-picker');fieldset.classList.add('technique-picker');fieldset.innerHTML='<legend>Poziom trudności</legend><div class="difficulty-options">'+previewLevels.slice(0,4).map(tile).join('')+'</div><details class="advanced-levels" open><summary>Szukasz ekstremalnego wyzwania?</summary><div class="difficulty-options">'+previewLevels.slice(4).map((l,i)=>tile(l,i+4)).join('')+'</div></details>';
+ const fieldset=dialog.querySelector('.difficulty-picker');
+ fieldset.classList.add('technique-picker');
+ fieldset.innerHTML=`
+  <legend>Poziom trudności</legend>
+  <div class="difficulty-options">${previewLevels.slice(0,4).map(tile).join('')}</div>
+  <section class="advanced-levels" aria-labelledby="library-advanced-title">
+   <h3 id="library-advanced-title">Szukasz ekstremalnego wyzwania?</h3>
+   <div class="difficulty-options">${previewLevels.slice(4).map((l,i)=>tile(l,i+4)).join('')}</div>
+  </section>`;
  levelSelect.value='gentle';
  if(isolated){const badge=document.createElement('p');badge.className='help difficulty-preview-note';badge.textContent='Test nowych poziomów. Ukończenia i plakietki są zapisywane osobno.';fieldset.before(badge);}
  root.SudokuProgress?.onBoard(null,false);

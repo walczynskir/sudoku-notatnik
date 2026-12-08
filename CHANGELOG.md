@@ -1,3 +1,7 @@
+# 1.45.20
+
+- Poziomy Ekstremalny i Arcymistrzowski są widoczne w stałej sekcji „Szukasz ekstremalnego wyzwania?”.
+
 # 1.45.19
 
 - Plakietki samodzielności są w „Moich postępach”, a odblokowane motywy w galerii „Motywy”.

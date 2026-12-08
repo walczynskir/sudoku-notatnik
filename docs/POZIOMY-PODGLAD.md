@@ -11,7 +11,7 @@ Sześć poziomów jest domyślnie dostępnych na rsudoku.pl. Nazwę pliku dokume
 | Ekstremalny | X/XY/XYZ/W-Wing, Skyscraper, Swordfish, Jellyfish | 1478 |
 | Arcymistrzowski | Prostokąty, kolorowanie, X/XY/AIC | 2399 |
 
-Pierwsze cztery kafelki są widoczne od razu. Dwa ostatnie znajdują się pod „Szukasz ekstremalnego wyzwania?”; sekcja jest domyślnie rozwinięta i można ją zwinąć. Opisy i nazwy dostępne w dziesięciu językach. Każdy poziom ma oddzielne losowanie i łamigłówkę dnia.
+Dwa najtrudniejsze poziomy znajdują się w stałej sekcji „Szukasz ekstremalnego wyzwania?”, pod pierwszymi czterema kafelkami. Opisy i nazwy dostępne w dziesięciu językach. Każdy poziom ma oddzielne losowanie i łamigłówkę dnia.
 
 ## Sprawdzanie
 
