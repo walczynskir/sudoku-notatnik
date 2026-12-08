@@ -1,3 +1,7 @@
+# 1.45.22
+
+- Komunikat o aktualizacji i przycisk „Odśwież grę” mają czytelne kolory w motywie Granat.
+
 # 1.45.21
 
 - Narożniki panelu gry i pól komunikatów korzystają z aktywnego motywu.
