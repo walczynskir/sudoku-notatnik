@@ -70,7 +70,7 @@ Nie wybrano jeszcze licencji dla kodu projektu. Publiczny dostęp do aplikacji n
 
 ## Wersje
 
-Aktualne wydanie: **1.46.1**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
+Aktualne wydanie: **1.47.0**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
 
 Wersja 1.x obejmuje analizę i wyjaśnienia technik, także Unique Rectangles, kolorowania i łańcuchów. Dokładne warianty i ograniczenia: [Zakres technik](docs/TECHNIKI.md). Generowanie plansz do nauki, ścieżki treningowe i ewentualny płatny dostęp są planowane na wersję 2; nie są częścią obecnej aplikacji.
 
@@ -86,7 +86,7 @@ Podział na sześć poziomów według potwierdzonej ścieżki technik oraz plaki
 
 Od 1.25.0 **? Jak grać?** na pasku nad panelem gry otwiera krótki opis zasad, sterowany pokaz na osobnej planszy i rozwijane objaśnienia narzędzi. Pomoc jest dostępna we wszystkich dziesięciu językach i nie wpływa na grę ani postępy.
 
-W pasku nad planszą przycisk **Nowa gra** (**+** na wąskim ekranie) uruchamia sudoku na ostatnim użytym poziomie i powtarza wybór między losowaniem a łamigłówką dnia. Strzałka obok otwiera okno wyboru. Przy pierwszej grze oba przyciski otwierają wybór. Wymiana rozpoczętej planszy wymaga potwierdzenia. Przycisk **? Jak grać?** otwiera pomoc z pokazem, zasadami i opisem narzędzi.
+W pasku nad planszą przycisk **Nowa gra** (**+** na wąskim ekranie) uruchamia sudoku na ostatnim użytym poziomie i powtarza wybór między losowaniem a łamigłówką dnia. Strzałka obok otwiera okno wyboru. Przy pierwszej grze oba przyciski otwierają wybór. Po ukończeniu planszy przycisk główny od razu rozpoczyna kolejną grę. Wymiana nieukończonej planszy wymaga potwierdzenia. Przycisk **? Jak grać?** otwiera pomoc z pokazem, zasadami i opisem narzędzi.
 
 Od 1.27.0 **⚙ Preferencje gry** obok pomocy zbiera oznaczanie błędnych cyfr, zapamiętany wybór kandydatów dla nowych plansz i cel dzienny. Cel i kandydaci są wspólne z dotychczasowymi kontrolkami; język, motyw, kontrast i większy tekst pozostają w nagłówku.
 

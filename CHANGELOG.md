@@ -1,9 +1,15 @@
-# 1.46.1
+# 1.47.0
+
+- Czas rozwiązania z pauzą zasłaniającą planszę. Podsumowanie pokazuje użyte narzędzia, a najlepsze czasy bez pomocy trafiają do „Moich postępów” i kopii zapasowej.
+- Po ukończeniu planszy „Nowa gra” od razu powtarza wybór poziomu i rodzaju łamigłówki. Ostrzeżenie o zastąpieniu aktywnej planszy ma jedno zdanie.
+- Stopka wspólnego okna „Nowa gra” używa krótszych etykiet „Anuluj”, „Sudoku dnia” i „Losuj”.
+
+# 1.46.1 (podgląd lokalny)
 
 - Pauza przy liczniku ukrywa cyfry, kandydatów i podpowiedzi bez powiększania panelu. Wznowienie odkrywa planszę i kontynuuje pomiar.
 - Blokowanie ręcznie wpisanych lub wczytanych liczb początkowych jest dostępne w menu „Więcej”.
 
-# 1.46.0
+# 1.46.0 (podgląd lokalny)
 
 - Czas rozwiązania jest widoczny przy planszy, po ukończeniu i w „Moich postępach”. Gra wstrzymuje pomiar na ukrytej karcie i zapisuje czas do wznowienia.
 - Wynik pokazuje użyte narzędzia. Rekordy bez pomocy są zapisywane osobno dla każdej planszy z biblioteki i podsumowane według poziomu. Kopia postępów obejmuje te czasy.

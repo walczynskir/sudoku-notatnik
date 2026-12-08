@@ -1,5 +1,30 @@
 const dialogComponent={mount: dialog=>()=>dialog.showModal()};
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),S=require('../dist/logic.js'),L=require('../dist/library.js'),{validatePuzzle}=require('../scripts/library/validate.cjs');
+
+test('a finished grid starts another library puzzle directly and unfinished edits still prompt',()=>{
+ const vm=require('node:vm');
+ const source=fs.readFileSync(require.resolve('../dist/app.js'),'utf8');
+ const completed=[...'534678912672195348198342567859761423426853791713924856961537284287419635345286179'].map(Number);
+ const puzzle={id:'1234567890abcdef',level:'starter'};
+ const next=S.validate({values:[0,...completed.slice(1)]});
+ let started=0,confirmation;
+ const context={
+  Sudoku:S,state:S.validate({values:completed}),structuredClone,SudokuSolveTime:{reset(){}},
+  initial:S.validate({values:completed}),selected:0,history:[],future:[],beginAttemptPreferences(){},clearHint(){},save(){},render(){},message(){},
+  confirmAction(title,description,accept){confirmation={title,description,accept};},
+ };
+ vm.createContext(context);
+ vm.runInContext(source.slice(source.indexOf('function replace('),source.indexOf("\n$('clear-notes').onclick")),context);
+ context.replace(next,'library',()=>started++,undefined,puzzle);
+ assert.equal(started,1);
+ assert.equal(confirmation,undefined);
+ assert.equal(context.state.values[0],0);
+ context.replace(next,'library',()=>started++,undefined,puzzle);
+ assert.equal(started,1);
+ assert.equal(confirmation.description,'Bieżąca plansza i notatki zostaną zastąpione.');
+ confirmation.accept();
+ assert.equal(started,2);
+});
 const base=path.join(__dirname,'../dist/puzzles'),manifest=JSON.parse(fs.readFileSync(path.join(base,'manifest.json'),'utf8'));
 test('10,000 unique catalog records are intact and uniquely solvable, with complete solving profiles',()=>{
  const ids=new Set(),givens=new Set();let total=0;
