@@ -2762,16 +2762,7 @@
     "خبير",
     "Esperto"
   , "Експерт"],
-  "Pokaż kandydatów od razu": [
-    "Show candidates from the start",
-    "Mostrar candidatos desde el inicio",
-    "Kandidaten von Anfang an anzeigen",
-    "开始时显示候选数",
-    "शुरू से उम्मीदवार दिखाएँ",
-    "Afficher les candidats dès le départ",
-    "إظهار المرشحين منذ البداية",
-    "Mostra subito i candidati"
-  , "Показати кандидатів одразу"],
+  "Uzupełnij kandydatów od razu": ["Fill in candidates from the start", "Rellenar candidatos desde el inicio", "Kandidaten von Anfang an eintragen", "开始时填入候选数", "शुरू से संभावित अंक भरें", "Remplir les candidats dès le départ", "ملء الأرقام المرشحة منذ البداية", "Compila subito i candidati", "Одразу заповнити кандидатів"],
   "Kandydatów możesz też obliczyć później przyciskiem „Oblicz kandydatów”.": [
     "You can also show them later with “Calculate candidates”.",
     "También puedes mostrarlos después con «Calcular candidatos».",

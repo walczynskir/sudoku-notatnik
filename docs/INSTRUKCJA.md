@@ -6,7 +6,7 @@ Język zmienisz listą z symbolem globu w nagłówku. Dostępne: polski, angiels
 
 1. Kliknij wyróżniony przycisk **Nowa gra** po lewej stronie paska tuż nad panelem gry.
 2. W otwartym oknie zaznacz poziom: **Na początek**, **Łatwy**, **Wymagający**, **Ekspert**, **Ekstremalny** lub **Arcymistrzowski**. Wybrany poziom ma mocno wyróżnione tło; na telefonie kafelki układają się w dwa rzędy.
-3. Opcjonalnie zaznacz **Pokaż kandydatów od razu**, a potem kliknij **Zagraj** lub **Sudoku dnia**. Liczebność wybranego poziomu widać przy liczniku ukończeń. Notatki można też obliczyć później.
+3. Opcjonalnie zaznacz **Uzupełnij kandydatów od razu**, a potem kliknij **Zagraj** lub **Sudoku dnia**. Kafelek każdego poziomu pokazuje liczbę ukończonych plansz i wielkość puli. Notatki można też obliczyć później.
 
 Przycisk nad planszą ma tę samą nazwę i kolor na komputerze i telefonie. Po prawej stronie tego samego paska znajdziesz **? Jak grać?**. Oba napisy pozostają widoczne również na telefonie. Opis poziomów, łamigłówki dnia i źródła plansz znajdziesz w **Jak grać?**, w sekcji **Jak działa biblioteka?**.
 
@@ -238,7 +238,7 @@ Pomoc: krótki cel → pokaz uruchamiany przez użytkownika → domyślnie zwini
 Przycisk ⚙ obok „Jak grać?” otwiera trzy preferencje, stosowane od razu:
 
 - **Oznaczaj błędne cyfry**: przeniesiono z menu Więcej, domyślnie wyłączone. Zapis korzysta z dotychczasowego `sudoku-check-entries`. Porównywanie działa przy potwierdzonym jednym rozwiązaniu zablokowanych cyfr początkowych; w pozostałych przypadkach jest wstrzymane. Włączenie liczy się jako pomoc dla bieżącej próby, nawet po późniejszym wyłączeniu. Nie zmienia liczb, notatek ani historii ruchów.
-- **Pokaż kandydatów od razu**: zapamiętywane jako `sudoku-library-notes`. Dotyczy kolejnych plansz biblioteki, nie przelicza notatek obecnej gry ani importów. Ten sam wybór można zmienić w oknie Nowa gra; obie kontrolki są synchronizowane.
+- **Uzupełnij kandydatów od razu**: zapamiętywane jako `sudoku-library-notes`. Dotyczy kolejnych plansz biblioteki, nie przelicza notatek obecnej gry ani importów. Ten sam wybór można zmienić w oknie Nowa gra; obie kontrolki są synchronizowane.
 - **Twój cel dzienny**: 1, 3, 5, własny cel 1–99 albo Bez celu. Własną liczbę zatwierdza zakończenie edycji pola. To ten sam cel co w Moich postępach; zapis nadal w `sudoku-progress-preview-v1`. Zmiana lub wyłączenie nie usuwa ukończeń, pucharków ani nagród. `?features=no-gamification` wyłącza kontrolkę celu z wyjaśnieniem, bez włączania postępów na nowo.
 
 Język, motyw, wysoki kontrast i większy tekst pozostają bezpośrednio w nagłówku. Wszystkie treści preferencji są w dziesięciu językach, w tym w układzie RTL. Jeśli zapis w przeglądarce nie jest dostępny, ustawienia działają w pamięci sesji i pojawia się informacja o nieudanym zapisie.

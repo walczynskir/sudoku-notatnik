@@ -22,7 +22,7 @@ api.getAutoNotes=()=>autoNotes;
 notesPreference.onchange=()=>api.setAutoNotes(notesPreference.checked);
 const pickerLevels=preview?previewLevels.map(l=>l.id):levels;
 if(preview){
- const tile=(l,i)=>`<label class="difficulty-choice"><input type="radio" name="library-difficulty" id="library-level-${l.id}" value="${l.id}" ${l.id==='gentle'?'checked':''}><span class="difficulty-tile"><span class="difficulty-bars" aria-hidden="true">${'●'.repeat(i+1)}</span><span>${l.label}</span><small>${l.description}</small></span></label>`;
+ const tile=(l,i)=>`<label class="difficulty-choice"><input type="radio" name="library-difficulty" id="library-level-${l.id}" value="${l.id}" ${l.id==='gentle'?'checked':''}><span class="difficulty-tile"><span class="difficulty-bars" aria-hidden="true">${'●'.repeat(i+1)}</span><span>${l.label}</span><small>${l.description}</small><small class="difficulty-progress" id="library-progress-${l.id}" hidden><span id="library-progress-${l.id}-label" class="difficulty-progress-label"></span><span aria-hidden="true">✓ <bdi id="library-progress-${l.id}-value" dir="ltr"></bdi></span></small></span></label>`;
  const fieldset=dialog.querySelector('.difficulty-picker');
  fieldset.classList.add('technique-picker');
  fieldset.innerHTML=`
@@ -39,8 +39,9 @@ if(preview){
 }
 const levelInputs=pickerLevels.map(level=>$('library-level-'+level));
 function selectedLevel(){return preview?(levelInputs.find(input=>input.checked)?.value||'gentle'):levelSelect.value;}
-for(const input of levelInputs)input.onchange=()=>{if(input.checked){levelSelect.value=input.value;countLabel();}};
+for(const input of levelInputs)input.onchange=()=>{if(input.checked){levelSelect.value=input.value;paintRepeatNotice();}};
 const completed=new Set(),recent=new Map(),cache=new Map();let manifestPromise,manifest=null,epoch=0,current=null;
+const progressByLevel=new Map();
 const backup=root.SudokuProgressBackup;
 let times={};
 function readProgress(){
@@ -51,7 +52,7 @@ function readProgress(){
 }
 try{for(const record of readProgress().recent||[])if(/^[a-f0-9]{16}$/.test(record.id)&&/^[0-9]{81}$/.test(record.givens)&&levels.includes(record.level)&&Number.isFinite(record.rating))recent.set(record.givens,record);}catch{}
 api.backupData=()=>{try{readProgress();}catch{}return {completed:[...completed],recent:[...recent.values()],times};};
-api.restoreBackup=(ids,best)=>{completed.clear();for(const id of ids)completed.add(id);times=best??{};countLabel();};
+api.restoreBackup=(ids,best)=>{completed.clear();for(const id of ids)completed.add(id);times=best??{};paintLevelProgress();};
 api.bestTimes=()=>{
  try{readProgress();}catch{}
  const best={};
@@ -71,14 +72,35 @@ function recordTime(record,result){
  times[record.id]=[level,seconds];
  return true;
 }
-function countLabel(){if(!manifest)return;const progress=levelProgress(manifest.levels[selectedLevel()].chunks.flatMap(c=>c.ids),completed);$('library-progress').textContent=`Ukończone na tym urządzeniu: ${progress.count} / ${progress.total}`;const repeat=$('library-repeat');repeat.hidden=!progress.exhausted;repeat.textContent=progress.exhausted?'Poziom ukończony. Losowanie wybierze powtórkę. Łamigłówka dnia może być powtórką.':'';}
+function paintRepeatNotice(){
+ const exhausted=progressByLevel.get(selectedLevel())?.exhausted;
+ const repeat=$('library-repeat');
+ repeat.hidden=!exhausted;
+ repeat.textContent=exhausted?'Poziom ukończony. Losowanie wybierze powtórkę. Łamigłówka dnia może być powtórką.':'';
+}
+function paintLevelProgress(){
+ if(!manifest)return;
+ const number=new Intl.NumberFormat(root.SudokuI18n?.language||'pl');
+ for(const level of pickerLevels){
+  const progress=levelProgress(manifest.levels[level].chunks.flatMap(chunk=>chunk.ids),completed);
+  progressByLevel.set(level,progress);
+  const ratio=`${number.format(progress.count)} / ${number.format(progress.total)}`;
+  const counter=$('library-progress-'+level);
+  const label=`Ukończone na tym urządzeniu: ${ratio}`;
+  $('library-progress-'+level+'-value').textContent=ratio;
+  $('library-progress-'+level+'-label').textContent=label;
+  counter.title=label;
+  counter.hidden=false;
+ }
+ paintRepeatNotice();
+}
 async function json(file){const response=await fetch(new URL('puzzles/'+file,document.baseURI));if(!response.ok)throw Error('library-fetch');return response.json();}
 function getManifest(){if(!manifestPromise)manifestPromise=json(preview?'technique-levels.json':'manifest.json').then(data=>{if(data.format!==1||!pickerLevels.every(l=>data.levels?.[l]?.chunks?.length))throw Error('manifest');manifest=data;if(preview){for(const l of previewLevels)for(const c of data.levels[l.id].chunks)for(const r of recent.values())if(c.ids.includes(r.id))r.previewLevel=l.id;persist();api.onRender(initial.values.join(''),state.values.every(Boolean)&&!Sudoku.conflicts(state.values).some(Boolean),state.values);}return data;}).catch(error=>{manifestPromise=null;throw error;});return manifestPromise;}
 function getChunk(file){if(!/^(easy|medium|hard|expert)-\d+\.json$/.test(file))return Promise.reject(Error('chunk'));if(!cache.has(file))cache.set(file,json(file).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
 function setBusy(busy){quickStart.disabled=openPicker.disabled=start.disabled=daily.disabled=busy;levelSelect.disabled=busy;for(const input of levelInputs)input.disabled=busy;}
 api.onRender=(givens,solved,values,result)=>{current=recent.get(givens)||null;const info=$('library-current');info.hidden=!current;if(current)info.textContent=preview&&current.previewLevel?`Poziom: ${previewLevels.find(l=>l.id===current.previewLevel)?.label||labels[current.level]} · Sudoku #${current.id}`:`Poziom: ${labels[current.level]} · Sudoku #${current.id} · Ocena SE: ${current.rating.toFixed(1)}`;if(current&&solved&&matchesGivens(current.givens,values)){
  const first=!completed.has(current.id),best=recordTime(current,result);
- if(first||best){completed.add(current.id);persist();countLabel();}
+ if(first||best){completed.add(current.id);persist();if(first)paintLevelProgress();}
  }if(preview)root.SudokuTechniqueRewards?.onBoard?.(current,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});if(!isolated&&(!preview||!current||current.previewLevel))root.SudokuProgress?.onBoard(current?{...current,techniqueLevel:current.previewLevel}:null,Boolean(current&&solved&&matchesGivens(current.givens,values)),{errors:typeof checkEntries!=='undefined'&&checkEntries});};
 function lastChoice(){
  const record=[...recent.values()].at(-1);
@@ -102,7 +124,8 @@ async function showPicker(opener){
  try{
   await getManifest();
   if(request!==epoch||!dialog.open)return;
-  countLabel();
+  try{readProgress();}catch{}
+  paintLevelProgress();
   status.textContent='';
  }catch{
   if(request===epoch&&dialog.open)status.textContent='Nie udało się wczytać biblioteki. Sprawdź internet i spróbuj ponownie.';
@@ -117,7 +140,8 @@ quickStart.onclick=()=>{
 };
 dialog.addEventListener('close',()=>{epoch++;setBusy(false);});
 const showNewGameDialog=root.GamesChestNewGameDialog.mount(dialog);
-levelSelect.onchange=countLabel;
+levelSelect.onchange=paintRepeatNotice;
+document.addEventListener?.('sudoku-language-change',paintLevelProgress);
 
 async function loadPuzzle(isDaily,level=selectedLevel()){
  if(start.disabled)return;

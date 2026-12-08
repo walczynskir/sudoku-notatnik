@@ -43,7 +43,7 @@
   const add=(label,value)=>{const row=document.createElement('p'),name=document.createElement('span'),v=document.createElement('b');name.textContent=label;v.textContent=value;row.append(name,v);config.append(row);};
   add('🌐',document.querySelector(`#language-select option[value="${p.preferences.language}"]`).textContent);
   add(SudokuI18n.text('Wygląd'),SudokuTheme.themeName(p.preferences.theme));
-  for(const [label,key]of [['Większy tekst','large'],['Wysoki kontrast','contrast'],['Cofnij i Przywróć','showHistory'],['Oznaczaj błędne cyfry','checkEntries'],['Pokaż kandydatów od razu','autoNotes']])add(SudokuI18n.text(label),p.preferences[key]?'✓':'—');
+  for(const [label,key]of [['Większy tekst','large'],['Wysoki kontrast','contrast'],['Cofnij i Przywróć','showHistory'],['Oznaczaj błędne cyfry','checkEntries'],['Uzupełnij kandydatów od razu','autoNotes']])add(SudokuI18n.text(label),p.preferences[key]?'✓':'—');
   add(SudokuI18n.text('Twój cel dzienny'),String(p.preferences.dailyTarget));
   $('backup-config-label').textContent=SudokuI18n.text('Preferencje gry');
   $('backup-theme-warning').hidden=!p.skipped;$('backup-theme-warning').textContent=p.skipped?errors()[p.skipped==='locked'?6:7]:'';

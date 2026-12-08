@@ -1,4 +1,8 @@
-# 1.47.1
+# 1.47.2
+
+- Każdy kafelek poziomu w oknie „Nowa gra” pokazuje liczbę ukończonych plansz i wielkość puli. Opcja automatycznych notatek nazywa się „Uzupełnij kandydatów od razu”.
+
+# 1.47.1 (podgląd lokalny)
 
 - Akcja główna okna „Nowa gra” nazywa się „Zagraj”. Plakietki są widoczne w „Moich postępach”.
 - Czas i użyte narzędzia pojawiają się bezpośrednio pod planszą, przed klawiaturą.
