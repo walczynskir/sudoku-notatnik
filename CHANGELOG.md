@@ -1,3 +1,8 @@
+# 1.45.18
+
+- Okno „Nowa gra” zaczyna się od wyboru poziomu. Zasady zdobywania plakietek są w sekcji nagród.
+- Kafelki poziomów pobierają kształt z aktywnego motywu. W Klasycznym mają ostre rogi.
+
 # 1.45.17
 
 - Doprecyzowano pionowe wyśrodkowanie strzałki w przycisku „Nowa gra”.

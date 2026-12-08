@@ -101,11 +101,12 @@
   border-radius: var(--palette-control-radius);
 }
 
-/* Panels use the palette shape with a smaller maximum radius for long menus. */
+/* Panels and difficulty tiles use the palette shape with a smaller maximum radius. */
 :root .quick-toolbar,
 :root .quick-toolbar .toolbar-dropdown,
 :root .board-panel,
-:root .workspace aside > .card {
+:root .workspace aside > .card,
+#library-dialog .difficulty-tile {
   border-radius: min(var(--palette-control-radius), 16px);
 }
 

@@ -7,7 +7,7 @@
 [data-theme="ink"] .brand{font-weight:700}
 [data-theme="ink"] .brand-sub,[data-theme="ink"] .eyebrow,[data-theme="ink"] .help,[data-theme="ink"] #status,[data-theme="ink"] footer,[data-theme="ink"] #app-version,[data-theme="ink"] .board-bottom,[data-theme="ink"] .text-button{color:var(--muted)}
 [data-theme="ink"] header{border-color:var(--line)}
-[data-theme="ink"] button,[data-theme="ink"] dialog,[data-theme="ink"] .card,[data-theme="ink"] .play-launch,[data-theme="ink"] .quick-toolbar,[data-theme="ink"] .toolbar-dropdown,[data-theme="ink"] .difficulty-tile,[data-theme="ink"] .segmented,[data-theme="ink"] .language-picker select{border-radius:3px}
+[data-theme="ink"] button,[data-theme="ink"] dialog,[data-theme="ink"] .card,[data-theme="ink"] .play-launch,[data-theme="ink"] .quick-toolbar,[data-theme="ink"] .toolbar-dropdown,[data-theme="ink"] .segmented,[data-theme="ink"] .language-picker select{border-radius:3px}
 [data-theme="ink"] .card,[data-theme="ink"] dialog,[data-theme="ink"] .toolbar-dropdown,[data-theme="ink"] .quick-toolbar>button,[data-theme="ink"] .quick-toolbar summary{background:var(--paper);border-color:var(--line)}
 [data-theme="ink"] .card{box-shadow:none;border-top:2px solid #a59c8a}
 [data-theme="ink"] .play-launch{background:#eae2d2;border-color:#c7bdab;border-inline-start:4px solid var(--green)}
@@ -81,7 +81,7 @@
 [data-theme="contrast"] body{background:#fff;color:#111;font-family:Arial,sans-serif;font-size:16px}
 [data-theme="contrast"] h1,[data-theme="contrast"] h2,[data-theme="contrast"] .brand{font-family:Arial,sans-serif;font-weight:700;letter-spacing:0}
 [data-theme="contrast"] .brand-sub,[data-theme="contrast"] .eyebrow,[data-theme="contrast"] .help,[data-theme="contrast"] #status,[data-theme="contrast"] footer,[data-theme="contrast"] #app-version,[data-theme="contrast"] .board-bottom,[data-theme="contrast"] .text-button,[data-theme="contrast"] .notes,[data-theme="contrast"] .local,[data-theme="contrast"] .import-icon{color:#333}
-[data-theme="contrast"] button,[data-theme="contrast"] dialog,[data-theme="contrast"] .card,[data-theme="contrast"] .play-launch,[data-theme="contrast"] .quick-toolbar,[data-theme="contrast"] .toolbar-dropdown,[data-theme="contrast"] .difficulty-tile,[data-theme="contrast"] .segmented,[data-theme="contrast"] #hint-guide,[data-theme="contrast"] .language-picker select{border-radius:2px;box-shadow:none}
+[data-theme="contrast"] button,[data-theme="contrast"] dialog,[data-theme="contrast"] .card,[data-theme="contrast"] .play-launch,[data-theme="contrast"] .quick-toolbar,[data-theme="contrast"] .toolbar-dropdown,[data-theme="contrast"] .segmented,[data-theme="contrast"] #hint-guide,[data-theme="contrast"] .language-picker select{border-radius:2px;box-shadow:none}
 [data-theme="contrast"] button,[data-theme="contrast"] .card,[data-theme="contrast"] dialog,[data-theme="contrast"] .toolbar-dropdown,[data-theme="contrast"] .quick-toolbar>button,[data-theme="contrast"] .quick-toolbar summary,[data-theme="contrast"] #hint-guide,[data-theme="contrast"] #image-dialog .image-actions,[data-theme="contrast"] .restart-button{background:#fff;color:#111;border-color:#555}
 [data-theme="contrast"] .play-launch,[data-theme="contrast"] .quick-toolbar,[data-theme="contrast"] .segmented,[data-theme="contrast"] #board-state{background:#eee;color:#111;border-color:#555}
 [data-theme="contrast"] .primary,[data-theme="contrast"] .quick-toolbar .toolbar-save{background:#111;color:#fff;border-color:#111}
