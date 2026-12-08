@@ -113,3 +113,5 @@ Stosuj [wspólne zasady wersjonowania Games Chest](docs/RELEASES.md) i skrypt `s
 
 - Nagłówek korzysta z modułu `game-header` biblioteki `@games-chest/ui`. Zachowuj istniejące elementy marki, identyfikatory kontrolek i zapis preferencji gry. Układ i listę języków z flagami rozwijaj w bibliotece.
 - `game-update.js`, `game-update.css` i `game-install.js` generuj z modułu `pwa` przypiętej biblioteki `@games-chest/ui`. Komunikat pobiera kolory i promienie z aktywnej palety. Gra wskazuje `version.json` względem strony i zachowuje własną obsługę service workera.
+
+- Wprowadzenie korzysta z modułu `welcome` przypiętej biblioteki UI. Zachowuj treść gry, zapis wyboru „Nie wyświetlaj więcej” i przywracanie fokusu po zamknięciu.
