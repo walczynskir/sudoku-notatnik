@@ -1,3 +1,7 @@
+# 1.45.16
+
+- Wyśrodkowano strzałkę w dwuczęściowym przycisku „Nowa gra”.
+
 # 1.45.15
 
 - Nagłówek okna „Nowa gra” zawiera tytuł i przycisk zamykania w jednym wierszu.
