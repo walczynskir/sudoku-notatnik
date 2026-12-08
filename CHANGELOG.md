@@ -1,3 +1,7 @@
+# 1.47.3
+
+- Wspólny nagłówek pokazuje flagi także przy pozycjach na liście języków.
+
 # 1.47.2
 
 - Każdy kafelek poziomu w oknie „Nowa gra” pokazuje liczbę ukończonych plansz i wielkość puli. Opcja automatycznych notatek nazywa się „Uzupełnij kandydatów od razu”.
