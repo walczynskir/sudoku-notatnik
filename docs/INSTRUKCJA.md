@@ -187,7 +187,7 @@ Od 1.16.2 nagłówek zawiera język, motyw i Większy tekst. Na telefonie przeł
 
 ## Cyfry początkowe i szerokość planszy (1.17.0)
 
-Plansze biblioteki od razu blokują cyfry początkowe. Są pogrubione i oznaczone małą kropką w rogu. Można je zaznaczać, ale nie zmieniać ani usuwać. Po ręcznym wpisaniu lub imporcie zdjęcia/tekstu popraw dane, następnie wybierz **Rozpocznij rozwiązywanie** nad planszą. Bieżące cyfry zostaną zablokowane i staną się punktem restartu. **Więcej → Edytuj liczby początkowe** odblokowuje je po potwierdzeniu; po poprawkach ponownie rozpocznij rozwiązywanie. Cofnij/Przywróć obejmują także blokowanie i odblokowanie. Blokada przetrwa odświeżenie i eksport/import JSON.
+Plansze biblioteki od razu blokują cyfry początkowe. Są pogrubione i oznaczone małą kropką w rogu. Można je zaznaczać, ale nie zmieniać ani usuwać. Po ręcznym wpisaniu lub imporcie zdjęcia/tekstu popraw dane, następnie wybierz **Więcej → Zablokuj liczby początkowe**. Bieżące cyfry zostaną zablokowane i staną się punktem restartu. **Więcej → Edytuj liczby początkowe** odblokowuje je po potwierdzeniu; po poprawkach ponownie zablokuj liczby. Cofnij/Przywróć obejmują także blokowanie i odblokowanie. Blokada przetrwa odświeżenie i eksport/import JSON.
 
 Na telefonie Wysoki kontrast ze zwykłym tekstem dopasowuje planszę do szerokości ekranu. Większy tekst nadal pozwala przewijać samą planszę poziomo, aby zachować duże cyfry i kandydatów.
 
@@ -203,7 +203,7 @@ Menu Więcej zawiera także Oblicz kandydatów, Wypełnij pojedynczych kandydat�
 
 W **⚙ Preferencje gry → Oznaczaj błędne cyfry** można włączyć porównywanie cyfr z rozwiązaniem. Domyślnie opcja jest wyłączona. Błędny wpis otrzymuje czerwone tło i symbol ×; w wysokim kontraście używa czarnego oznaczenia i falistego podkreślenia. Poprawna cyfra nie jest ujawniana. Wyłączenie usuwa te oznaczenia, ale zwykłe konflikty w wierszu, kolumnie i kwadracie nadal są pokazywane.
 
-Sprawdzane są wyłącznie wpisane cyfry poza zablokowanymi liczbami początkowymi. Kandydaci nie są oceniani. Dla planszy ręcznej lub importowanej najpierw wybierz **Rozpocznij rozwiązywanie**. Aplikacja potwierdza jednoznaczność na podstawie samych cyfr początkowych, bez bieżących wpisów i notatek gracza. Przy wielu rozwiązaniach, braku rozwiązania lub przekroczeniu limitu analizy sprawdzanie jest wstrzymane; powód widać pod planszą. Edycja cyfr początkowych także wstrzymuje sprawdzanie.
+Sprawdzane są wyłącznie wpisane cyfry poza zablokowanymi liczbami początkowymi. Kandydaci nie są oceniani. Dla planszy ręcznej lub importowanej najpierw wybierz **Więcej → Zablokuj liczby początkowe**. Aplikacja potwierdza jednoznaczność na podstawie samych cyfr początkowych, bez bieżących wpisów i notatek gracza. Przy wielu rozwiązaniach, braku rozwiązania lub przekroczeniu limitu analizy sprawdzanie jest wstrzymane; powód widać pod planszą. Edycja cyfr początkowych także wstrzymuje sprawdzanie.
 
 Ustawienie jest pamiętane lokalnie pod kluczem `sudoku-check-entries`, niezależnie od planszy. Nie wchodzi do eksportu JSON ani historii cofania. Nie zmienia liczb, kandydatów, podpowiedzi i postępów. Cofnięcie lub przywrócenie wpisu odświeża oznaczenia zgodnie z bieżącą planszą.
 

@@ -2,7 +2,7 @@
 'use strict';
 
 function createTimer(now) {
- const newAttempt = partial => ({ms:0, partial, candidates:false, singles:0, hint:false, errors:false, edited:false, puzzle:null, finished:false});
+ const newAttempt = partial => ({ms:0, partial, candidates:false, singles:0, hint:false, errors:false, edited:false, puzzle:null, finished:false, paused:false});
  let attempt = null;
  let started = null;
  let visible = false;
@@ -12,7 +12,7 @@ function createTimer(now) {
   started = null;
  }
  function resume() {
-  if (visible && attempt && !attempt.finished && started === null) started = now();
+  if (visible && attempt && !attempt.finished && !attempt.paused && started === null) started = now();
  }
  return {
   restore(saved, hasBoard, solved) {
@@ -31,9 +31,17 @@ function createTimer(now) {
    if (visible) resume();
    else pause();
   },
+  togglePause() {
+   if (!attempt || attempt.finished) return false;
+   attempt.paused = !attempt.paused;
+   if (attempt.paused) pause();
+   else resume();
+   return true;
+  },
+  get paused() { return Boolean(attempt?.paused); },
   update(hasBoard, solved, errors) {
    if (!attempt && hasBoard && !solved) attempt = newAttempt(false);
-   if (!attempt || attempt.finished) return false;
+   if (!attempt || attempt.finished || attempt.paused) return false;
    resume();
    if (errors) attempt.errors = true;
    if (!solved) return false;
@@ -42,7 +50,7 @@ function createTimer(now) {
    return true;
   },
   use(tool, count = 0) {
-   if (!attempt || attempt.finished) return;
+   if (!attempt || attempt.finished || attempt.paused) return;
    if (tool === 'singles') attempt.singles += count;
    else attempt[tool] = true;
   },
@@ -72,12 +80,18 @@ const preview = root.SudokuDifficulty.isPreview(root.location);
 const lastResultKey = preview ? 'sudoku-last-time-preview-v1' : 'sudoku-last-time-v1';
 let lastResult = null;
 let checkpoint;
+let refreshControls;
 try { lastResult = JSON.parse(storage.getItem(lastResultKey) || 'null'); } catch {}
 
 const clock = document.getElementById('solve-clock');
 const resultElement = document.getElementById('solve-result');
 const summary = document.getElementById('solve-times-summary');
 const timeLabel = clock.querySelector('time');
+const pauseButton = document.getElementById('solve-pause');
+const board = document.getElementById('board');
+const pausedControls = ['board', 'entry-controls', 'fullscreen-hint']
+ .map(id => document.getElementById(id));
+pausedControls.push(document.querySelector('.quick-toolbar'), document.querySelector('.workspace > aside'));
 const translate = text => root.SudokuI18n?.text(text) ?? text;
 
 function time(seconds) {
@@ -114,6 +128,19 @@ function paintClock() {
  }
 }
 
+function paintPause() {
+ const attempt = timer.snapshot();
+ pauseButton.hidden = !attempt || attempt.finished;
+ const label = translate(timer.paused ? 'Wznów pomiar czasu' : 'Wstrzymaj pomiar czasu');
+ if (pauseButton.title !== label) {
+  pauseButton.title = label;
+  pauseButton.setAttribute('aria-label', label);
+ }
+ document.body.toggleAttribute('data-sudoku-paused', timer.paused);
+ for (const element of pausedControls) element.inert = timer.paused;
+ if (timer.paused) board.dataset.pauseLabel = translate('Gra wstrzymana');
+}
+
 function paintProgress() {
  const dialog = document.getElementById('progress-dialog');
  if (!dialog) return;
@@ -137,12 +164,14 @@ function paintProgress() {
 }
 
 root.SudokuSolveTime = {
- restore(saved, hasBoard, solved, saveCheckpoint) {
+ restore(saved, hasBoard, solved, saveCheckpoint, onPauseChange) {
   checkpoint = saveCheckpoint;
+  refreshControls = onPauseChange;
   timer.restore(saved, hasBoard, solved);
   timer.setVisible(!document.hidden);
  },
  reset: timer.reset,
+ get paused() { return timer.paused; },
  use: timer.use,
  snapshot: timer.snapshot,
  onBoard(hasBoard, solved, errors) {
@@ -154,6 +183,7 @@ root.SudokuSolveTime = {
    try { storage.setItem(lastResultKey, JSON.stringify(lastResult)); } catch {}
   }
   paintClock();
+  paintPause();
   if (solved && result?.finished) {
    if (resultElement.hidden || finished) displayResult(resultElement, result);
   }
@@ -164,6 +194,13 @@ root.SudokuSolveTime = {
  paintProgress,
 };
 
+pauseButton.addEventListener('click', () => {
+ if (!timer.togglePause()) return;
+ checkpoint?.();
+ refreshControls?.();
+ pauseButton.focus({preventScroll:true});
+});
+
 function syncVisibility(visible) {
  timer.setVisible(visible);
  paintClock();
@@ -173,8 +210,9 @@ document.addEventListener('visibilitychange', () => syncVisibility(!document.hid
 root.addEventListener('pagehide', () => syncVisibility(false));
 root.addEventListener('pageshow', () => syncVisibility(!document.hidden));
 setInterval(paintClock, 1000);
-setInterval(() => { if (!document.hidden && timer.snapshot()?.finished === false) checkpoint?.(); }, 15000);
+setInterval(() => { if (!document.hidden && !timer.paused && timer.snapshot()?.finished === false) checkpoint?.(); }, 15000);
 document.addEventListener('sudoku-language-change', () => {
+ paintPause();
  const result = timer.snapshot();
  if (!resultElement.hidden) displayResult(resultElement, result);
  if (document.getElementById('progress-dialog')?.open) paintProgress();

@@ -41,6 +41,36 @@ test('each tool and changing givens excludes timing records, even with no assist
  }
 });
 
+test('manual pause survives hiding the tab and reloading without counting the break', () => {
+ let now = 0;
+ const timer = createTimer(() => now);
+ timer.setVisible(true);
+ assert.equal(timer.togglePause(), false);
+ timer.reset(puzzle);
+ timer.update(true, false, false);
+ now = 1240;
+ assert.equal(timer.togglePause(), true);
+ assert.equal(timer.paused, true);
+ timer.setVisible(false);
+ now += 60_000;
+ timer.setVisible(true);
+ assert.equal(timer.update(true, true, false), false);
+ const restored = createTimer(() => now);
+ restored.restore(timer.snapshot(), true, false);
+ restored.setVisible(true);
+ now += 5000;
+ assert.equal(restored.snapshot().ms, 1240);
+ assert.equal(restored.paused, true);
+ assert.equal(restored.togglePause(), true);
+ now += 2110;
+ assert.equal(restored.update(true, true, false), true);
+ assert.equal(restored.snapshot().ms, 3350);
+ assert.equal(restored.togglePause(), false);
+ assert.equal(ranked(restored.snapshot()), true);
+ restored.reset(puzzle);
+ assert.equal(restored.paused, false);
+});
+
 test('old in-progress boards get a partial time and older completed boards keep their original result', () => {
  let now = 0;
  const timer = createTimer(() => now);

@@ -153,8 +153,43 @@ html[data-text-size="large"] .support-causes .support-note{font-size:14px}
 }
 
 .board-top { flex-wrap: wrap; column-gap: .75em; row-gap: .25em; }
-#solve-clock { color: inherit; }
+#solve-clock:not([hidden]) { display: inline-flex; align-items: center; gap: .35em; }
 #solve-clock time, #solve-result time { font-variant-numeric: tabular-nums; font-weight: 700; }
+#solve-pause:not([hidden]) {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 24px;
+  padding: 0;
+  border-radius: var(--palette-control-radius, 0px);
+}
+#solve-pause::before { content: ''; position: absolute; inset: -10px 0; }
+#solve-pause span {
+  inline-size: .68rem;
+  block-size: .78rem;
+  border-inline: .20rem solid currentColor;
+}
+[data-sudoku-paused] #solve-pause span {
+  inline-size: 0;
+  block-size: 0;
+  border-block: .39rem solid transparent;
+  border-inline: 0;
+  border-left: .64rem solid currentColor;
+}
+[data-sudoku-paused] #board { position: relative; }
+[data-sudoku-paused] #board::after {
+  content: attr(data-pause-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: .5em;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+[data-sudoku-paused] :is(#board .cell, #entry-controls, #hint-result) { visibility: hidden; }
 #solve-result { margin: 0; overflow-wrap: anywhere; }
 #solve-times-summary { margin-block-end: 1em; }
 #solve-times-summary h3, #solve-times-summary p { margin-block: 0 .4em; }

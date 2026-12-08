@@ -1,3 +1,8 @@
+# 1.46.1
+
+- Pauza przy liczniku ukrywa cyfry, kandydatów i podpowiedzi bez powiększania panelu. Wznowienie odkrywa planszę i kontynuuje pomiar.
+- Blokowanie ręcznie wpisanych lub wczytanych liczb początkowych jest dostępne w menu „Więcej”.
+
 # 1.46.0
 
 - Czas rozwiązania jest widoczny przy planszy, po ukończeniu i w „Moich postępach”. Gra wstrzymuje pomiar na ukrytej karcie i zapisuje czas do wznowienia.

@@ -27,7 +27,7 @@
   "Technika: Jedyny kandydat",
   "Narzędzia i przydatne wskazówki",
   "Własne sudoku",
-  "W menu „Wczytaj” wybierz tekst lub plik JSON, obrazek albo aparat. Po rozpoznaniu zdjęcia sprawdź cyfry przed wczytaniem. Przy ręcznym wpisywaniu zablokuj dane przyciskiem „Rozpocznij rozwiązywanie”.",
+  "W menu „Wczytaj” wybierz tekst lub plik JSON, obrazek albo aparat. Po rozpoznaniu zdjęcia sprawdź cyfry. Po ręcznym wpisaniu użyj „Więcej” → „Zablokuj liczby początkowe”.",
   "Notatki i zapis",
   "Wpisanie liczby usuwa ją z kandydatów w powiązanych polach. Wypełnianie pojedynczych działa aż do wyczerpania możliwości. „Zapisz” pobiera planszę i notatki do pliku JSON; możesz je później wczytać.",
   "Graj po swojemu",

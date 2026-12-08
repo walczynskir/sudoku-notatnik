@@ -30,7 +30,7 @@ Od wersji 1.22.0 cele dzienne, kolekcje setek, album 12 plakietek i nagrodowy mo
 
 ## Czas rozwiązania
 
-Licznik przy planszy mierzy czas od wczytania łamigłówki albo od pierwszej cyfry na pustej planszy. Pomiar zatrzymuje się po poprawnym rozwiązaniu, po ukryciu karty i po jej zamknięciu. Wznowienie korzysta z zapisanego czasu. Starsza, rozpoczęta plansza pokazuje czas od wznowienia.
+Licznik przy planszy mierzy czas od wczytania łamigłówki albo od pierwszej cyfry na pustej planszy. Pomiar zatrzymuje się po poprawnym rozwiązaniu, po ukryciu karty i po jej zamknięciu. Przycisk obok licznika wstrzymuje pomiar i zasłania planszę. Ponowne naciśnięcie odkrywa planszę i wznawia pomiar od zapisanego czasu. Starsza, rozpoczęta plansza pokazuje czas od wznowienia.
 
 W „Moich postępach” są ostatni wynik z informacją o użytych narzędziach oraz rekordy bez pomocy według poziomu. Dla każdej planszy z biblioteki, w tym łamigłówki dnia, zapisujemy najlepszy pełny czas bez automatycznych kandydatów, automatycznego wpisywania cyfr, podpowiedzi techniki i oznaczania błędów. Ręczne notatki są dozwolone. Zasady zdobywania plakietek opisano w [dokumentacji poziomów](docs/POZIOMY-PODGLAD.md).
 
@@ -70,7 +70,7 @@ Nie wybrano jeszcze licencji dla kodu projektu. Publiczny dostęp do aplikacji n
 
 ## Wersje
 
-Aktualne wydanie: **1.46.0**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
+Aktualne wydanie: **1.46.1**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
 
 Wersja 1.x obejmuje analizę i wyjaśnienia technik, także Unique Rectangles, kolorowania i łańcuchów. Dokładne warianty i ograniczenia: [Zakres technik](docs/TECHNIKI.md). Generowanie plansz do nauki, ścieżki treningowe i ewentualny płatny dostęp są planowane na wersję 2; nie są częścią obecnej aplikacji.
 

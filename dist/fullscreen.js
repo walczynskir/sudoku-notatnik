@@ -81,7 +81,7 @@
   });
   window.addEventListener('resize', fitBoard);
   const observer = new ResizeObserver(fitBoard);
-  for (const selector of ['.game-actions', '.quick-toolbar', '.board-top', '#clue-controls', '.library-context', '#entry-controls']) {
+  for (const selector of ['.game-actions', '.quick-toolbar', '.board-top', '.library-context', '#entry-controls']) {
     observer.observe(document.querySelector(selector));
   }
 })();

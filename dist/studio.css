@@ -149,7 +149,6 @@
 :is([data-theme="studio"],[data-theme="forma"],[data-theme="energy"],[data-theme="tangerine"],[data-theme="porcelain"],[data-theme="aurora"],[data-theme="ukraine"],[data-theme="obsidian"],[data-theme="crown"])[data-text-size="large"] .quick-toolbar>button,:is([data-theme="studio"],[data-theme="forma"],[data-theme="energy"],[data-theme="tangerine"],[data-theme="porcelain"],[data-theme="aurora"],[data-theme="ukraine"],[data-theme="obsidian"],[data-theme="crown"])[data-text-size="large"] .quick-toolbar summary{font-size:16px;min-height:54px}
 
 
-:is([data-theme="studio"],[data-theme="forma"],[data-theme="energy"],[data-theme="tangerine"],[data-theme="porcelain"],[data-theme="aurora"],[data-theme="ukraine"],[data-theme="obsidian"],[data-theme="crown"]) .clue-controls:has(#clue-lock:disabled){display:none}
 /* Anchor mobile dropdowns to the whole toolbar, not a narrow action column. */
 @media(max-width:640px){
  :is([data-theme="studio"],[data-theme="forma"],[data-theme="energy"],[data-theme="tangerine"],[data-theme="porcelain"],[data-theme="aurora"],[data-theme="ukraine"],[data-theme="obsidian"],[data-theme="crown"]) .quick-toolbar{position:relative}
