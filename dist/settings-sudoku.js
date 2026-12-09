@@ -1,3 +1,4 @@
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js';
 /* Shared settings presentation; Sudoku keeps its existing controllers and keys. */
 (() => {
  const localStorage=globalThis.SudokuBackupStorage?.storage||globalThis.localStorage;
@@ -31,6 +32,16 @@
   if(globalThis.SudokuProgress?.retrySave?.()===false)saved=false;
   if(saved){status.textContent='';error.hidden=true;}
  };
- get('open-preferences').addEventListener('click',()=>{renderSettings();dialog.querySelector('.settings-body').scrollTop=0;});
+ const button=get('open-preferences');
+ const settings=mountSettingsDialog(dialog,{
+  opener:button,
+  restoreFocus:()=>GamesChestToolbar.focus(button),
+  onOpen:()=>{
+   globalThis.SudokuPreferences.prepare();
+   renderSettings();
+   settings.render(document.documentElement.lang);
+   dialog.querySelector('.settings-body').scrollTop=0;
+  }
+ });
  renderSettings();
 })();
