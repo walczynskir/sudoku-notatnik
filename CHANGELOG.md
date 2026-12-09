@@ -1,3 +1,7 @@
+## 1.48.2
+
+- W motywie Granat w oknie „Nowa gra” wybrany poziom trudności ma jasne tło i ciemny tekst.
+
 ## 1.48.1
 
 - W Ustawieniach nazwa opcji może zawinąć się do dwóch linii obok listy wyboru.
