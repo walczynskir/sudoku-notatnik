@@ -1,8 +1,7 @@
 /* Sudoku mapping for the shared settings component from Eight Aces. */
-#preferences-dialog{--paper:var(--bg);--wash:var(--accent);font:inherit;line-height:1.5;color:var(--ink);background:var(--bg)}
 #preferences-dialog .settings-shell{margin:0}
 #preferences-dialog .settings-header{box-sizing:border-box;direction:ltr}
-#preferences-dialog .settings-heading h2{min-width:0;overflow-wrap:anywhere;font-size:23px;direction:inherit}
+#preferences-dialog .settings-heading h2{min-width:0;overflow-wrap:anywhere;direction:inherit}
 [dir="rtl"] #preferences-dialog .settings-heading h2{direction:rtl}
 #preferences-dialog .settings-summary{direction:inherit}
 [dir="rtl"] #preferences-dialog .settings-summary{direction:rtl}
@@ -16,4 +15,3 @@
 #preferences-dialog #preference-custom-label{display:block;margin-top:12px}
 #preferences-dialog [hidden]{display:none}
 #preferences-dialog #preferences-status:empty{display:none}
-[data-text-size="large"] #preferences-dialog{font-size:18px}

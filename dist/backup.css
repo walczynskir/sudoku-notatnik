@@ -5,7 +5,7 @@
 #backup-confirm .settings-body p{margin:0 0 14px}
 #backup-summary p,#backup-configuration p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:6px;border-bottom:1px solid var(--line)}
 :is(#backup-confirm,#preferences-dialog) .settings-backup-actions{display:flex;gap:8px;flex-wrap:wrap}
-:is(#backup-confirm,#preferences-dialog) .settings-backup-actions button{flex:1 1 140px;padding:10px;font:inherit;overflow-wrap:anywhere}
+:is(#backup-confirm,#preferences-dialog) .settings-backup-actions button{flex:1 1 140px;padding:10px;overflow-wrap:anywhere}
 #backup-confirm [hidden]{display:none}
 [data-text-size="large"] #backup-confirm{font-size:18px}
 #backup-status:empty,#backup-error:empty{display:none}

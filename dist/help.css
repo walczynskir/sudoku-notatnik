@@ -17,7 +17,7 @@
 /* Game actions stay outside the board panel, in the same place for every theme. */
 html[data-theme] .workspace{row-gap:12px}
 html[data-theme] .game-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;min-width:0;margin:0 0 2px;direction:ltr}
-html[data-theme] .game-actions #open-help{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+html[data-theme] .game-actions #open-help{margin-left:auto}
 html[data-theme] .game-actions .help-open-label{display:inline}
 html[data-theme] .game-actions button:not(.shared-settings-button){min-width:0;padding:10px 16px}
 [data-text-size="large"] .game-actions button{font-size:18px}
@@ -26,8 +26,5 @@ html[data-theme] .game-actions button:not(.shared-settings-button){min-width:0;p
 @media(max-width:640px){html[data-theme] .game-actions{margin-bottom:12px;gap:8px}html[data-theme] .game-actions button:not(.shared-settings-button){padding:9px 12px}#help-dialog .help-heading{top:-16px}}
 /* Related preferences join help on the right without hiding either action. */
 html[data-theme] .game-secondary{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-left:auto;min-width:0;max-width:100%}
-html[data-theme] .game-actions #open-preferences{flex:none;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-:root[data-gc-palette="classic"] .game-actions :is(#open-help, #open-preferences) {
-  border-color: var(--palette-control-line);
-}
+html[data-theme] .game-actions #open-preferences{flex:none;padding:0}
 @media(max-width:640px){html[data-theme] .game-secondary{gap:6px}}

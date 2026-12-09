@@ -1,3 +1,7 @@
+## 1.47.9
+
+- Ujednolicono typografię, ramki i kolory wspólnych kontrolek w aktywnym motywie.
+
 ## 1.47.8
 
 - Ujednolicono kolor etykiet aktywnych pól w Ustawieniach we wszystkich motywach.
