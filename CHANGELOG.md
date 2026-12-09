@@ -1,3 +1,7 @@
+## 1.47.13
+
+- Ustawienia korzystają ze wspólnego układu opcji Games Chest UI.
+
 ## 1.47.12
 
 - Ustawienia i ich nagłówek korzystają z tła aktywnej palety również w motywach bez własnego koloru okna.

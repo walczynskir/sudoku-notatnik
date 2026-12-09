@@ -1,7 +1,7 @@
 {
   "name": "sudoku-notatnik",
   "private": true,
-  "version": "1.47.12",
+  "version": "1.47.13",
   "gamesChestUI": {
     "game": "sudoku-notatnik",
     "site": "dist",
@@ -17,7 +17,7 @@
     "build:offline": "node node_modules/@games-chest/ui/bin/game-ui.mjs build-offline"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#da6a7f1556f123c9c54db6d06ca1774df76d9ad2",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#14ba0021078a390cfa3e1875707cee0b4a03c236",
     "playwright": "1.58.2"
   }
 }
