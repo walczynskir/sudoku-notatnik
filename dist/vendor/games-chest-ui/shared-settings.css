@@ -6,7 +6,7 @@ dialog.shared-settings {
   padding: 0;
   overflow: hidden;
   text-align: start;
-  background-color: var(--paper);
+  background-color: var(--paper, var(--palette-paper));
   color: var(--ink);
   font-family: var(--palette-ui-font-family);
   font-size: var(--palette-ui-dialog-size);
@@ -29,7 +29,7 @@ dialog.shared-settings[open] { display: flex; }
   margin: 0;
   padding: 16px 22px 14px;
   border-block-end: 1px solid var(--line);
-  background: var(--paper);
+  background: var(--paper, var(--palette-paper));
 }
 .shared-settings .settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .shared-settings .settings-heading h2 {
