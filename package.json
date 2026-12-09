@@ -1,12 +1,17 @@
 {
   "name": "sudoku-notatnik",
   "private": true,
-  "version": "1.48.3",
+  "version": "1.48.4",
   "gamesChestUI": {
     "game": "sudoku-notatnik",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings"
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer",
+    "footer": {
+      "versionId": "app-version",
+      "versionLabel": "Wersja",
+      "saveError": "Nie udało się zapisać na urządzeniu. Możesz pobrać planszę do pliku."
+    }
   },
   "scripts": {
     "test": "node --test",

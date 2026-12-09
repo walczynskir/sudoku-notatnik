@@ -7,6 +7,7 @@
   "modules": [
     "contrast-control",
     "dialog-buttons",
+    "footer",
     "game-header",
     "game-panel",
     "game-toolbar",
@@ -28,6 +29,8 @@
     "game-update.css": "c11b3ef2c12b249af914e43296ad7edf2549643a1d2c67e3a3ae7e7ec03c1c85",
     "garden.webp": "ab8054dc6ce251f6faa46d7988d969493fdf5199d19be291b6a0f7e9f01abdd7",
     "orange-grove.webp": "2c6a514f00f3115d4cb44735ab49c962cb64660ffc90eb92c21a56a6cd6f69bb",
+    "shared-footer.css": "c03bfa6a573de45fe52b13b75609cee2e67d13be2b257b2c30916f6fa7c068d2",
+    "shared-footer.js": "a57c348a07286de914dc8d2345633cef89b107c19dc748155b3fbde6e83f1888",
     "classic-control-borders.css": "f5f974938624ef25d3cf49ab500fd168e61b898b52b46e8a45c26daaf2e83427",
     "shared-palettes.css": "67c29ace85a524fbfdc30bad8cbabe093edac66dd9a8aa789706cfc5167dc473",
     "game-panel.css": "80e2d056df299c714715dfd0a2315929347333ca2f3df4c80e0fdf7b225f70d0",

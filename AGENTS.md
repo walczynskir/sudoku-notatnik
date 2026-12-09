@@ -77,6 +77,8 @@ Stosuj [wspólne zasady wersjonowania Games Chest](docs/RELEASES.md) i skrypt `s
 
 - Od sekcji „Dobra gra może zrobić coś dobrego” używaj wspólnej stopki wzorowanej na Garibaldce. Zachowaj odnośniki do organizacji, autorów i licencji, numer wersji oraz komunikat w razie błędu zapisu. W pomocy opisz wznowienie partii po ponownym otwarciu gry na tym samym urządzeniu. Mów o grze lub aplikacji, a nazwę przeglądarki podawaj wtedy, gdy instrukcja dotyczy jej funkcji, np. instalacji w Safari. Sekcję „Ostatnio otwierane” i link „Wszystkie gry” umieszczaj w oknie „Inne gry”.
 
+- HTML stopki strony oraz jej style i tłumaczenia generuj z modułu `footer` w `@games-chest/ui` przez `npm run sync:ui`. Zachowaj `data-gc-footer`, informacje o licencjach oraz zaczepy wersji i błędu zapisu. Sprawdzaj stopkę przez `npm run check:ui`, z A+ i RTL oraz offline.
+
 - Po uruchomieniu gry jako zainstalowanej aplikacji przycisk pełnego ekranu powiększa samą planszę bez wywoływania przeglądarkowego Fullscreen API.
 
 - Przy pierwszym uruchomieniu w sesji pokaż krótkie wprowadzenie z polem „Nie wyświetlaj więcej”. Zapisuj wybór lokalnie i pozwól ponownie otworzyć wprowadzenie w Ustawieniach. Korzystaj ze wspólnego modułu i stylów `shared-welcome` z szablonu Games Chest.

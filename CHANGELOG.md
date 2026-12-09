@@ -1,3 +1,7 @@
+## 1.48.4
+
+- Stopka „Dobra gra może zrobić coś dobrego” korzysta ze wspólnego szablonu biblioteki UI i dostosowuje układ do kierunku pisma.
+
 ## 1.48.3
 
 - Kafelki poziomów trudności korzystają ze wspólnego stylu opcji w oknie „Nowa gra”.
