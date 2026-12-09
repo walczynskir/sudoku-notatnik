@@ -26,7 +26,7 @@ Aplikacja działa w przeglądarce, bez backendu, kont i bazy danych. Każdy uży
 
 ## Cele, postępy i nagrody
 
-Od wersji 1.22.0 cele dzienne, kolekcje setek, album 12 plakietek i nagrodowy motyw Zorza są dostępne w zwykłym widoku https://rsudoku.pl/ we wszystkich dziesięciu językach. Postępy pozostają na urządzeniu. Cel można wyłączyć w panelu; parametr `?features=no-gamification` wyłącza cały interfejs postępów bez usuwania danych. Stary link `?features=gamification` pozostaje zgodny. [Zasady i ograniczenia](docs/POSTEPY-PODGLAD.md).
+Od wersji 1.22.0 cele dzienne, kolekcje setek i album 12 plakietek są dostępne w zwykłym widoku https://rsudoku.pl/ we wszystkich dziesięciu językach. Postępy pozostają na urządzeniu. Cel można wyłączyć w panelu; parametr `?features=no-gamification` wyłącza cały interfejs postępów bez usuwania danych. Stary link `?features=gamification` pozostaje zgodny. [Zasady i ograniczenia](docs/POSTEPY-PODGLAD.md).
 
 ## Czas rozwiązania
 

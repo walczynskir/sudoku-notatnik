@@ -20,7 +20,7 @@ Każde 100 różnych ukończonych plansz tworzy jedną kolekcję. Na początku w
 
 ## Nagrodowy motyw Zorza
 
-Trzy pucharki dnia (trzy różne dni z osiągniętym celem) odblokowują trwale Zorzę. Pucharków się nie wydaje. Motyw ma białe powierzchnie, miętowo-lawendowy nagłówek i śliwkowe akcenty. Można go wybrać przy nagrodzie lub na liście motywów. Działa z większym tekstem i przełącznikiem wysokiego kontrastu. Dostępność, podpowiedzi i podstawowe narzędzia nie są nagrodami. Zorza jest rejestrowana kiedy postępy są włączone; po wyłączeniu postępów zapisany wybór Zorzy ma bezpieczny powrót do Porcelany. Brak ochrony przed ręcznym edytowaniem danych użytkownika.
+Za trzy pucharki z różnych dni otrzymujesz trwałą plakietkę „Dobry początek”. Zorza jest dostępna od razu w standardowej galerii. Wcześniejsze pucharki i osiągnięcia pozostają w zapisie.
 
 ## Sposób rozwiązania
 

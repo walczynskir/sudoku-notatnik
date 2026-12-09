@@ -1,3 +1,8 @@
+## 1.48.0
+
+- Zorza jest dostępna od razu w galerii motywów. Pracownię zachowano dla graczy z zapisanym wyborem.
+- Za trzy pucharki z różnych dni przyznawana jest plakietka „Dobry początek”. Starsze odblokowania i pucharki są uwzględniane.
+
 ## 1.47.13
 
 - Ustawienia korzystają ze wspólnego układu opcji Games Chest UI.

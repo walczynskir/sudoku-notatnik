@@ -12,7 +12,6 @@ html[data-theme] #my-progress{display:grid;grid-template-columns:repeat(2,minmax
 
 .collection-card,.reward-card{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px}
 .collection-card h3,.reward-card h3{margin:0 0 10px}.collection-meter{width:100%;height:12px;accent-color:var(--green)}
-.reward-swatch{height:32px;border-radius:8px;background:linear-gradient(100deg,#e4f5ec 0 35%,#eee5fa 35% 65%,#66509a 65%);border:1px solid #cdc0df}
 .goal-settings input{width:100%;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 
 .badge-album{margin-block:20px}.badge-album-count{font-weight:700}.badge-groups h4{margin:20px 0 10px}
