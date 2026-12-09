@@ -39,16 +39,12 @@
 [data-theme="ink"] .blue{background:#253039}
 [data-theme="ink"] .red{background:#a52e27}
 [data-theme="ink"] #board-state{background:var(--wash);color:#515a60}
-[data-theme="ink"] .difficulty-tile{background:#f5f0e5;border-color:#cfc5b4}
-[data-theme="ink"] .difficulty-bars{color:#6d8192}
-[data-theme="ink"] .difficulty-choice input:checked+.difficulty-tile{background:var(--green);border-color:var(--green);color:#fff}
-[data-theme="ink"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#e2edf7}
 [data-theme="ink"] .solved-banner{background:#e3e9f0;border-color:#8198ae;color:#254b70}
 [data-theme="ink"] .board.solved{border-color:#254b70;box-shadow:0 0 0 3px #8198ae55}
 [data-theme="ink"] textarea,[data-theme="ink"] #review-grid input{background:var(--paper);color:var(--ink);border-color:#bdb5a6}
 [data-theme="ink"] #review-grid input.ocr-uncertain{background:#ffecd3;border-color:#b76a19}
 [data-theme="ink"] .error,[data-theme="ink"] .danger-action{color:#a52e27}
-[data-theme="ink"] button:focus-visible,[data-theme="ink"] a:focus-visible,[data-theme="ink"] select:focus-visible,[data-theme="ink"] .difficulty-choice input:focus-visible+.difficulty-tile{outline:3px solid #b76a19;outline-offset:3px}
+[data-theme="ink"] button:focus-visible,[data-theme="ink"] a:focus-visible,[data-theme="ink"] select:focus-visible{outline:3px solid #b76a19;outline-offset:3px}
 [data-theme="ink"] .sliders input,[data-theme="ink"] .library-notes-label input{accent-color:var(--green)}
 [data-theme="ink"] .photo-choice{background:var(--paper)}
 
@@ -112,12 +108,10 @@
 [data-theme="contrast"] .cell.hint-target::after{content:"−";position:absolute;top:1px;right:2px;font-size:12px;line-height:1;font-weight:800;color:#733700}
 [data-theme="contrast"] .cell.selected.conflict{outline:3px solid #111;outline-offset:-6px}
 [data-theme="contrast"] .blue{background:#111}[data-theme="contrast"] .red{background:#9e1500}
-[data-theme="contrast"] .difficulty-tile{background:#fff;border:2px solid #555;color:#111;font-size:15px}[data-theme="contrast"] .difficulty-bars{color:#333}
-[data-theme="contrast"] .difficulty-choice input:checked+.difficulty-tile{background:#111;border-color:#111;color:#fff}[data-theme="contrast"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#fff}
 [data-theme="contrast"] .solved-banner{background:#fff;border:3px solid #111;color:#111}[data-theme="contrast"] .board.solved{border-color:#111;box-shadow:0 0 0 3px #111}
 [data-theme="contrast"] #review-grid input.ocr-uncertain{background:#ffe1ae;box-shadow:inset 0 0 0 3px #8a4200}
 [data-theme="contrast"] .error{color:#9e1500;font-weight:700}
-[data-theme="contrast"] button:focus-visible,[data-theme="contrast"] a:focus-visible,[data-theme="contrast"] summary:focus-visible,[data-theme="contrast"] select:focus-visible,[data-theme="contrast"] input:focus-visible,[data-theme="contrast"] .difficulty-choice input:focus-visible+.difficulty-tile{outline:3px solid #111;outline-offset:3px}
+[data-theme="contrast"] button:focus-visible,[data-theme="contrast"] a:focus-visible,[data-theme="contrast"] summary:focus-visible,[data-theme="contrast"] select:focus-visible,[data-theme="contrast"] input:focus-visible{outline:3px solid #111;outline-offset:3px}
 [data-theme="contrast"] .cell:focus-visible{outline:3px solid #111;outline-offset:-7px}
 [data-theme="contrast"] .sliders input,[data-theme="contrast"] input[type="checkbox"]{accent-color:#111}
 [data-theme="contrast"] .credits-page section{background:#fff;border:2px solid #555;border-radius:2px}

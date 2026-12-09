@@ -59,10 +59,6 @@
 [data-theme="obsidian"] dialog{background:#1d2a3c;color:#f0e9dc;border-color:#405069;border-radius:26px}
 [data-theme="obsidian"] dialog::backdrop{background:#f0e9dc70}
 [data-theme="obsidian"] dialog h2{color:#d2ac67}
-[data-theme="obsidian"] .difficulty-tile{background:#263449;border-color:#52647b}
-[data-theme="obsidian"] .difficulty-bars{color:#d2ac67}
-[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile{background:#d2ac67;color:#f0e9dc;border-color:#d2ac67}
-[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#f0e9dc}
 [data-theme="obsidian"] .library-credit,[data-theme="obsidian"] footer{border-color:#405069}
 [data-theme="obsidian"] textarea,[data-theme="obsidian"] #review-grid input,[data-theme="obsidian"] #camera-choice{background:#1d2a3c;color:#f0e9dc;border-color:#52647b}
 [data-theme="obsidian"] #review-grid input.ocr-uncertain{background:#594019;border-color:#e6bd72}
@@ -89,7 +85,7 @@
 @media(max-width:360px){[data-theme="obsidian"] .quick-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 [data-theme="obsidian"] header{background:#1d2a3c;border-bottom:1px solid #405069;box-shadow:none}
-[data-theme="obsidian"] button.primary,[data-theme="obsidian"] .quick-toolbar #open-library,[data-theme="obsidian"] .segmented .active,[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile,[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#1d2a3c}
+[data-theme="obsidian"] button.primary,[data-theme="obsidian"] .quick-toolbar #open-library,[data-theme="obsidian"] .segmented .active{color:#1d2a3c}
 [data-theme="obsidian"] .board-panel,[data-theme="obsidian"] .card{box-shadow:none}
 
 /* Porcelana: quiet navy, warm white surfaces and rounded controls. */
@@ -153,10 +149,6 @@
 [data-theme="crown"] dialog{background:#fff;color:#342c24;border-color:#e1d4b5;border-radius:26px}
 [data-theme="crown"] dialog::backdrop{background:#342c2470}
 [data-theme="crown"] dialog h2{color:#8b661e}
-[data-theme="crown"] .difficulty-tile{background:#f7f1e5;border-color:#d9c69b}
-[data-theme="crown"] .difficulty-bars{color:#8b661e}
-[data-theme="crown"] .difficulty-choice input:checked+.difficulty-tile{background:#8b661e;color:#342c24;border-color:#8b661e}
-[data-theme="crown"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#342c24}
 [data-theme="crown"] .library-credit,[data-theme="crown"] footer{border-color:#e1d4b5}
 [data-theme="crown"] textarea,[data-theme="crown"] #review-grid input,[data-theme="crown"] #camera-choice{background:#fff;color:#342c24;border-color:#d9c69b}
 [data-theme="crown"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}
@@ -183,10 +175,10 @@
 @media(max-width:360px){[data-theme="crown"] .quick-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 [data-theme="crown"] header{background:#fff;border-bottom:1px solid #e1d4b5;box-shadow:none}
-[data-theme="crown"] button.primary,[data-theme="crown"] .quick-toolbar #open-library,[data-theme="crown"] .segmented .active,[data-theme="crown"] .difficulty-choice input:checked+.difficulty-tile,[data-theme="crown"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#fff}
+[data-theme="crown"] button.primary,[data-theme="crown"] .quick-toolbar #open-library,[data-theme="crown"] .segmented .active{color:#fff}
 [data-theme="crown"] .board-panel,[data-theme="crown"] .card{box-shadow:none}
 
-[data-theme="obsidian"] button.primary,[data-theme="obsidian"] .quick-toolbar #open-library,[data-theme="obsidian"] .segmented .active,[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile,[data-theme="obsidian"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{background:#d2ac67;border-color:#d2ac67;color:#131d2b}
+[data-theme="obsidian"] button.primary,[data-theme="obsidian"] .quick-toolbar #open-library,[data-theme="obsidian"] .segmented .active{background:#d2ac67;border-color:#d2ac67;color:#131d2b}
 [data-theme="obsidian"] header{border-bottom:3px solid #d2ac67}
 [data-theme="crown"] header{border-bottom:3px solid #b38b32}
 [data-theme="obsidian"] .contrast-toggle{background:#d2ac67;color:#131d2b;border-color:#d2ac67}

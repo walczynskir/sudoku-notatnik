@@ -59,10 +59,6 @@
 [data-theme="ukraine"] dialog{background:var(--palette-paper);color:var(--palette-ink);border-color:var(--palette-line);border-radius:26px}
 [data-theme="ukraine"] dialog::backdrop{background:#102c4a70}
 [data-theme="ukraine"] dialog h2{color:var(--palette-accent)}
-[data-theme="ukraine"] .difficulty-tile{background:#f5f7f9;border-color:#c8d4df}
-[data-theme="ukraine"] .difficulty-bars{color:var(--palette-accent)}
-[data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile{background:var(--palette-accent);color:var(--palette-ink);border-color:var(--palette-accent)}
-[data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:var(--palette-ink)}
 [data-theme="ukraine"] .library-credit,[data-theme="ukraine"] footer{border-color:var(--palette-line)}
 [data-theme="ukraine"] textarea,[data-theme="ukraine"] #review-grid input,[data-theme="ukraine"] #camera-choice{background:var(--palette-paper);color:var(--palette-ink);border-color:#c8d4df}
 [data-theme="ukraine"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}
@@ -89,7 +85,7 @@
 @media(max-width:360px){[data-theme="ukraine"] .quick-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 [data-theme="ukraine"] header{background:var(--palette-paper);border-bottom:1px solid var(--palette-line);box-shadow:none}
-[data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active,[data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile,[data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#fff}
+[data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active{color:#fff}
 [data-theme="ukraine"] .board-panel,[data-theme="ukraine"] .card{box-shadow:none}
 
 [data-theme="ukraine"] header{background:var(--palette-accent);border-bottom:8px solid var(--palette-primary-bg)}
@@ -103,8 +99,7 @@
 /* Flag colours belong to navigation and actions; the puzzle stays neutral. */
 [data-theme="ukraine"] header :is(.brand,.logo,.header-text-size,.local,.forma-preview){color:#fff}
 [data-theme="ukraine"] header .header-text-size input{accent-color:var(--palette-primary-bg)}
-[data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active,[data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile{background:var(--palette-primary-bg);border-color:var(--palette-primary-border);color:var(--palette-ink)}
-[data-theme="ukraine"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:var(--palette-ink)}
+[data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active{background:var(--palette-primary-bg);border-color:var(--palette-primary-border);color:var(--palette-ink)}
 [data-theme="ukraine"] button.primary:hover,[data-theme="ukraine"] .quick-toolbar #open-library:hover{background:#ffe66b}
 [data-theme="ukraine"] :is(.goal-meter,.collection-meter,.collection-launch-meter,.badge-card progress){accent-color:var(--palette-primary-bg)}
 [data-theme="ukraine"] progress::-webkit-progress-value{background:var(--palette-primary-bg)}

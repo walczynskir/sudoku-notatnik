@@ -90,10 +90,6 @@
 [data-theme="forma"] .board.solved{border-color:#432c46;box-shadow:none}
 [data-theme="forma"] dialog{background:#fff8ef;color:#342837;border-color:#d7c3bc}
 [data-theme="forma"] dialog::backdrop{background:#35203966}
-[data-theme="forma"] .difficulty-tile{background:#fffdf9;border-color:#d7c3bc}
-[data-theme="forma"] .difficulty-bars{color:#b5442d}
-[data-theme="forma"] .difficulty-choice input:checked+.difficulty-tile{background:#432c46;color:#fff;border-color:#432c46}
-[data-theme="forma"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#f6d3bc}
 [data-theme="forma"] .library-credit{border-color:#dfcec4}
 [data-theme="forma"] textarea,[data-theme="forma"] #review-grid input,[data-theme="forma"] #camera-choice{background:#fffdf9;color:#342837;border-color:#d7c3bc}
 [data-theme="forma"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}

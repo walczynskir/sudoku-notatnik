@@ -59,10 +59,6 @@
 [data-theme="tangerine"] dialog{background:var(--palette-paper);color:#30291f;border-color:#ece2cd;border-radius:26px}
 [data-theme="tangerine"] dialog::backdrop{background:#3c2c1370}
 [data-theme="tangerine"] dialog h2{color:#9b4f00}
-[data-theme="tangerine"] .difficulty-tile{background:#fffaf0;border-color:#e4c991}
-[data-theme="tangerine"] .difficulty-bars{color:#9b4f00}
-[data-theme="tangerine"] .difficulty-choice input:checked+.difficulty-tile{background:#ffab00;color:#30291f;border-color:#ffab00}
-[data-theme="tangerine"] .difficulty-choice input:checked+.difficulty-tile .difficulty-bars{color:#30291f}
 [data-theme="tangerine"] .library-credit,[data-theme="tangerine"] footer{border-color:#eadfca}
 [data-theme="tangerine"] textarea,[data-theme="tangerine"] #review-grid input,[data-theme="tangerine"] #camera-choice{background:var(--palette-paper);color:#30291f;border-color:#e4c991}
 [data-theme="tangerine"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}

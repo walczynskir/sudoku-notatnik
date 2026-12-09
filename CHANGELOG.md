@@ -1,3 +1,7 @@
+## 1.48.3
+
+- Kafelki poziomów trudności korzystają ze wspólnego stylu opcji w oknie „Nowa gra”.
+
 ## 1.48.2
 
 - W motywie Granat w oknie „Nowa gra” wybrany poziom trudności ma jasne tło i ciemny tekst.
