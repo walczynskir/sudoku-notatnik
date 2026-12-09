@@ -1,3 +1,7 @@
+## 1.47.8
+
+- Ujednolicono kolor etykiet aktywnych pól w Ustawieniach we wszystkich motywach.
+
 ## 1.47.7
 
 - Przycisk „Wprowadzenie do gry” w Ustawieniach używa obramowania i narożników aktywnego motywu.
