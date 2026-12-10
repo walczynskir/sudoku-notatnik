@@ -130,6 +130,7 @@ const assetNames = [
   "vendor/games-chest-ui/game-update.css",
   "vendor/games-chest-ui/garden.webp",
   "vendor/games-chest-ui/orange-grove.webp",
+  "vendor/games-chest-ui/progress-summary.css",
   "vendor/games-chest-ui/shared-footer.css",
   "vendor/games-chest-ui/shared-footer.js",
   "vendor/games-chest-ui/classic-control-borders.css",
@@ -147,6 +148,7 @@ const assetNames = [
   "vendor/games-chest-ui/shared-welcome.css",
   "vendor/games-chest-ui/shared-welcome.js",
   "vendor/games-chest-ui/starry-sky.webp",
+  "vendor/games-chest-ui/statistics-reset.js",
   "vendor/games-chest-ui/tropics.webp",
   "vendor/games-chest-ui/new-game-button.css",
   "vendor/games-chest-ui/new-game-button.js",
@@ -156,6 +158,8 @@ const assetNames = [
   "vendor/games-chest-ui/new-game-dialog.css",
   "vendor/games-chest-ui/new-game-dialog.js",
   "vendor/games-chest-ui/dialog-buttons.css",
+  "vendor/games-chest-ui/game-page.js",
+  "vendor/games-chest-ui/game-page.css",
   "vendor/games-chest-ui/manifest.json",
   // End Games Chest UI assets
 ];

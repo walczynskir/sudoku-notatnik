@@ -6,7 +6,7 @@
 .progress-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .progress-calendar span{padding:8px 3px;text-align:center;border:1px solid var(--line);border-radius:6px;font-size:12px}
 .progress-calendar .day-done{background:var(--green);color:white;font-weight:bold}
-html[data-theme] #my-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;width:100%;max-width:100%;padding:10px 14px;margin:0 0 10px;text-align:start;white-space:normal;}
+html[data-theme] #my-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;width:100%;max-width:100%;padding:10px 14px;text-align:start;white-space:normal;}
 .goal-settings{display:grid;gap:10px}.goal-settings label{font-weight:bold}.goal-settings select{width:100%;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .goal-summary{font-weight:600;line-height:1.5;margin:0}.progress-details{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.progress-details>summary{font-weight:600;cursor:pointer;padding-block:8px}
 
@@ -37,7 +37,6 @@ html[data-text-size="large"] #progress-dialog .badge-card strong{font-size:16px}
 html[data-text-size="large"] #progress-dialog :is(.progress-total,.progress-stats){font-size:18px}
 
 html[data-theme] #my-progress { min-block-size: 44px; }
-html[data-theme] body.sudoku-fullscreen #my-progress { display: none; }
 
 #my-progress { font-family: var(--progress-font); font-variant-numeric: tabular-nums; }
 .progress-launch-heading {

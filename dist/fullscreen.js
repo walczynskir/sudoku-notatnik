@@ -37,6 +37,7 @@
     if (compact() === open) return;
     if (open) previousScroll = scrollY;
     document.body.classList.toggle('sudoku-fullscreen', open);
+    document.body.toggleAttribute('data-gc-page-fullscreen', open);
     positionEntryControls();
     document.getElementById(open ? 'fullscreen-hint' : 'hint-home').append(hintResult);
     hintReveal.textContent = open ? 'Pokaż pola' : 'Pokaż pola i wyjaśnienie ruchu';

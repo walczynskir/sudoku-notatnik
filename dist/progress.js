@@ -62,6 +62,7 @@ function persist(){try{localStorage.setItem('sudoku-progress-preview-v1',JSON.st
 const button=document.createElement('button');
 button.type='button';
 button.id='my-progress';
+button.dataset.gcPagePart='progress';
 button.className='progress-launch secondary';
 button.innerHTML=`
  <span class="progress-launch-heading">

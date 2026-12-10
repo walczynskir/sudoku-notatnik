@@ -6,7 +6,6 @@
 [data-theme="energy"] .forma-preview{color:#fff;border-color:#ffffff66}
 [data-theme="energy"] .header-preferences select{background:var(--palette-paper);color:#48227e;border-color:#fff;border-radius:12px;font-weight:600}
 [data-theme="energy"] .header-text-size input{accent-color:#ffb800}
-[data-theme="energy"] main{padding-top:24px}
 [data-theme="energy"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
 [data-theme="energy"] .board-panel{background:var(--palette-paper);border:1px solid #e3daf2;box-shadow:0 8px 26px #49217c0a}
 [data-theme="energy"] button:not(.cell){background:var(--palette-paper);color:#48227e;font-weight:600}
@@ -68,7 +67,6 @@
 [data-theme="energy"] .credits-page section{background:var(--palette-paper);border-color:#e1d9ef;border-radius:20px;padding:20px}
 @media(max-width:640px){
  [data-theme="energy"] header{padding:12px 14px;border-radius:0 0 22px 22px}
- [data-theme="energy"] main{padding:12px 8px 20px}
  [data-theme="energy"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
  [data-theme="energy"] .quick-toolbar .toolbar-action,[data-theme="energy"] .quick-toolbar summary{padding-inline:1px}
  html[lang="pl"][data-theme="energy"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,

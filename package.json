@@ -6,7 +6,7 @@
     "game": "sudoku-notatnik",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer,game-page",
     "footer": {
       "versionId": "app-version",
       "versionLabel": "Wersja",
@@ -22,7 +22,7 @@
     "build:offline": "node node_modules/@games-chest/ui/bin/game-ui.mjs build-offline"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#d7e8e42f352e816477edc9ddb25897fd3f781f11",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#826cfc9064ce9b7716d288b3415d2c457111d81d",
     "playwright": "1.58.2"
   }
 }
