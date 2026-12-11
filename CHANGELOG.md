@@ -1,3 +1,7 @@
+## 1.48.8
+
+- W pełnym ekranie belka korzysta z bocznego odstępu wspólnego szablonu strony. Przycisk wyjścia zachowuje miejsce na belce, gdy pozwala na to szerokość ekranu.
+
 ## 1.48.7
 
 - Oba linki powrotu na stronie „Autorzy i licencje” są na tle strony. Górny znajduje się tuż nad tytułem.
