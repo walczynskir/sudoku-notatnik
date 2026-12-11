@@ -105,5 +105,3 @@
 [data-theme="ukraine"] progress::-webkit-progress-value{background:var(--palette-primary-bg)}
 [data-theme="ukraine"] progress::-moz-progress-bar{background:var(--palette-primary-bg)}
 [data-theme="ukraine"] header :is(button,select):focus-visible{outline-color:var(--palette-primary-bg)}
-
-[data-theme="ukraine"] .credits-page header>a{color:#fff}

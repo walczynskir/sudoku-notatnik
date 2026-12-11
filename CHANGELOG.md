@@ -1,3 +1,7 @@
+## 1.48.7
+
+- Oba linki powrotu na stronie „Autorzy i licencje” są na tle strony. Górny znajduje się tuż nad tytułem.
+
 ## 1.48.6
 
 - Oba linki „Wróć do sudoku” na stronie „Autorzy i licencje” używają tych samych kolorów aktywnego motywu.

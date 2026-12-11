@@ -145,7 +145,6 @@
 
 /* Keep language and appearance together, without taking width from the board. */
 .header-preferences{display:flex;align-items:center;gap:12px;margin-inline-start:auto;margin-inline-end:20px;min-width:0}
-@media(max-width:640px){.credits-page header{align-items:flex-start}}
 /* Short landscape boards cannot fit five fixed-width action columns. */
 @media(max-width:1100px) and (max-height:560px) and (orientation:landscape){
  .board-panel{--sudoku-board-max-width:100%}

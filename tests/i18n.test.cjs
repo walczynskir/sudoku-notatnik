@@ -38,10 +38,13 @@ test('Skyscraper explanation translates in every language and preserves coordina
  const values=[...'030107400006000053000006000904000500200030009000040800020700080500928000000000060'].map(Number),notes=values.map((_,i)=>S.candidates(values,i));const h=[...H.deductions(notes)].find(h=>h.technique==='Skyscraper');assert(h);for(const lang of langs){const text=I.text(h.explanation,lang);assert(!/[ąćęłńśźż]/i.test(text),text);assert.deepEqual(text.match(/\d+/g),h.explanation.match(/\d+/g));}
 });
 
-test('credits page uses the shared header without duplicating preferences and translates all labels',()=>{
+test('credits page uses shared return links on either end of its content and translates all labels',()=>{
  const html=fs.readFileSync(require.resolve('../dist/credits.html'),'utf8');
- assert.match(html, /<header data-gc-game-header>\s*<a href="\.\/" data-gc-header-brand data-gc-back-link>[^<]+<\/a>\s*<\/header>/);
- assert.match(html, /<p><a href="\.\/" data-gc-back-link>[^<]+<\/a><\/p><\/main>/);
+ const main=html.match(/<main>\s*([\s\S]*?)<\/main>/)[1];
+ const backLink='<p><a href="./" data-gc-back-link>Wróć do sudoku</a></p>';
+ assert.ok(main.startsWith(backLink));
+ assert.ok(main.endsWith(backLink));
+ assert.doesNotMatch(html, /data-gc-game-header/);
  assert.doesNotMatch(html, /id="(?:language-select|theme-select|contrast-toggle|large-text)"/);
  assert(html.includes('src="i18n.js?v='));
  const readable=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g,'').replace(/<([a-z][a-z0-9]*)\b[^>]*translate="no"[^>]*>[\s\S]*?<\/\1>/g,'');

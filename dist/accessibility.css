@@ -25,7 +25,6 @@ header .header-preferences .accessibility-controls .header-text-size{position:st
  header .header-preferences .accessibility-controls .header-text-size{min-height:32px;padding:4px 0}
  header .header-preferences .accessibility-controls .header-text-size input{width:18px;height:18px}
  html[data-theme] body header>.local,html[data-theme] body header>.forma-preview{display:none}
- html[data-theme] .credits-page header>a{grid-area:brand;font-size:12px;line-height:1.4}
  html[data-theme][data-text-size="large"] body header:not([data-gc-game-header]){grid-template-areas:"brand brand" "preferences preferences" "access access"}
  .quick-toolbar{position:relative}
  .quick-toolbar .toolbar-menu{position:static}
