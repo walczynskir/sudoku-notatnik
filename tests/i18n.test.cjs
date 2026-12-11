@@ -40,7 +40,8 @@ test('Skyscraper explanation translates in every language and preserves coordina
 
 test('credits page uses the shared header without duplicating preferences and translates all labels',()=>{
  const html=fs.readFileSync(require.resolve('../dist/credits.html'),'utf8');
- assert.match(html, /<header data-gc-game-header>\s*<a href="\.\/" data-gc-header-brand data-gc-header-back>[^<]+<\/a>\s*<\/header>/);
+ assert.match(html, /<header data-gc-game-header>\s*<a href="\.\/" data-gc-header-brand data-gc-back-link>[^<]+<\/a>\s*<\/header>/);
+ assert.match(html, /<p><a href="\.\/" data-gc-back-link>[^<]+<\/a><\/p><\/main>/);
  assert.doesNotMatch(html, /id="(?:language-select|theme-select|contrast-toggle|large-text)"/);
  assert(html.includes('src="i18n.js?v='));
  const readable=html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/g,'').replace(/<([a-z][a-z0-9]*)\b[^>]*translate="no"[^>]*>[\s\S]*?<\/\1>/g,'');
