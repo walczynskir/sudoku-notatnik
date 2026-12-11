@@ -3000,16 +3000,16 @@
     "المساهمون والتراخيص · مدرب السودوكو",
     "Crediti e licenze · Allenatore di Sudoku"
   , "Автори та ліцензії · Тренер судоку"],
-  "← Wróć do sudoku": [
-    "← Back to Sudoku",
-    "← Volver al sudoku",
-    "← Zurück zum Sudoku",
-    "← 返回数独",
-    "← सुडोकू पर लौटें",
-    "← Retour au sudoku",
-    "→ العودة إلى السودوكو",
-    "← Torna al sudoku"
-  , "← Повернутися до судоку"],
+  "Wróć do sudoku": [
+    "Back to Sudoku",
+    "Volver al sudoku",
+    "Zurück zum Sudoku",
+    "返回数独",
+    "सुडोकू पर लौटें",
+    "Retour au sudoku",
+    "العودة إلى السودوكو",
+    "Torna al sudoku"
+  , "Повернутися до судоку"],
   "Dziękujemy twórcom bibliotek, fontów i kolekcji sudoku wykorzystanych w aplikacji. Poniżej znajdziesz informacje o ich autorach i licencjach.": [
     "Thank you to the creators of the libraries, fonts and puzzle collection used in the app. Their credits and licences are listed below.",
     "Gracias a los autores de las bibliotecas, fuentes y colección de sudokus utilizadas en la aplicación. Sus créditos y licencias aparecen a continuación.",

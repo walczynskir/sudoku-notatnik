@@ -22,7 +22,7 @@
     "build:offline": "node node_modules/@games-chest/ui/bin/game-ui.mjs build-offline"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#826cfc9064ce9b7716d288b3415d2c457111d81d",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#9f1f077b638c389dc52edb4a83039260f2059dca",
     "playwright": "1.58.2"
   }
 }
