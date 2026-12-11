@@ -53,8 +53,11 @@ function apply(){
 }
 const select=document.getElementById('language-select');
 try{const saved=localStorage.getItem('sudoku-language');language=languages.includes(saved)?saved:resolveLanguage(navigator.languages||[navigator.language]);}catch{language=resolveLanguage(navigator.languages||[navigator.language]);}
-api.setLanguage=lang=>{if(!languages.includes(lang))return;language=lang;select.value=lang;try{localStorage.setItem('sudoku-language',lang);}catch{}apply();document.dispatchEvent(new Event('sudoku-language-change'));};
-select.value=language;select.addEventListener('change',()=>api.setLanguage(select.value));
+api.setLanguage=lang=>{if(!languages.includes(lang))return;language=lang;if(select)select.value=lang;try{localStorage.setItem('sudoku-language',lang);}catch{}apply();document.dispatchEvent(new Event('sudoku-language-change'));};
+if(select){
+ select.value=language;
+ select.addEventListener('change',()=>api.setLanguage(select.value));
+}
 apply();document.dispatchEvent(new Event('sudoku-language-change'));let queued=false;
 new MutationObserver(records=>{
  if(queued||records.every(({target})=>(target.nodeType===Node.ELEMENT_NODE?target:target.parentElement)?.closest(localizedGallery + ', #solve-clock time')))return;

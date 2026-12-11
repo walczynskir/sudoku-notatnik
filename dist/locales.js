@@ -3007,7 +3007,7 @@
     "← 返回数独",
     "← सुडोकू पर लौटें",
     "← Retour au sudoku",
-    "← العودة إلى السودوكو",
+    "→ العودة إلى السودوكو",
     "← Torna al sudoku"
   , "← Повернутися до судоку"],
   "Dziękujemy twórcom bibliotek, fontów i kolekcji sudoku wykorzystanych w aplikacji. Poniżej znajdziesz informacje o ich autorach i licencjach.": [
