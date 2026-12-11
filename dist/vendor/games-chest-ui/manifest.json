@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.38.0-dev.3",
-  "revision": "ec40a096b21a51ecbd58f1a2ff301af2e3b45909",
+  "version": "0.38.0",
+  "revision": "9c0805bb708a52f834d1c8aa81bba464388c0ae7",
   "game": "sudoku-notatnik",
   "modules": [
     "contrast-control",

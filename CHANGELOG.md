@@ -1,3 +1,8 @@
+## 1.48.5
+
+- Strona gry korzysta ze wspólnego szablonu Games Chest UI, z zachowaniem planszy i klawiatury w pełnym ekranie.
+- Strona „Autorzy i licencje” przejmuje język, motyw, Kontrast i A+ z gry. W nagłówku i pod treścią używa wspólnego linku powrotu do Sudoku.
+
 ## 1.48.4
 
 - Stopka „Dobra gra może zrobić coś dobrego” korzysta ze wspólnego szablonu biblioteki UI i dostosowuje układ do kierunku pisma.
