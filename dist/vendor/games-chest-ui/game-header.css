@@ -59,7 +59,8 @@
   padding: .35em .8em;
   border: 1px solid var(--palette-control-line, currentColor);
   border-radius: var(--palette-control-radius);
-  color: inherit;
+  background-color: var(--palette-preferences-bg, var(--palette-paper));
+  color: var(--palette-ink, inherit);
   font-family: var(--palette-ui-font-family, inherit);
   font-size: .9em;
   font-weight: 650;
@@ -79,8 +80,8 @@ a[data-gc-back-link]:dir(rtl)::before {
   transform: scaleX(-1);
 }
 
-a[data-gc-back-link]:hover {
-  background-color: color-mix(in srgb, currentColor 8%, transparent);
+:root[data-theme] a[data-gc-back-link]:hover {
+  background-color: color-mix(in srgb, currentColor 8%, var(--palette-preferences-bg, var(--palette-paper)));
 }
 
 .gc-game-header [data-gc-header-actions] {
@@ -172,10 +173,14 @@ a[data-gc-back-link]:hover {
   white-space: nowrap;
 }
 
-.gc-game-header :is(a, select, button, input):focus-visible,
-a[data-gc-back-link]:focus-visible {
+.gc-game-header :is(a, select, button, input):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+:root[data-theme] a[data-gc-back-link]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
 }
 
 .gc-game-header__accessibility [data-gc-contrast]:focus-visible,

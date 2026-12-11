@@ -1,3 +1,7 @@
+## 1.48.6
+
+- Oba linki „Wróć do sudoku” na stronie „Autorzy i licencje” używają tych samych kolorów aktywnego motywu.
+
 ## 1.48.5
 
 - Strona gry korzysta ze wspólnego szablonu Games Chest UI, z zachowaniem planszy i klawiatury w pełnym ekranie.
