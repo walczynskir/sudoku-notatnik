@@ -1,3 +1,7 @@
+## 1.48.9
+
+- Ostrzeżenie o przerwaniu partii korzysta ze wspólnego układu i kolorów aktywnego motywu.
+
 ## 1.48.8
 
 - W pełnym ekranie belka korzysta z bocznego odstępu wspólnego szablonu strony. Przycisk wyjścia zachowuje miejsce na belce, gdy pozwala na to szerokość ekranu.
