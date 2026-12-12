@@ -1,4 +1,3 @@
-#progress-dialog { --progress-summary-width: 560px; }
 #progress-dialog .progress-total{font-size:16px;font-weight:600;line-height:1.5;margin:16px 0 10px;color:var(--ink)}
 .progress-stats{display:grid;gap:0;padding:0;border:0;border-radius:0;font-size:14px;font-weight:400;line-height:1.5}
 .progress-stats>div{padding:8px 0;border-bottom:1px solid var(--line)}
@@ -27,30 +26,14 @@ html[data-theme="contrast"] .badge-card,html[data-theme="contrast"] .badge-emble
 /* Keep the complete progress panel in one UI font, including native details. */
 :root{--progress-font:Arial,Helvetica,sans-serif}
 [data-theme="sage"],[data-theme="ink"]{--progress-font:'DM Sans',Arial,sans-serif}
-html[data-theme] #progress-dialog{font-family:var(--progress-font);font-variant-numeric:tabular-nums}
-html[data-theme] #progress-dialog :where(*){font-family:inherit}
+.gc-progress-overview__body{font-family:var(--progress-font);font-variant-numeric:tabular-nums}
+#progress-dialog .gc-progress-overview__body :where(*){font-family:inherit}
 .progress-calendar b{font-size:11px;text-align:center;min-width:0;overflow-wrap:anywhere}
-html[data-text-size="large"] #progress-dialog{font-size:18px}
 html[data-text-size="large"] #progress-dialog :is(.help,.badge-card p,.badge-card small){font-size:14px}
 html[data-text-size="large"] #progress-dialog .badge-card strong{font-size:16px}
 
 html[data-text-size="large"] #progress-dialog :is(.progress-total,.progress-stats){font-size:18px}
 
-html[data-theme] #my-progress { min-block-size: 44px; }
-
-#my-progress { font-family: var(--progress-font); font-variant-numeric: tabular-nums; }
-.progress-launch-heading {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 8px;
-  font-size: .9375em;
-  line-height: 1.2;
-}
-.goal-trophy { white-space: nowrap; }
-.progress-launch-chevron { font-size: 1.3em; }
-[dir="rtl"] .progress-launch-chevron { transform: scaleX(-1); }
 .progress-launch-label {
   display: flex;
   align-items: baseline;

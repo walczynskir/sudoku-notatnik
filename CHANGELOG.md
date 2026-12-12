@@ -1,3 +1,7 @@
+## 1.49.0
+
+- „Moje postępy” korzystają ze wspólnego paska i okna. Licznik nagród pokazuje odblokowane motywy, a w oknie widać warunek następnej nagrody.
+
 ## 1.48.16
 
 - „Wprowadzenie do gry” przekazuje własne tłumaczenia do wspólnego modułu Games Chest UI.
