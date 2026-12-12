@@ -41,9 +41,11 @@ test('Skyscraper explanation translates in every language and preserves coordina
 test('credits page uses shared return links on either end of its content and translates all labels',()=>{
  const html=fs.readFileSync(require.resolve('../dist/credits.html'),'utf8');
  const main=html.match(/<main class="gc-credits-page__main">\s*([\s\S]*?)<\/main>/)[1];
- const backLink='<p class="gc-credits-page__return"><a href="./" data-gc-back-link>Wróć do sudoku</a></p>';
+ const backLink='<p class="gc-credits-page__return"><a href="./" data-gc-back-link translate="no">Wróć do gry</a></p>';
  assert.ok(main.startsWith(backLink));
  assert.ok(main.trimEnd().endsWith(backLink));
+ assert.match(html, /data-gc-project-credits/);
+ assert.doesNotMatch(html, /github\.com\/walczynskir\/sudoku-notatnik/);
  assert.doesNotMatch(html, /data-gc-game-header/);
  assert.doesNotMatch(html, /id="(?:language-select|theme-select|contrast-toggle|large-text)"/);
  assert(html.includes('src="i18n.js?v='));

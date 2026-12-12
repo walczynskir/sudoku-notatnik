@@ -1,4 +1,5 @@
 import {readFileSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root),'utf8');
 const argument=process.argv[2];
@@ -17,7 +18,11 @@ if(argument==='--check'){
  for(const asset of ['progress.js','progress.css','solve-time.js','help.js','help.css','preferences.js','install.js','fullscreen.css','fullscreen.js','toolbar.css','toolbar.js','shared-settings.css','settings-strings.js','settings-sudoku.css','settings-sudoku.js','progress-backup.js','backup-recovery.js','shared-preferences.js','shared-progress-backup.js','preferences-strings.js','backup-strings.js','backup-ui.js','backup.css','manifest.webmanifest'])if(!html.includes(`${asset}?v=${version}`))throw Error(`Niezgodna wersja ${asset}`);
  console.log(`Wersja ${version}: VERSION i stopka są zgodne.`);
 }else{
- writeFileSync(new URL('dist/credits.html',root),credits.replace(/((?:src="(?:locales|i18n|theme|progress-backup|backup-recovery)\.js|href="(?:themes|studio|forma|energy|tangerine|porcelain|accessibility|aurora|ukraine|technique-rewards|palette-themes)\.css))(?:\?v=[^"]*)?"/g,`$1?v=${version}"`));
+ const {buildGameCredits}=await import('../node_modules/@games-chest/ui/bin/build-game-credits.mjs');
+ for(const source of ['credits/head.html','credits/scripts.html']){
+  writeFileSync(new URL(source,root),read(source).replace(/((?:src="(?:locales|i18n|theme|progress-backup|backup-recovery)\.js|href="(?:themes|studio|forma|energy|tangerine|porcelain|accessibility|aurora|ukraine|technique-rewards|palette-themes)\.css))(?:\?v=[^"]*)?"/g,`$1?v=${version}"`));
+ }
+ buildGameCredits(fileURLToPath(new URL('dist',root)),'vendor/games-chest-ui',false,fileURLToPath(new URL('credits',root)));
  writeFileSync(new URL('VERSION',root),version+'\n');
  writeFileSync(new URL('dist/index.html',root),html.replace(/((?:href|src)="(?:progress-backup\.js|backup-recovery\.js|shared-preferences\.js|shared-progress-backup\.js|preferences-strings\.js|backup-strings\.js|backup-ui\.js|backup\.css|(?:vendor\/games-chest-ui\/)?shared-settings\.css|settings-strings\.js|settings-sudoku\.css|settings-sudoku\.js|toolbar\.css|toolbar\.js|fullscreen\.css|manifest\.webmanifest|help\.css|palette-themes\.css|style\.css|themes\.css|studio\.css|forma\.css|energy\.css|tangerine\.css|porcelain\.css|accessibility\.css|aurora\.css|ukraine\.css|progress\.css|technique-rewards\.css|favicon\.ico|favicon\.svg|apple-touch-icon\.png|(?:solve-time|fullscreen|install|logic|hints|ocr|app|camera|locales|i18n|library|theme|progress|help|preferences|difficulty|technique-rewards)\.js))(?:\?v=[^"]*)?"/g,`$1?v=${version}"`).replace(pattern,`<span id="app-version" aria-label="Wersja ${version}">v${version}</span>`));
  console.log(`Ustawiono wersję ${version}. Zaktualizuj CHANGELOG.md i utwórz tag v${version} po sprawdzeniu zmian.`);

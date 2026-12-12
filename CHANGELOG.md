@@ -1,3 +1,7 @@
+## 1.48.12
+
+- Strona „Autorzy i licencje” korzysta z pełnego szablonu biblioteki UI i zachowuje licencje oraz źródła tej gry.
+
 ## 1.48.11
 
 - Strona „Autorzy i licencje” pokazuje wspólną informację o źródle flag w wyborze języka.
