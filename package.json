@@ -1,12 +1,12 @@
 {
   "name": "sudoku-notatnik",
   "private": true,
-  "version": "1.48.12",
+  "version": "1.48.13",
   "gamesChestUI": {
     "game": "sudoku-notatnik",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer,game-page,credits-page,credits-notices",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer,game-page,credits-page,credits-notices,victory",
     "footer": {
       "versionId": "app-version",
       "versionLabel": "Wersja",

@@ -1,3 +1,7 @@
+## 1.48.13
+
+- Efekt zwycięstwa korzysta ze wspólnego modułu Games Chest UI.
+
 ## 1.48.12
 
 - Strona „Autorzy i licencje” korzysta z pełnego szablonu biblioteki UI i zachowuje licencje oraz źródła tej gry.
