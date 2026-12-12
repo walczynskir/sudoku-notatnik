@@ -1,3 +1,7 @@
+## 1.48.10
+
+- Strona „Autorzy i licencje” korzysta ze wspólnego układu i ustawień wyglądu gry.
+
 ## 1.48.9
 
 - Ostrzeżenie o przerwaniu partii korzysta ze wspólnego układu i kolorów aktywnego motywu.
