@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),A=require('../dist/progress-backup.js'),B=require('../dist/shared-progress-backup.js');
+const {test}=require('node:test'),assert=require('node:assert/strict'),A=require('../dist/progress-backup.js'),B=require('../dist/vendor/games-chest-ui/shared-progress-backup.js');
 const id=n=>n.toString(16).padStart(16,'0');
 const schema={game:'sudoku',languages:['pl','en','es','de','fr','ar','it','hi','uk','zh-Hans'],options:{checkEntries:v=>typeof v==='boolean',autoNotes:v=>typeof v==='boolean',showHistory:v=>typeof v==='boolean',dailyTarget:A.target,weeklyTarget:A.weekly},validProgress:A.validProgress,readLegacy:A.readLegacy};
 const prefs={language:'uk',theme:'night-sky',large:true,contrast:false,checkEntries:true,autoNotes:true,showHistory:false,dailyTarget:5,weeklyTarget:5};

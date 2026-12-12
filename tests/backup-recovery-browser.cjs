@@ -1,5 +1,5 @@
 const {chromium}=require(process.env.PLAYWRIGHT_PATH),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const A=require('../dist/progress-backup.js'),B=require('../dist/shared-progress-backup.js');
+const A=require('../dist/progress-backup.js'),B=require('../dist/vendor/games-chest-ui/shared-progress-backup.js');
 const id=n=>n.toString(16).padStart(16,'0'),record={level:'easy',help:false,date:'2026-11-17',dailyDate:null};
 const board={values:[7,...Array(80).fill(0)],notes:Array.from({length:81},()=>[])};
 const before=Object.fromEntries(A.transactionKeys.map(k=>[k,null]));Object.assign(before,{
