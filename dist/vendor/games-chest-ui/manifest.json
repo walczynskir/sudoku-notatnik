@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "0.51.0",
-  "revision": "847ba9ff071b38626d2bbb30364397d5b4e226e7",
+  "version": "0.51.1",
+  "revision": "006c74027a03b411796a8372b610199045dcae66",
   "game": "sudoku-notatnik",
   "modules": [
     "backup",
@@ -36,7 +36,7 @@
     "game-update.css": "c11b3ef2c12b249af914e43296ad7edf2549643a1d2c67e3a3ae7e7ec03c1c85",
     "garden.webp": "ab8054dc6ce251f6faa46d7988d969493fdf5199d19be291b6a0f7e9f01abdd7",
     "orange-grove.webp": "2c6a514f00f3115d4cb44735ab49c962cb64660ffc90eb92c21a56a6cd6f69bb",
-    "progress-overview.css": "b9cf9697dfd4137a0926f830a4402c63414df6d1ea244308c51aa4f89d7af424",
+    "progress-overview.css": "0b2406c564cdd5f7c15c397207581c5eb6fd574f95711cbaec2fb1859f885c26",
     "progress-overview.js": "ee22668db9a55cbbec02eaec616b4e69b9af98dbee8b2857d52b8c1f58f42f50",
     "progress-summary.css": "06bd96ab3a8fac6a5da4465c4a21703a7802594a005920a12527305a26e3038a",
     "shared-footer.css": "9e0ac28b2b1b7a0e7e0dcd85ffd3b7e0cd8bed6b641548b994c90157511a26e2",

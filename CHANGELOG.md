@@ -1,3 +1,7 @@
+## 1.49.1
+
+- Grot na pasku „Moje postępy” wskazuje kierunek czytania także po arabsku.
+
 ## 1.49.0
 
 - „Moje postępy” korzystają ze wspólnego paska i okna. Licznik nagród pokazuje odblokowane motywy, a w oknie widać warunek następnej nagrody.

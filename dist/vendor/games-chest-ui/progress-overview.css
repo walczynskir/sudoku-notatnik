@@ -30,7 +30,6 @@ button.gc-progress-overview__trigger {
 .gc-progress-overview__next[hidden],
 .gc-progress-overview__counter[hidden] { display: none; }
 .gc-progress-overview__chevron { font-size: 1.4em; line-height: 1; }
-.gc-progress-overview__chevron:dir(rtl) { transform: scaleX(-1); }
 
 dialog.gc-progress-overview {
   box-sizing: border-box;
