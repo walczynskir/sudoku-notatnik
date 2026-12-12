@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.48.15';
+const cacheName = cachePrefix + '1.48.16';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",
@@ -13,6 +13,7 @@ const assetNames = [
   "backup.css",
   "accessibility.css",
   // Keep the board controller and pause behavior in the same offline release.
+  "welcome-content.js",
   "app.js",
   "solve-time.js",
   "apple-touch-icon.png",
