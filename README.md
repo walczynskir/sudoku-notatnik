@@ -70,7 +70,7 @@ Nie wybrano jeszcze licencji dla kodu projektu. Publiczny dostęp do aplikacji n
 
 ## Wersje
 
-Aktualne wydanie: **1.48.8**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
+Aktualne wydanie: **1.48.15**, numer również w stopce strony. Stosujemy `MAJOR.MINOR.PATCH`, tagi `vX.Y.Z` i [historię zmian](CHANGELOG.md). Procedura: [Wersjonowanie](docs/ROZWOJ.md#wersjonowanie).
 
 Wersja 1.x obejmuje analizę i wyjaśnienia technik, także Unique Rectangles, kolorowania i łańcuchów. Dokładne warianty i ograniczenia: [Zakres technik](docs/TECHNIKI.md). Generowanie plansz do nauki, ścieżki treningowe i ewentualny płatny dostęp są planowane na wersję 2; nie są częścią obecnej aplikacji.
 
@@ -80,7 +80,7 @@ Od wersji 1.23.0 dostępne są język ukraiński i niebiesko-żółty motyw Ukra
 
 Stopka we wszystkich motywach i językach zawiera dobrowolne linki wsparcia: PAH — pomoc Ukrainie oraz OTOZ Animals Ciapkowo w Gdyni — pomoc psom i kotom. Prowadzą do oficjalnych stron w nowej karcie, bez osadzonych płatności, przekazywania danych gry i prowizji aplikacji.
 
-Autorem projektu jest Robert Walczyński (pomysł, rozwój i kierunek projektu). Aplikacja rozwijana z pomocą OpenAI Codex. Informacje te wraz z repozytorium znajdują się na stronie Autorzy i licencje; nie zmieniają zasad licencjonowania.
+Autorem projektu jest Robert Walczyński (pomysł, rozwój i kierunek projektu). Aplikacja rozwijana z pomocą OpenAI Codex. Informacje te znajdują się na stronie Autorzy i licencje; nie zmieniają zasad licencjonowania.
 
 Podział na sześć poziomów według potwierdzonej ścieżki technik oraz plakietki samodzielności i nagrody opisano w [POZIOMY-PODGLAD.md](docs/POZIOMY-PODGLAD.md). Domyślnie dostępny od 1.24.0. Jawny lokalny `?features=technique-levels` zachowuje osobny zapis testowy.
 

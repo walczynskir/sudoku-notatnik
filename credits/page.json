@@ -1,4 +1,7 @@
 {
   "gameName": "Trener Sudoku",
-  "preferences": false
+  "preferences": false,
+  "sharedResources": [
+    "theme-artwork"
+  ]
 }

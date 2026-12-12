@@ -44,7 +44,13 @@ test('credits page uses shared return links on either end of its content and tra
  const backLink='<p class="gc-credits-page__return"><a href="./" data-gc-back-link translate="no">Wróć do gry</a></p>';
  assert.ok(main.startsWith(backLink));
  assert.ok(main.trimEnd().endsWith(backLink));
- assert.match(html, /data-gc-project-credits/);
+ const panels = [...main.matchAll(/<section (?:data-gc-project-credits|[^>]*?data-gc-credits-section="([^"]+)")/g)]
+  .map(([, section]) => section || 'project');
+ assert.deepEqual(panels, ['project', 'data', 'dependencies', 'shared', 'code-license']);
+ assert.match(html, /data-gc-shared-credit="artworkSource"/);
+ assert.doesNotMatch(html, /data-gc-shared-credit="courtCards"/);
+ const linkedLicenses = [...main.matchAll(/href="licenses\/([^"]+)"/g)].map(([, file]) => file);
+ assert.deepEqual(linkedLicenses.sort(), fs.readdirSync(require('node:path').join(__dirname, '../dist/licenses')).sort());
  assert.doesNotMatch(html, /github\.com\/walczynskir\/sudoku-notatnik/);
  assert.doesNotMatch(html, /data-gc-game-header/);
  assert.doesNotMatch(html, /id="(?:language-select|theme-select|contrast-toggle|large-text)"/);

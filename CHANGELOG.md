@@ -1,3 +1,7 @@
+## 1.48.15
+
+- Strona „Autorzy i licencje” używa wspólnych sekcji Games Chest UI. Oddziela źródło plansz, zależności OCR i fonty, zasoby wspólne oraz licencję kodu Sudoku.
+
 ## 1.48.14
 
 - Kopie konfiguracji i postępów korzystają ze wspólnego modułu Games Chest UI.

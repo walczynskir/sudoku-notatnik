@@ -3160,16 +3160,28 @@
     "تأتي النصوص من إصدارات المكونات المستخدمة في Tesseract.js-core 5.1.1. يحتفظ كل مكون بشروط ترخيصه الخاصة.",
     "I testi provengono dalle revisioni dei componenti usate da Tesseract.js-core 5.1.1. Ogni componente mantiene le proprie condizioni di licenza."
   , "Тексти відповідають версіям компонентів Tesseract.js-core 5.1.1. Кожен компонент зберігає власні умови ліцензії."],
-  "Biblioteki OCR są pobierane z jsDelivr, a fonty z Google Fonts. Nie modyfikujemy tych bibliotek. Kod analizujący sudoku i objaśnienia są własną częścią aplikacji.": [
-    "OCR libraries are loaded from jsDelivr and fonts from Google Fonts. These libraries are unmodified. The Sudoku solver code and explanations belong to the app itself.",
-    "Las bibliotecas OCR se cargan desde jsDelivr y las fuentes desde Google Fonts. Estas bibliotecas no se han modificado. El código del solucionador y las explicaciones son propios de la aplicación.",
-    "OCR-Bibliotheken werden von jsDelivr, Schriftarten von Google Fonts geladen. Diese Bibliotheken sind unverändert. Sudoku-Lösungscode und Erklärungen gehören zur Anwendung selbst.",
-    "文字识别库从 jsDelivr 加载，字体来自 Google Fonts。这些库未经修改。数独求解代码和讲解为本应用自有部分。",
-    "OCR लाइब्रेरी jsDelivr से और फ़ॉन्ट Google Fonts से लोड होते हैं। इन लाइब्रेरी में बदलाव नहीं किया गया है। सुडोकू हल करने का कोड और व्याख्याएँ ऐप का अपना हिस्सा हैं।",
-    "Les bibliothèques OCR sont chargées depuis jsDelivr et les polices depuis Google Fonts. Ces bibliothèques ne sont pas modifiées. Le code de résolution et les explications sont propres à l’application.",
-    "تُحمّل مكتبات التعرف على النصوص من jsDelivr والخطوط من Google Fonts. لم تُعدّل هذه المكتبات. شيفرة حل السودوكو والشروحات جزء خاص بالتطبيق.",
-    "Le librerie OCR vengono caricate da jsDelivr e i caratteri da Google Fonts. Queste librerie non sono modificate. Il codice di risoluzione e le spiegazioni sono parte propria dell’app."
-  , "Бібліотеки OCR завантажуються з jsDelivr, шрифти — з Google Fonts. Ми не змінюємо ці бібліотеки. Код аналізу судоку й пояснення є власною частиною застосунку."],
+  "Biblioteki OCR są pobierane z jsDelivr, a fonty z Google Fonts. Nie modyfikujemy tych bibliotek.": [
+    "OCR libraries are loaded from jsDelivr and fonts from Google Fonts. These libraries are unmodified.",
+    "Las bibliotecas OCR se cargan desde jsDelivr y las fuentes desde Google Fonts. Estas bibliotecas no se han modificado.",
+    "OCR-Bibliotheken werden von jsDelivr, Schriftarten von Google Fonts geladen. Diese Bibliotheken sind unverändert.",
+    "文字识别库从 jsDelivr 加载，字体来自 Google Fonts。这些库未经修改。",
+    "OCR लाइब्रेरी jsDelivr से और फ़ॉन्ट Google Fonts से लोड होते हैं। इन लाइब्रेरी में बदलाव नहीं किया गया है।",
+    "Les bibliothèques OCR sont chargées depuis jsDelivr et les polices depuis Google Fonts. Ces bibliothèques ne sont pas modifiées.",
+    "تُحمّل مكتبات التعرف على النصوص من jsDelivr والخطوط من Google Fonts. لم تُعدّل هذه المكتبات.",
+    "Le librerie OCR vengono caricate da jsDelivr e i caratteri da Google Fonts. Queste librerie non sono modificate.",
+    "Бібліотеки OCR завантажуються з jsDelivr, шрифти — з Google Fonts. Ми не змінюємо ці бібліотеки."
+  ],
+  "Kod analizujący sudoku i objaśnienia są własną częścią aplikacji.": [
+    "The Sudoku solver code and explanations belong to the app itself.",
+    "El código del solucionador y las explicaciones son propios de la aplicación.",
+    "Sudoku-Lösungscode und Erklärungen gehören zur Anwendung selbst.",
+    "数独求解代码和讲解为本应用自有部分。",
+    "सुडोकू हल करने का कोड और व्याख्याएँ ऐप का अपना हिस्सा हैं।",
+    "Le code de résolution et les explications sont propres à l’application.",
+    "شيفرة حل السودوكو والشروحات جزء خاص بالتطبيق.",
+    "Il codice di risoluzione e le spiegazioni sono parte propria dell’app.",
+    "Код аналізу судоку й пояснення є власною частиною застосунку."
+  ],
   "Nowa gra": [
     "New game",
     "Nueva partida",
