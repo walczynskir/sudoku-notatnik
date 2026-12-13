@@ -1,3 +1,7 @@
+## 1.49.2
+
+- „Moje postępy” pokazują komunikat i licznik po odblokowaniu kompletu nagród.
+
 ## 1.49.1
 
 - Grot na pasku „Moje postępy” wskazuje kierunek czytania także po arabsku.
