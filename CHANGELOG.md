@@ -2,6 +2,10 @@
 
 - „Moje postępy” pokazują komunikat i licznik po odblokowaniu kompletu nagród.
 
+## 1.49.3
+
+- Okno „Jak grać?” korzysta ze wspólnego nagłówka i przewijania z Games Chest UI.
+
 ## 1.49.1
 
 - Grot na pasku „Moje postępy” wskazuje kierunek czytania także po arabsku.
