@@ -2,6 +2,10 @@
 
 - W oknie „Nowa gra” pole „Uzupełnij kandydatów od razu” jest przy każdym otwarciu odznaczone. Zaznaczenie dotyczy jednej planszy.
 
+## 1.49.13
+
+- Belka gry używa wspólnych odstępów 12 px w zwykłym widoku. Kontrola UI sprawdza oba odstępy.
+
 ## 1.49.12
 
 - Kontrola UI sprawdza odstęp między belką a panelem gry w mobilnym układzie, także z A+ i RTL.
