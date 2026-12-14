@@ -21,10 +21,11 @@
   language:SudokuI18n.language,theme:SudokuTheme.baseTheme,large:SudokuTheme.largeText,contrast:SudokuTheme.current==='contrast',
   checkEntries:SudokuAttemptPreferences.get().configured,autoNotes:SudokuLibrary.getAutoNotes(),showHistory:SudokuHistoryPreference.get(),dailyTarget:data.dailyTarget??3,weeklyTarget:data.weeklyTarget??5};}
  const dialog=$('backup-confirm'),status=$('backup-status');let pending=null,busy=false;
+ const openConfirmation=GamesChestDialogWindow.mountConfirmation(dialog,{beforeConfirm:restoreBackup});
  function updateAttemptNotice(){const option=SudokuAttemptPreferences.get();$('backup-active-note').hidden=option.active===option.configured;$('backup-active-note').textContent=strings()[14];}
- function copy(){const t=strings();for(const [id,n] of [['backup-heading',0],['backup-export',1],['backup-import',2],['backup-scope',3],['backup-title',4],['backup-merge',5],['backup-limits',6],['backup-accept',11],['backup-deferred',14]])$(id).textContent=t[n];
+ function copy(){const t=strings();for(const [id,n] of [['backup-heading',0],['backup-export',1],['backup-import',2],['backup-scope',3],['backup-merge',5],['backup-limits',6],['backup-accept',11],['backup-deferred',14]])$(id).textContent=t[n];
   if(preview){$('backup-export').disabled=$('backup-import').disabled=true;$('backup-scope').textContent=t[15];}
-  $('backup-cancel').textContent=SudokuI18n.text('Anuluj');$('backup-dismiss').setAttribute('aria-label',SudokuI18n.text('Zamknij'));updateAttemptNotice();
+  $('backup-cancel').textContent=SudokuI18n.text('Anuluj');updateAttemptNotice();
  }
  function plan(candidate){
   const source=local(),merged=A.merge(source.durable,candidate.progress);
@@ -55,11 +56,12 @@
   if(file.size>B.maxBytes)throw Error('invalid');let text;try{text=await file.text();}catch{throw Object.assign(Error('read'),{code:'read'});}
   let value;try{value=JSON.parse(text);}catch{throw Error('invalid');}
   if(value?.format==='sudoku-notatnik-v1')A.readLegacy(value);
-  pending=B.parse(text,schema);copy();previewPlan();$('backup-error').textContent='';dialog.showModal();dialog.querySelector('.settings-body').scrollTop=0;
+  if (!$('preferences-dialog').open || dialog.open) return;
+  pending=B.parse(text,schema);copy();previewPlan();$('backup-error').hidden=true;
+  openConfirmation({opener:$('backup-import'),heading:strings()[4],closeLabel:SudokuI18n.text('Zamknij')});
  }catch(error){pending=null;status.textContent=message(error);}finally{event.target.value='';}};
- $('backup-cancel').onclick=$('backup-dismiss').onclick=()=>dialog.close();
- dialog.addEventListener('close',()=>{if(dialog.open)return;pending=null;$('backup-import').focus();});
- $('backup-accept').onclick=()=>{if(!pending||busy)return;busy=true;try{
+ dialog.addEventListener('close',()=>{if(!dialog.open)pending=null;});
+ function restoreBackup(){if(!pending||busy)return false;busy=true;try{
   const p=plan(pending),pref=p.preferences,active=SudokuAttemptPreferences.get().active;
   const entries=Object.entries({
    [keys.library]:{...p.source.library,completed:p.merged.completed,times:p.merged.times??{}},[keys.progress]:p.data,
@@ -80,8 +82,13 @@
   $('preference-goal').value=[0,1,3,5].includes(pref.dailyTarget)?String(pref.dailyTarget):'custom';
   $('preference-custom').value=String(pref.dailyTarget);$('preference-custom').hidden=$('preference-custom-label').hidden=[0,1,3,5].includes(pref.dailyTarget);
   document.dispatchEvent(new Event('sudoku-goal-change'));
-  status.textContent=strings()[12]+(p.skipped?' '+errors()[p.skipped==='locked'?6:7]:'');dialog.close();
- }catch(error){$('backup-error').textContent=message(error);}finally{busy=false;}};
+  status.textContent=strings()[12]+(p.skipped?' '+errors()[p.skipped==='locked'?6:7]:'');
+  return true;
+ }catch(error){
+  $('backup-error').textContent=message(error);$('backup-error').hidden=false;
+  $('backup-error').scrollIntoView({block:'nearest'});
+  return false;
+ }finally{busy=false;}}
  $('check-entries').addEventListener('click',updateAttemptNotice);$('open-preferences').addEventListener('click',updateAttemptNotice);
  document.addEventListener('sudoku-language-change',()=>{copy();if(dialog.open&&pending)previewPlan();});copy();
 })();

@@ -1,8 +1,8 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.49.19';
+const cacheName = cachePrefix + '1.49.20';
 const scope = self.registration.scope;
 const assetNames = [
-  "statistics-reset.js",
+
   "backup-recovery.js",
     "progress-backup.js",
   "preferences-strings.js",
