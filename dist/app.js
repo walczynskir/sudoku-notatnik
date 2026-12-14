@@ -36,7 +36,7 @@ function save(){
  note.hidden=saved;
 }
 function change(fn){clearHint();history.push(JSON.stringify({state,initial}));future=[];fn();render();save();}
-const showConfirmation=GamesChestNewGameDialog.mount($('confirm-dialog'));
+const showConfirmation=GamesChestNewGameDialog.mount($('confirm-dialog'),{sharedWindow:true});
 function confirmAction(title,description,action,opener,warnsAboutProgress=false){$('confirm-description').toggleAttribute('data-gc-dialog-warning',warnsAboutProgress);$('confirm-title').textContent=title;$('confirm-description').textContent=description;pendingConfirm=action;showConfirmation({opener});}
 $('confirm-dialog').addEventListener('close',()=>{pendingConfirm=null;});
 $('confirm-yes').onclick=()=>{const fn=pendingConfirm;pendingConfirm=null;$('confirm-dialog').close();fn?.();};

@@ -116,6 +116,7 @@ Stosuj [wspólne zasady wersjonowania Games Chest](docs/RELEASES.md) i skrypt `s
 
 - Wspólny moduł `new-game-dialog` z `@games-chest/ui` odpowiada za układ okna „Nowa gra”, zamykanie i powrót fokusu. Opcje oraz skutki rozpoczęcia nowej partii należą do gry. Reguły układu aktualizuj w bibliotece. Nagłówek zajmuje całą szerokość okna. Jego tło i tekst używają pary kolorów głównego przycisku z aktywnego motywu. Przycisk × ma tę samą geometrię, ikonę i kolory aktywnego motywu co „Ustawienia”. Widoczne akcje w stopce mają jednakową szerokość wyznaczaną przez najdłuższą etykietę. „Anuluj” zajmuje pierwszą pozycję. Wszystkie akcje mieszczą się w jednym wierszu albo przechodzą do jednej kolumny. Zachowują kolejność. Wiersz jest wyrównany do końca w LTR i RTL, a kolumna jest wyśrodkowana.
 
+- Wybór poziomu i potwierdzenie zastąpienia planszy montuj przez `GamesChestNewGameDialog.mount(dialog, { sharedWindow: true })`. Sprawdź przewijanie listy poziomów i kolejność „Anuluj”, „Sudoku dnia”, „Zagraj” na wąskim i niskim ekranie z A+ oraz RTL.
 - Kafelki wyboru poziomu w oknie „Nowa gra” używają `gc-new-game-dialog__option` z biblioteki UI. Biblioteka stosuje aktywną paletę, zaznaczenie i fokus. Sudoku dostarcza układ, nazwy poziomów, opisy i liczniki.
 
 - Nagłówek korzysta z modułu `game-header` biblioteki `@games-chest/ui`. Zachowuj istniejące elementy marki, identyfikatory kontrolek i zapis preferencji gry. Układ i listę języków z flagami rozwijaj w bibliotece.

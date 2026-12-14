@@ -1,3 +1,7 @@
+## 1.49.6
+
+- Wybór poziomu i potwierdzenie zastąpienia planszy w oknie „Nowa gra” korzystają ze wspólnej bazy okien Games Chest UI.
+
 ## 1.49.5
 
 - Tło całej strony korzysta ze wspólnej palety i dopasowuje się po przejściu na pełny ekran.

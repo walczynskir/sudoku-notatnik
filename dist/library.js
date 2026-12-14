@@ -139,7 +139,7 @@ quickStart.onclick=()=>{
  return choice?loadPuzzle(choice.isDaily,choice.level):showPicker(quickStart);
 };
 dialog.addEventListener('close',()=>{epoch++;setBusy(false);});
-const showNewGameDialog=root.GamesChestNewGameDialog.mount(dialog);
+const showNewGameDialog=root.GamesChestNewGameDialog.mount(dialog,{sharedWindow:true});
 levelSelect.onchange=paintRepeatNotice;
 document.addEventListener?.('sudoku-language-change',paintLevelProgress);
 
