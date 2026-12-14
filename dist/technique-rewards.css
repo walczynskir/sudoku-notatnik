@@ -6,7 +6,6 @@
 [data-theme="obsidian"] .forma-preview{color:#f0e9dc;border-color:#d2ac6733}
 [data-theme="obsidian"] .header-preferences select{background:#1d2a3c;color:#f0e9dc;border-color:#1d2a3c;border-radius:12px;font-weight:600}
 [data-theme="obsidian"] .header-text-size input{accent-color:#d2ac67}
-[data-theme="obsidian"] main{padding-top:24px}
 [data-theme="obsidian"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
 [data-theme="obsidian"] .board-panel{background:#1d2a3c;border:1px solid #405069;box-shadow:0 8px 26px #f0e9dc05}
 [data-theme="obsidian"] button:not(.cell){background:#1d2a3c;color:#f0e9dc;font-weight:600}
@@ -68,7 +67,6 @@
 [data-theme="obsidian"] .credits-page section{background:#1d2a3c;border-color:#405069;border-radius:20px;padding:20px}
 @media(max-width:640px){
  [data-theme="obsidian"] header{padding:12px 14px;border-radius:0 0 22px 22px}
- [data-theme="obsidian"] main{padding:12px 8px 20px}
  [data-theme="obsidian"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
  [data-theme="obsidian"] .quick-toolbar .toolbar-action,[data-theme="obsidian"] .quick-toolbar summary{padding-inline:1px}
  html[lang="pl"][data-theme="obsidian"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,
@@ -96,7 +94,6 @@
 [data-theme="crown"] .forma-preview{color:#342c24;border-color:#8b661e33}
 [data-theme="crown"] .header-preferences select{background:#fff;color:#342c24;border-color:#fff;border-radius:12px;font-weight:600}
 [data-theme="crown"] .header-text-size input{accent-color:#8b661e}
-[data-theme="crown"] main{padding-top:24px}
 [data-theme="crown"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
 [data-theme="crown"] .board-panel{background:#fff;border:1px solid #e1d4b5;box-shadow:0 8px 26px #342c2405}
 [data-theme="crown"] button:not(.cell){background:#fff;color:#342c24;font-weight:600}
@@ -158,7 +155,6 @@
 [data-theme="crown"] .credits-page section{background:#fff;border-color:#e1d4b5;border-radius:20px;padding:20px}
 @media(max-width:640px){
  [data-theme="crown"] header{padding:12px 14px;border-radius:0 0 22px 22px}
- [data-theme="crown"] main{padding:12px 8px 20px}
  [data-theme="crown"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
  [data-theme="crown"] .quick-toolbar .toolbar-action,[data-theme="crown"] .quick-toolbar summary{padding-inline:1px}
  html[lang="pl"][data-theme="crown"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,

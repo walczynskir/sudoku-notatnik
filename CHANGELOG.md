@@ -1,3 +1,7 @@
+## 1.49.16
+
+- Wspólny szablon strony ustala odstępy we wszystkich motywach. Przy 384 px belka i „Moje postępy” mają po 360 px, a wszystkie ikony belki są dostępne bez otwierania menu.
+
 ## 1.49.15
 
 - „Inne gry” korzystają ze wspólnej bazy okien i katalogu Games Chest UI, dostępnego także bez połączenia.
