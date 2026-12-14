@@ -11,20 +11,20 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH),fs=require('node:fs'),path
    await page.locator('#open-preferences').focus();await page.keyboard.press('Enter');
    await page.waitForTimeout(40);
    const box=await page.locator('#preferences-dialog').boundingBox();assert(box.x>=0&&box.x+box.width<=width+1);assert(box.y>=0&&box.y+box.height<=height+1);
-   const close=await page.locator('#settings-dismiss').boundingBox();assert(close.width>=44&&close.height>=44);assert(close.x>box.x+box.width/2);assert(close.y>=box.y&&close.y+close.height<box.y+box.height);
+   const close=await page.locator('#preferences-dialog .gc-dialog-window__header .gc-dialog-close').boundingBox();assert(close.width>=44&&close.height>=44);assert.equal(close.x+close.width/2<box.x+box.width/2,lang==='ar');assert(close.y>=box.y&&close.y+close.height<box.y+box.height);
    assert.equal(await page.locator('#preferences-dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1),true);
    assert.equal(await page.locator('#preferences-dialog .settings-body').evaluate(d=>d.scrollWidth<=d.clientWidth+1),true);
-   assert(await page.locator('#settings-dismiss').getAttribute('aria-label'));
+   assert(await page.locator('#preferences-dialog .gc-dialog-window__header .gc-dialog-close').getAttribute('aria-label'));
    await page.locator('.preference-info').first().tap();assert.equal(await page.locator('.preference-info').first().getAttribute('aria-expanded'),'true');await page.locator('.preference-info').first().tap();
    await page.locator('#preferences-dialog .settings-body').evaluate(n=>n.scrollTop=n.scrollHeight);
-   assert(await page.locator('#settings-dismiss').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('#open-preferences').evaluate(e=>document.activeElement===e),true);
+   assert(await page.locator('#preferences-dialog .gc-dialog-window__header .gc-dialog-close').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('#open-preferences').evaluate(e=>document.activeElement===e),true);
   }
-  await page.locator('#open-preferences').tap();await page.locator('#preference-notes').check();await page.locator('#settings-dismiss').tap();await page.reload();await page.locator('#open-preferences').tap();assert(await page.locator('#preference-notes').isChecked());assert.equal(await page.evaluate(()=>state.values[0]),1);
+  await page.locator('#open-preferences').tap();await page.locator('#preference-notes').check();await page.locator('#preferences-dialog .gc-dialog-window__header .gc-dialog-close').tap();await page.reload();await page.locator('#open-preferences').tap();assert(await page.locator('#preference-notes').isChecked());assert.equal(await page.evaluate(()=>state.values[0]),1);
   await page.evaluate(()=>{globalThis.restoreSettingsSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new Error('test blocked')}});
   await page.locator('#preference-notes').uncheck();assert(await page.locator('#settings-save-error').isVisible());await page.locator('#settings-save-retry').tap();assert(await page.locator('#settings-save-error').isVisible());
   await page.evaluate(()=>Storage.prototype.setItem=globalThis.restoreSettingsSetItem);await page.locator('#settings-save-retry').tap();assert(await page.locator('#settings-save-error').isHidden());
   fs.mkdirSync(path.join(__dirname,'artifacts'),{recursive:true});await page.screenshot({path:path.join(__dirname,`artifacts/settings-${width}.png`)});
-  await page.locator('#settings-dismiss').tap();assert.equal(await page.locator('#open-preferences').evaluate(e=>document.activeElement===e),true);await page.reload();await page.locator('#open-preferences').tap();assert.equal(await page.locator('#preference-notes').isChecked(),false);
+  await page.locator('#preferences-dialog .gc-dialog-window__header .gc-dialog-close').tap();assert.equal(await page.locator('#open-preferences').evaluate(e=>document.activeElement===e),true);await page.reload();await page.locator('#open-preferences').tap();assert.equal(await page.locator('#preference-notes').isChecked(),false);
   await context.close();console.log(`${width} settings OK`);
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

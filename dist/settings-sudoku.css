@@ -1,11 +1,5 @@
 /* Sudoku mapping for the shared settings component from Eight Aces. */
 #preferences-dialog .settings-shell{margin:0}
-#preferences-dialog .settings-header{box-sizing:border-box;direction:ltr}
-#preferences-dialog .settings-heading h2{min-width:0;overflow-wrap:anywhere;direction:inherit}
-[dir="rtl"] #preferences-dialog .settings-heading h2{direction:rtl}
-#preferences-dialog .settings-summary{direction:inherit}
-[dir="rtl"] #preferences-dialog .settings-summary{direction:rtl}
-#preferences-dialog .settings-heading form{flex:none;margin:0}
 #preferences-dialog .setting-info{font-size:20px}
 #preferences-dialog .setting-row input{accent-color:var(--green)}
 #preferences-dialog .setting-description .help{color:var(--ink);margin:0 0 8px}
