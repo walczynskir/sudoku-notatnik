@@ -58,7 +58,7 @@
 [data-theme="porcelain"] .board.solved{border-color:#24364b;box-shadow:none}
 [data-theme="porcelain"] dialog{background:var(--paper);color:#24364b;border-color:#dce2e8;border-radius:26px}
 [data-theme="porcelain"] dialog::backdrop{background:#24364b70}
-[data-theme="porcelain"] dialog h2{color:#365b80}
+[data-theme="porcelain"] dialog:not(.gc-dialog-window) h2{color:#365b80}
 [data-theme="porcelain"] .library-credit,[data-theme="porcelain"] footer{border-color:#dce2e8}
 [data-theme="porcelain"] textarea,[data-theme="porcelain"] #review-grid input,[data-theme="porcelain"] #camera-choice{background:var(--paper);color:#24364b;border-color:#c8d4df}
 [data-theme="porcelain"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}

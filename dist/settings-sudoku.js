@@ -1,4 +1,4 @@
-import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.1';
+import { mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=0.58.2';
 /* Shared settings presentation; Sudoku keeps its existing controllers and keys. */
 (() => {
  const localStorage=globalThis.SudokuBackupStorage?.storage||globalThis.localStorage;

@@ -2,6 +2,10 @@
 
 - Zmniejszono pionowe odstępy w treści „Nowej gry”. Przy 393 × 740 px z A+ wszystkie poziomy i pole automatycznych kandydatów mieszczą się w oknie po polsku i arabsku. Na niższych ekranach przewija się treść okna.
 
+## 1.49.10
+
+- Informacja o zapisie ustawień jest wyróżniona na początku treści okna, pod paskiem tytułowym. Tytuł zachowuje kontrast we wszystkich motywach.
+
 ## 1.49.9
 
 - Ustawienia korzystają ze wspólnej bazy okien i paska tytułowego w kolorach głównego przycisku motywu.

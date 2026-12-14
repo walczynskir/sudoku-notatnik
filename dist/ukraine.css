@@ -58,7 +58,7 @@
 [data-theme="ukraine"] .board.solved{border-color:var(--palette-ink);box-shadow:none}
 [data-theme="ukraine"] dialog{background:var(--palette-paper);color:var(--palette-ink);border-color:var(--palette-line);border-radius:26px}
 [data-theme="ukraine"] dialog::backdrop{background:#102c4a70}
-[data-theme="ukraine"] dialog h2{color:var(--palette-accent)}
+[data-theme="ukraine"] dialog:not(.gc-dialog-window) h2{color:var(--palette-accent)}
 [data-theme="ukraine"] .library-credit,[data-theme="ukraine"] footer{border-color:var(--palette-line)}
 [data-theme="ukraine"] textarea,[data-theme="ukraine"] #review-grid input,[data-theme="ukraine"] #camera-choice{background:var(--palette-paper);color:var(--palette-ink);border-color:#c8d4df}
 [data-theme="ukraine"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}
