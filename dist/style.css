@@ -159,9 +159,21 @@ html[data-text-size="large"] .support-causes .support-note{font-size:14px}
 
 #library-dialog #library-status { margin: 4px 0 0; }
 #library-dialog #library-status:empty { display: none; }
-@media (max-width: 640px) {
-  #library-dialog .difficulty-picker { margin-block-start: 6px; }
+#library-dialog .gc-new-game-dialog__body {
+  padding-block: 12px;
+  gap: 8px;
 }
+#library-dialog .difficulty-picker { margin-block: 0; }
+#library-dialog .difficulty-picker legend { margin-block-end: 8px; }
+#library-dialog .difficulty-tile {
+  padding-block: 6px;
+  gap: 4px;
+}
+#library-dialog .advanced-levels {
+  margin-block-start: 10px;
+  padding-block-start: 8px;
+}
+#library-dialog .advanced-levels > h3 { padding-block: 0 8px; }
 
 .board-top { flex-wrap: wrap; column-gap: .75em; row-gap: .25em; }
 #solve-clock:not([hidden]) { display: inline-flex; align-items: center; gap: .35em; }

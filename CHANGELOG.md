@@ -1,3 +1,7 @@
+## 1.49.8
+
+- Zmniejszono pionowe odstępy w treści „Nowej gry”. Przy 393 × 740 px z A+ wszystkie poziomy i pole automatycznych kandydatów mieszczą się w oknie po polsku i arabsku. Na niższych ekranach przewija się treść okna.
+
 ## 1.49.7
 
 - Wspólny nagłówek „Nowej gry” i „Jak grać?” ma mniejszy tytuł i niższe pionowe odstępy. Pole × ma 44 × 44 px.
