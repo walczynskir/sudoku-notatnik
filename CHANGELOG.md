@@ -1,3 +1,7 @@
+## 1.49.5
+
+- Tło całej strony korzysta ze wspólnej palety i dopasowuje się po przejściu na pełny ekran.
+
 ## 1.49.2
 
 ## 1.49.4

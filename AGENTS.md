@@ -89,6 +89,9 @@ Stosuj [wspólne zasady wersjonowania Games Chest](docs/RELEASES.md) i skrypt `s
 
 ## Wybór motywu i galeria
 
+- Wspólny motyw strony włącz przez `data-gc-page-theme` na kontenerze `game-page`. Na `html` ustaw `data-gc-palette` z identyfikatorem palety, a `data-scenic-reward` tylko dla aktywnej ilustracji. Biblioteka ustala tło strony, kadrowanie i zachowanie w pełnym ekranie oraz w wysokim kontraście. Gra styluje stół i planszę. Przy migracji zachowaj tryb przewijania oraz zapisane motywy i usuń zastąpione lokalne reguły tła strony.
+- Sudoku używa wspólnego tła i palet standardowych oraz motywów Obsydian i Korona. Galeria Sudoku zachowuje `illustratedRewards: false`.
+
 - Palety motywów edytuj w `assets/base/shared-palettes.css` pakietu Games Chest UI. Rozgrywka i miniatury ustawiają `data-gc-palette` według katalogu. Style gry mapują wspólne zmienne na własne elementy planszy i stołu.
 
 - Przyciski narzędzi planszy, przełącznik trybu, klawiaturę 1–9 oraz panele szybkich akcji i narzędzi powiąż z `--palette-control-radius` w `palette-themes.css`. Zachowaj to przypisanie w układzie mobilnym i pełnoekranowym.
