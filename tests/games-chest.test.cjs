@@ -6,10 +6,8 @@ const vm = require('node:vm');
 const html = readFileSync(require.resolve('../dist/index.html'), 'utf8');
 
 test('the game picker retains the Games Chest link and the Sudoku analytics tag', () => {
-  const picker = html.match(/<dialog id="game-picker"[^>]*>[\s\S]*?<\/dialog>/)?.[0];
-  const link = picker.match(/<a\b[^>]*class="all-games game-picker-link"[^>]*>/)?.[0];
-  assert.match(link, /href="https:\/\/games-chest\.com\/"/);
-  assert.doesNotMatch(link, /target="_blank"/);
+  assert.match(html, /<dialog id="game-picker" translate="no"><\/dialog>/);
+  assert.match(html, /src="vendor\/games-chest-ui\/games-chest-menu\.js\?v=[^"]+" data-game="sudoku"/);
   const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
   assert.doesNotMatch(footer, /class="all-games"|recent-games/);
   const tracker = html.match(/<script\b[^>]*src="https:\/\/cloud\.umami\.is\/script\.js"[^>]*>/)?.[0];
@@ -25,8 +23,12 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
     return {
       children,
       dataset: {},
+      classList: { add() {} },
+      getAttribute() { return null; },
+      toggleAttribute() {},
       contains() { return false; },
       querySelector(selector) {
+        if (selector === ':scope > .game-picker-header') return null;
         if (!selectors.has(selector)) selectors.set(selector, element());
         return selectors.get(selector);
       },
@@ -39,7 +41,7 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
   }
   const nodes = element();
   const document = {
-    currentScript: { src: 'https://rsudoku.pl/games-chest-menu.js', dataset: { game: 'sudoku' } },
+    currentScript: { src: 'https://rsudoku.pl/vendor/games-chest-ui/games-chest-menu.js', dataset: { game: 'sudoku' } },
     documentElement: { lang: 'pl' },
     querySelector: nodes.querySelector,
     createElement: element
@@ -48,8 +50,10 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
   const catalog = ids.map(id => ({
     id, url: 'https://games-chest.com/' + id, icon: id + '.svg', en: id, pl: 'Gra ' + id
   }));
-  vm.runInNewContext(readFileSync(require.resolve('../dist/games-chest-menu.js'), 'utf8'), {
+  vm.runInNewContext(readFileSync(require.resolve('../dist/vendor/games-chest-ui/games-chest-menu.js'), 'utf8'), {
     document, URL, URLSearchParams, Event, performance,
+    GamesChestDialogWindow: { mount: () => ({ close: element(), render() {} }) },
+    indexedDB: { open() { throw new Error('Storage unavailable'); } },
     window: { addEventListener() {} },
     navigator: { onLine: false },
     location: { search: '?gc-recent=sudoku,piec-w-rzedzie,garibaldka' },
@@ -66,5 +70,8 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
     const id = new URL(link.href).pathname.slice(1);
     assert.equal(link.children[1].textContent, id === 'piec-w-rzedzie' ? 'Gomoku' : 'Gra ' + id);
   }
-  assert.equal(picker.querySelector('.all-games').textContent, 'Wszystkie gry');
+  const allGames = picker.querySelector('.all-games');
+  assert.equal(allGames.textContent, 'Wszystkie gry');
+  assert.equal(allGames.href, 'https://games-chest.com/');
+  assert.equal(allGames.target, undefined);
 });

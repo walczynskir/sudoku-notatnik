@@ -1,3 +1,7 @@
+## 1.49.15
+
+- „Inne gry” korzystają ze wspólnej bazy okien i katalogu Games Chest UI, dostępnego także bez połączenia.
+
 ## 1.49.11
 
 - W oknie „Nowa gra” pole „Uzupełnij kandydatów od razu” jest przy każdym otwarciu odznaczone. Zaznaczenie dotyczy jednej planszy.

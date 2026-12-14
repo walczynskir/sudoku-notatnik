@@ -47,7 +47,6 @@
   new MutationObserver(refresh).observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-text-size', 'data-theme']
   });
-  get('game-picker').addEventListener('close', () => GamesChestToolbar.focus(get('game-picker-button')));
   globalThis.SudokuToolbar = { refresh };
   globalThis.SudokuHistoryPreference = { get: () => showHistory, restore(value) { showHistory = value; applyHistory(); } };
   renderLabels();
