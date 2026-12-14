@@ -1,3 +1,7 @@
+## 1.49.7
+
+- Wspólny nagłówek „Nowej gry” i „Jak grać?” ma mniejszy tytuł i niższe pionowe odstępy. Pole × ma 44 × 44 px.
+
 ## 1.49.6
 
 - Wybór poziomu i potwierdzenie zastąpienia planszy w oknie „Nowa gra” korzystają ze wspólnej bazy okien Games Chest UI.
