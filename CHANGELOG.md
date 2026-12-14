@@ -1,3 +1,7 @@
+## 1.49.17
+
+- Zaktualizowano Games Chest UI do 0.63.1. Kontrola wspólnego układu sprawdza boczne odstępy strony i belki w dostępnych motywach standardowych.
+
 ## 1.49.16
 
 - Wspólny szablon strony ustala odstępy we wszystkich motywach. Przy 384 px belka i „Moje postępy” mają po 360 px, a wszystkie ikony belki są dostępne bez otwierania menu.
