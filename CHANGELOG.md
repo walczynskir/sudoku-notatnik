@@ -1,3 +1,7 @@
+## 1.49.18
+
+- „Motywy” korzystają ze wspólnej bazy okien Games Chest UI. Galeria zachowuje neutralną paletę, kafelki i podglądy gry.
+
 ## 1.49.17
 
 - Zaktualizowano Games Chest UI do 0.63.1. Kontrola wspólnego układu sprawdza boczne odstępy strony i belki w dostępnych motywach standardowych.
