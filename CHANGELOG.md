@@ -2,6 +2,10 @@
 
 - W oknie „Nowa gra” pole „Uzupełnij kandydatów od razu” jest przy każdym otwarciu odznaczone. Zaznaczenie dotyczy jednej planszy.
 
+## 1.49.12
+
+- Kontrola UI sprawdza odstęp między belką a panelem gry w mobilnym układzie, także z A+ i RTL.
+
 ## 1.49.8
 
 - Zmniejszono pionowe odstępy w treści „Nowej gry”. Przy 393 × 740 px z A+ wszystkie poziomy i pole automatycznych kandydatów mieszczą się w oknie po polsku i arabsku. Na niższych ekranach przewija się treść okna.
