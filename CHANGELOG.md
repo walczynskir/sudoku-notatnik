@@ -2,6 +2,10 @@
 
 - W oknie „Nowa gra” pole „Uzupełnij kandydatów od razu” jest przy każdym otwarciu odznaczone. Zaznaczenie dotyczy jednej planszy.
 
+## 1.49.14
+
+- „Moje postępy” korzystają ze wspólnego nagłówka, przewijania i przycisku zamykania Games Chest UI.
+
 ## 1.49.13
 
 - Belka gry używa wspólnych odstępów 12 px w zwykłym widoku. Kontrola UI sprawdza oba odstępy.
