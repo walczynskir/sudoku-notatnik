@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.49.10';
+const cacheName = cachePrefix + '1.49.11';
 const scope = self.registration.scope;
 const assetNames = [
   "games-chest/domino-icon.png",

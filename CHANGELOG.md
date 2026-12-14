@@ -1,3 +1,7 @@
+## 1.49.11
+
+- W oknie „Nowa gra” pole „Uzupełnij kandydatów od razu” jest przy każdym otwarciu odznaczone. Zaznaczenie dotyczy jednej planszy.
+
 ## 1.49.8
 
 - Zmniejszono pionowe odstępy w treści „Nowej gry”. Przy 393 × 740 px z A+ wszystkie poziomy i pole automatycznych kandydatów mieszczą się w oknie po polsku i arabsku. Na niższych ekranach przewija się treść okna.

@@ -88,7 +88,7 @@ Od 1.25.0 **? Jak grać?** na pasku nad panelem gry otwiera krótki opis zasad, 
 
 W pasku nad planszą przycisk **Nowa gra** (**+** na wąskim ekranie) uruchamia sudoku na ostatnim użytym poziomie i powtarza wybór między losowaniem a łamigłówką dnia. Strzałka obok otwiera okno wyboru. Przy pierwszej grze oba przyciski otwierają wybór. Po ukończeniu planszy przycisk główny od razu rozpoczyna kolejną grę. Wymiana nieukończonej planszy wymaga potwierdzenia. Przycisk **? Jak grać?** otwiera pomoc z pokazem, zasadami i opisem narzędzi.
 
-Od 1.27.0 **⚙ Preferencje gry** obok pomocy zbiera oznaczanie błędnych cyfr, zapamiętany wybór kandydatów dla nowych plansz i cel dzienny. Cel i kandydaci są wspólne z dotychczasowymi kontrolkami; język, motyw, kontrast i większy tekst pozostają w nagłówku.
+Od 1.27.0 **⚙ Preferencje gry** obok pomocy zbiera oznaczanie błędnych cyfr, opcję automatycznych kandydatów przy szybkim starcie z ostatnim wyborem i cel dzienny. W oknie „Nowa gra” pole kandydatów jest początkowo odznaczone i dotyczy jednej planszy. Język, motyw, kontrast i większy tekst pozostają w nagłówku.
 
 Wspólne palety pochodzą z pakietu `@games-chest/ui`. Arkusze Sudoku przypisują ich kolory do elementów gry.
 

@@ -15,11 +15,10 @@ const api={dailyId,chooseId,matchesGivens,levels,levelProgress};root.SudokuLibra
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),dialog=$('library-dialog'),levelSelect=$('library-level'),status=$('library-status'),start=$('library-start'),daily=$('library-daily');
 const quickStart=$('new-sudoku'),openPicker=$('open-library');
-const notesPreference=$('library-notes');let autoNotes=notesPreference.checked;
-try{const savedNotes=localStorage.getItem('sudoku-library-notes');if(savedNotes!==null)autoNotes=savedNotes==='true';notesPreference.checked=autoNotes;}catch{}
-api.setAutoNotes=value=>{if(typeof value!=='boolean')return false;autoNotes=value;notesPreference.checked=value;let saved=true;try{localStorage.setItem('sudoku-library-notes',String(value));}catch{saved=false;}if(typeof root.Event==='function')document.dispatchEvent?.(new root.Event('sudoku-library-notes-change'));return saved;};
+const notesCheckbox=$('library-notes');let autoNotes=false;
+try{autoNotes=localStorage.getItem('sudoku-library-notes')==='true';}catch{}
+api.setAutoNotes=value=>{if(typeof value!=='boolean')return false;autoNotes=value;let saved=true;try{localStorage.setItem('sudoku-library-notes',String(value));}catch{saved=false;}if(typeof root.Event==='function')document.dispatchEvent?.(new root.Event('sudoku-library-notes-change'));return saved;};
 api.getAutoNotes=()=>autoNotes;
-notesPreference.onchange=()=>api.setAutoNotes(notesPreference.checked);
 const pickerLevels=preview?previewLevels.map(l=>l.id):levels;
 if(preview){
  const tile=(l,i)=>`<label class="difficulty-choice"><input type="radio" name="library-difficulty" id="library-level-${l.id}" value="${l.id}" ${l.id==='gentle'?'checked':''}><span class="difficulty-tile gc-new-game-dialog__option"><span class="difficulty-bars gc-new-game-dialog__option-accent" aria-hidden="true">${'●'.repeat(i+1)}</span><span>${l.label}</span><small>${l.description}</small><small class="difficulty-progress" id="library-progress-${l.id}" hidden><span id="library-progress-${l.id}-label" class="difficulty-progress-label"></span><span aria-hidden="true">✓ <bdi id="library-progress-${l.id}-value" dir="ltr"></bdi></span></small></span></label>`;
@@ -117,8 +116,7 @@ async function showPicker(opener){
  if(start.disabled)return;
  pickerOpener=opener;
  const request=++epoch;
- notesPreference.checked=autoNotes;
- showNewGameDialog({opener});
+ openNewGameDialog(opener);
  setBusy(true);
  status.textContent='Wczytywanie biblioteki…';
  try{
@@ -140,12 +138,17 @@ quickStart.onclick=()=>{
 };
 dialog.addEventListener('close',()=>{epoch++;setBusy(false);});
 const showNewGameDialog=root.GamesChestNewGameDialog.mount(dialog,{sharedWindow:true});
+function openNewGameDialog(opener){
+ notesCheckbox.checked=false;
+ showNewGameDialog({opener});
+}
 levelSelect.onchange=paintRepeatNotice;
 document.addEventListener?.('sudoku-language-change',paintLevelProgress);
 
 async function loadPuzzle(isDaily,level=selectedLevel()){
  if(start.disabled)return;
  const fromPicker=dialog.open;
+ const fillNotes=fromPicker?notesCheckbox.checked:autoNotes;
  const request=++epoch;
  const dailyDate=isDaily?new Date().toISOString().slice(0,10):null;
  setBusy(true);
@@ -165,7 +168,7 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
   const sourceLevel=preview?chunk.file.split('-')[0]:level,previewLevel=preview?level:undefined;
   const values=[...record.givens].map(Number);
   const board=Sudoku.validate({values,givens:values});
-  if(autoNotes)board.notes=board.values.map((_,i)=>Sudoku.candidates(board.values,i));
+  if(fillNotes)board.notes=board.values.map((_,i)=>Sudoku.candidates(board.values,i));
   if(fromPicker)dialog.close();
   let accepted=false;
   replace(board,isDaily?'Wczytano dzisiejszą łamigłówkę. Miłego rozwiązywania!':'Wczytano sudoku z biblioteki. Miłego rozwiązywania!',()=>{
@@ -183,7 +186,7 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
   const error='Nie udało się wczytać planszy. Spróbuj ponownie; obecne sudoku pozostaje bez zmian.';
   if(!fromPicker){
    if(document.querySelector('dialog[open]'))return;
-   showNewGameDialog({opener:quickStart});
+   openNewGameDialog(quickStart);
   }
   status.textContent=error;
  }finally{
