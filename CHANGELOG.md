@@ -1,3 +1,7 @@
+## 1.49.19
+
+- „Wprowadzenie do gry” korzysta ze wspólnego nagłówka, przewijanej treści i stopki Games Chest UI.
+
 ## 1.49.18
 
 - „Motywy” korzystają ze wspólnej bazy okien Games Chest UI. Galeria zachowuje neutralną paletę, kafelki i podglądy gry.
