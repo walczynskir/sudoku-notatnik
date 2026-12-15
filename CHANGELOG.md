@@ -1,3 +1,7 @@
+## 1.49.24
+
+- Czytelniejszy tekst pomocniczy w Ustawieniach i oknie „Jak grać?”.
+
 ## 1.49.23
 
 - Import planszy z tekstu, aparat, podgląd zdjęcia i odzyskiwanie zapisu korzystają ze wspólnej bazy okien.

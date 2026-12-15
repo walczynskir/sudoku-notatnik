@@ -245,3 +245,5 @@ html[data-text-size="large"] .support-causes .support-note{font-size:14px}
 }
 
 .gc-gallery-sudoku .gc-gallery-sudoku-grid { color: var(--palette-ink); inline-size: min(57cqw, 176px); }
+
+#help-dialog .help { color: var(--palette-muted, var(--gc-dialog-button-ink)); }
