@@ -1,3 +1,7 @@
+## 1.49.21
+
+- A+ powiększa etykiety trybu wpisywania, czyszczenia pola i importu planszy także w motywach z kompaktowymi kontrolkami.
+
 ## 1.49.20
 
 - Wspólne potwierdzenia importu kopii i resetu statystyk z równymi przyciskami.

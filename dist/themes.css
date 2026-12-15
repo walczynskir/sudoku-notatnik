@@ -134,7 +134,8 @@
 [data-theme="contrast"] .cell.hint-color-b.hint-target{background:#efdcff;box-shadow:inset 0 0 0 3px #8a4200}
 [data-theme="contrast"] #entry-controls .keypad button{font-size:24px;min-height:46px}
 [data-text-size="large"] #entry-controls .keypad button{font-size:28px;min-height:50px}
-[data-text-size="large"] #entry-controls #erase,[data-text-size="large"] #entry-controls .segmented button{font-size:16px;min-height:46px}
+:root[data-text-size="large"] #entry-controls :is(#erase, .segmented button){font-size:16px;min-height:46px}
+:root[data-text-size="large"] .import-actions button{font-size:16px}
 @media(max-width:640px){[data-text-size="large"] .quick-toolbar span:last-child{overflow-wrap:anywhere;hyphens:auto}}
 /* Reserve a small marker strip instead of covering a candidate with ! or −. */
 [data-theme="contrast"] .cell.conflict .notes,[data-theme="contrast"] .cell.hint-target .notes{height:calc(100% - 14px);align-self:flex-end}
