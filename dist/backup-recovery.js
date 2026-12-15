@@ -15,7 +15,7 @@
   it:['Recupero del salvataggio','L’importazione precedente non è terminata. Non è stato ancora possibile ripristinare un salvataggio coerente. Il salvataggio è sospeso per proteggere la griglia e i progressi. Riprova il recupero.','Riprova'],
   uk:['Відновлення збереження','Попередній імпорт не завершився. Узгоджене збереження ще не вдалося відновити. Запис призупинено, щоб захистити сітку й прогрес. Спробуйте відновити збереження ще раз.','Спробувати знову']
  };
- let modal;
+ let modal,recoveryWindow;
  const guard=SudokuProgressBackup.createStorageGuard(native,()=>queueMicrotask(show));
  root.SudokuBackupStorage=guard;
  function show(){
@@ -25,17 +25,20 @@
   const text=messages[document.documentElement.lang]||messages[language]||messages.en;
   if(!modal){
    modal=document.createElement('dialog');modal.id='backup-recovery-dialog';
-   modal.setAttribute('translate','no');modal.setAttribute('aria-labelledby','backup-recovery-title');modal.setAttribute('aria-describedby','backup-recovery-message');
-   modal.style.cssText='box-sizing:border-box;max-width:calc(100% - 24px);width:480px;max-height:90dvh;overflow:auto;padding:22px;background:var(--bg,#fff);color:var(--ink,#111);font:inherit;line-height:1.5';
-   const title=document.createElement('h2');title.id='backup-recovery-title';title.style.cssText='font-size:1.25em;line-height:1.4;margin-top:0';
+   modal.translate=false;
+   modal.setAttribute('aria-describedby','backup-recovery-message');
    const description=document.createElement('p');description.id='backup-recovery-message';
-   const retry=document.createElement('button');retry.type='button';retry.id='backup-recovery-retry';retry.className='gc-dialog-button';retry.style.cssText='min-width:44px;min-height:44px;padding:8px 16px;font:inherit;white-space:normal';
+   const footer=document.createElement('div');footer.setAttribute('data-gc-dialog-footer','');
+   const retry=document.createElement('button');retry.type='button';retry.id='backup-recovery-retry';retry.className='primary gc-dialog-button';retry.autofocus=true;
    retry.onclick=()=>{try{guard.recover();modal.close();document.dispatchEvent(new Event('sudoku-storage-recovered'));}catch{show();}};
    modal.addEventListener('cancel',event=>event.preventDefault());
-   modal.append(title,description,retry);document.body.append(modal);
+   footer.append(retry);modal.append(description,footer);document.body.append(modal);
+   recoveryWindow=GamesChestDialogWindow.mount(modal,{accentHeader:true,headingId:'backup-recovery-title'});
+   recoveryWindow.close.remove();
   }
-  document.getElementById('backup-recovery-title').textContent=text[0];document.getElementById('backup-recovery-message').textContent=text[1];document.getElementById('backup-recovery-retry').textContent=text[2];
-  if(!modal.open)modal.showModal();
+  recoveryWindow.render({heading:text[0],closeLabel:''});
+  document.getElementById('backup-recovery-message').textContent=text[1];document.getElementById('backup-recovery-retry').textContent=text[2];
+  if(!modal.open)recoveryWindow.open();
  }
  document.addEventListener('DOMContentLoaded',show,{once:true});
 })();

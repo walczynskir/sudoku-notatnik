@@ -57,7 +57,6 @@
 [data-theme="ink"] .import-icon{color:var(--green)}
 [data-theme="ink"] .restart-button{background:var(--paper)}
 [data-theme="ink"] .undo-button,[data-theme="ink"] .redo-button{background:#e2e8ed;border-color:#a6b5c1}
-[data-theme="ink"] #image-dialog .image-actions{background:var(--paper);border-color:var(--line)}
 [data-theme="ink"] .ocr-thumbnail canvas{border-color:#bdb5a6;border-radius:3px}
 [data-theme="ink"] #image-source,[data-theme="ink"] #camera-choice,[data-theme="ink"] textarea{border-radius:3px}
 [data-theme="ink"] #image-preview{background:var(--wash)}

@@ -79,10 +79,10 @@
 
 #image-source{border:1px solid var(--line);border-radius:8px;padding:0 12px 12px;margin:12px 0}
 #image-source:not([open]){padding-bottom:0}#image-source>summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:13px;min-height:44px}
-#ocr-review-title{outline:none;margin:12px 0 4px}#image-dialog .image-actions{position:sticky;bottom:-30px;background:#fcfcf7;padding:12px 0;margin-top:10px;border-top:1px solid var(--line);z-index:2}
+#ocr-review-title{outline:none;margin:12px 0 4px}#image-dialog>[data-gc-dialog-footer]:has(#apply-image[hidden]){display:none}
 #apply-image{width:100%;min-height:46px}#edit-image-crop{display:block;margin-top:10px;min-height:40px}
-#review-grid{width:min(100%,calc(92svh - 250px));margin:0 auto}#review-grid input{font-size:clamp(16px,4vw,24px)}
-@media(max-width:640px){#image-dialog .image-actions{bottom:-22px}#image-source{padding-left:10px;padding-right:10px}#image-dialog p{font-size:12px;margin:8px 0}#review-grid{width:min(100%,calc(92svh - 250px))}}
+#review-grid{width:min(100%,24rem);margin:0 auto}#review-grid input{font-size:clamp(16px,4vw,24px)}
+@media(max-width:640px){#image-source{padding-left:10px;padding-right:10px}#image-dialog p{margin:8px 0}}
 
 .ocr-thumbnail{margin:10px auto 12px;text-align:center}.ocr-thumbnail canvas{display:block;width:min(100%,230px);height:auto;aspect-ratio:1;margin:auto;border:1px solid #ccd5c2;border-radius:5px}.ocr-thumbnail figcaption{font-size:10px;color:var(--muted);margin-top:5px}@media(max-width:640px){.ocr-thumbnail canvas{width:min(100%,180px)}.ocr-thumbnail{margin:8px auto}.ocr-thumbnail figcaption{font-size:10px}}
 

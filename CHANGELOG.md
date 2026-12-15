@@ -1,3 +1,7 @@
+## 1.49.23
+
+- Import planszy z tekstu, aparat, podgląd zdjęcia i odzyskiwanie zapisu korzystają ze wspólnej bazy okien.
+
 ## 1.49.22
 
 - Podglądy planszy używają wspólnego kadru i wyższego pasa koloru.

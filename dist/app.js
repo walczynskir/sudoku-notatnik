@@ -69,11 +69,73 @@ $('restart').onclick=()=>confirmAction('Rozpocząć sudoku od początku?','Przyw
 $('clue-lock').onclick=()=>{if(state.givens?.some(Boolean)){confirmAction('Edytować liczby początkowe?','Blokada zostanie zdjęta. Po poprawieniu planszy wybierz „Zablokuj liczby początkowe”, aby ponownie zablokować liczby początkowe.',()=>{globalThis.SudokuSolveTime?.use('edited');change(()=>{state.givens=Array(81).fill(0);initial.givens=Array(81).fill(0);});message('Możesz poprawić liczby początkowe.');},$('clue-lock').closest?.('.toolbar-menu')?.querySelector('summary'));return;}if(!state.values.some(Boolean))return;if(Sudoku.conflicts(state.values).some(Boolean)){message('Najpierw popraw konflikty liczb na planszy.');return;}change(()=>{state.givens=[...state.values];initial=Sudoku.validate({values:state.values,givens:state.givens});});message('Liczby początkowe zablokowane. Miłego rozwiązywania!');};
 $('reset').onclick=()=>replace(empty(),'Gotowe. Nowa plansza czeka na pierwszą liczbę.');
 document.addEventListener('keydown',e=>{const key=Sudoku.normalizeDigits(e.key);if(SudokuSolveTime.paused||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.altKey)return;if((e.ctrlKey||e.metaKey)&&key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click();return;}if((e.ctrlKey||e.metaKey)&&key.toLowerCase()==='y'){e.preventDefault();$('redo').click();return;}if(e.ctrlKey||e.metaKey)return;if(/^[1-9]$/.test(key)){e.preventDefault();enter(Number(key));}else if(['Backspace','Delete','0','.'].includes(key)){e.preventDefault();$('erase').click();}else if(key.toLowerCase()==='n'){e.preventDefault();setMode(mode==='value'?'note':'value');}else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(key)){e.preventDefault();const r=Math.floor(selected/9),c=selected%9;selected=key==='ArrowUp'?Math.max(0,r-1)*9+c:key==='ArrowDown'?Math.min(8,r+1)*9+c:key==='ArrowLeft'?r*9+Math.max(0,c-1):r*9+Math.min(8,c+1);render();cells[selected].focus();}});
-$('import-text').onclick=()=>{$('text-error').textContent='';$('text-dialog').showModal();};$('choose-text').onclick=()=>$('text-file').click();$('apply-text').onclick=()=>{try{const data=Sudoku.parse($('text-input').value);$('text-dialog').close();replace(data,'Wczytano planszę z tekstu.');}catch(e){$('text-error').textContent=e.message;}};
-$('text-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>1024*1024)throw Error('Plik tekstowy jest zbyt duży (maks. 1 MB).');const text=await f.text();const data=Sudoku.parse(text);$('text-dialog').close();replace(data,'Wczytano planszę z pliku.');}catch(err){$('text-error').textContent=err.message;}e.target.value='';};
+const textDialog = $('text-dialog');
+let textOpener;
+let textRead = 0;
+const textWindow = GamesChestDialogWindow.mount(textDialog, {
+ accentHeader: true,
+ restoreFocus: () => textOpener?.focus({ preventScroll: true }),
+});
+function openTextImport(opener) {
+ textOpener = opener;
+ textRead++;
+ $('text-error').textContent = '';
+ textWindow.render({ heading: SudokuI18n.text('Wczytaj sudoku z tekstu'), closeLabel: SudokuI18n.text('Zamknij') });
+ textWindow.open();
+}
+$('import-text').onclick = () => openTextImport($('import-text'));
+$('choose-text').onclick = () => $('text-file').click();
+$('apply-text').onclick = () => {
+ try {
+  const data = Sudoku.parse($('text-input').value);
+  textDialog.close();
+  replace(data, 'Wczytano planszę z tekstu.', undefined, textOpener);
+ } catch (error) {
+  $('text-error').textContent = error.message;
+ }
+};
+$('text-file').onchange = async ({ currentTarget: input }) => {
+ const file = input.files[0];
+ input.value = '';
+ if (!file) return;
+ const request = ++textRead;
+ try {
+  if (file.size > 1024 * 1024) throw Error('Plik tekstowy jest zbyt duży (maks. 1 MB).');
+  const data = Sudoku.parse(await file.text());
+  if (textDialog.open && request === textRead) {
+   textDialog.close();
+   replace(data, 'Wczytano planszę z pliku.', undefined, textOpener);
+  }
+ } catch (error) {
+  if (textDialog.open && request === textRead) $('text-error').textContent = error.message;
+ }
+};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({...state,format:'sudoku-notatnik-v1'},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sudoku-notatnik.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Pobrano planszę i kandydatów. Możesz przywrócić je opcją „Z tekstu” → „Wybierz plik”.');};
-$('retake-photo').onclick=()=>{if(ocrBusy)return;$('image-dialog').close();$('open-camera').click();};
-$('import-image').onclick=()=>$('image-file').click();
+const imageDialog = $('image-dialog');
+let imageOpener;
+let photoFileOpener;
+const imageWindow = GamesChestDialogWindow.mount(imageDialog, {
+ accentHeader: true,
+ headingId: 'image-title',
+ restoreFocus: () => imageOpener?.focus({ preventScroll: true }),
+});
+function renderImageWindow(heading) {
+ imageWindow.render({ heading: SudokuI18n.text(heading), closeLabel: SudokuI18n.text('Zamknij') });
+}
+function choosePhotoFile(input, opener) {
+ photoFileOpener = opener;
+ input.click();
+}
+const importActions = {
+ 'import-text': openTextImport,
+ 'import-image': opener => choosePhotoFile($('image-file'), opener),
+};
+$('retake-photo').onclick = () => {
+ if (ocrBusy) return;
+ imageDialog.close();
+ importActions['open-camera'](imageOpener);
+};
+$('import-image').onclick = () => importActions['import-image']($('import-image'));
 function crop(){const size=Math.min(photo.width,photo.height)*Number($('crop-size').value)/100;return {size,x:(photo.width-size)*Number($('crop-x').value)/100,y:(photo.height-size)*Number($('crop-y').value)/100};}
 function drawPhoto(){if(!photo)return;const c=$('image-preview'),ctx=c.getContext('2d'),scale=600/Math.max(photo.width,photo.height);c.width=Math.round(photo.width*scale);c.height=Math.round(photo.height*scale);ctx.drawImage(photo,0,0,c.width,c.height);ctx.fillStyle='#142b2960';ctx.fillRect(0,0,c.width,c.height);const {size,x,y}=crop();ctx.drawImage(photo,x,y,size,size,x*scale,y*scale,size*scale,size*scale);ctx.strokeStyle='#91bf65';ctx.lineWidth=2;ctx.strokeRect(x*scale,y*scale,size*scale,size*scale);ctx.lineWidth=.7;for(let n=1;n<9;n++){ctx.beginPath();ctx.moveTo((x+size*n/9)*scale,y*scale);ctx.lineTo((x+size*n/9)*scale,(y+size)*scale);ctx.moveTo(x*scale,(y+size*n/9)*scale);ctx.lineTo((x+size)*scale,(y+size*n/9)*scale);ctx.stroke();}ctx.fillStyle='#355e4c';for(const [cx,cy]of [[x,y],[x+size,y],[x,y+size],[x+size,y+size]]){ctx.fillRect(cx*scale-6,cy*scale-6,12,12);ctx.strokeRect(cx*scale-6,cy*scale-6,12,12);}}
 // Pointer coordinates include object-fit letterboxing on wide webcam photos.
@@ -89,17 +151,17 @@ async function rotatePhoto(direction){if(!photo||ocrBusy)return;try{const c=docu
 $('rotate-photo-left').onclick=()=>rotatePhoto(-1);
 $('rotate-photo-right').onclick=()=>rotatePhoto(1);
 for(const id of ['crop-size','crop-x','crop-y'])$(id).oninput=()=>{drawPhoto();$('ocr-review').hidden=true;$('apply-image').hidden=true;};
-function showImageReview(){ const thumbnail=$('ocr-thumbnail'),context=thumbnail.getContext('2d'),region=crop();context.fillStyle='white';context.fillRect(0,0,thumbnail.width,thumbnail.height);context.drawImage(photo,region.x,region.y,region.size,region.size,0,0,thumbnail.width,thumbnail.height);$('image-source').open=false;$('image-title').textContent='Sprawdź rozpoznaną planszę';$('ocr-review').hidden=false;$('apply-image').hidden=false;$('edit-image-crop').hidden=false;$('recognize').textContent='Rozpoznaj ponownie';$('recognize').classList.replace('primary','secondary');$('ocr-review-title').focus({preventScroll:true});$('image-dialog').scrollTop=0;}
-$('edit-image-crop').onclick=()=>{$('image-source').open=true;$('image-dialog').scrollTop=0;$('recognize').focus({preventScroll:true});};
-async function openPhoto(source){$('image-source').open=true;$('image-title').textContent='Dopasuj ramkę do planszy';$('recognize').textContent='Rozpoznaj cyfry';$('recognize').classList.replace('secondary','primary');$('edit-image-crop').hidden=true;const next=await createImageBitmap(source);originalPhoto?.close?.();originalPhoto=next;photo=next;$('photo-angle').value=0;$('photo-angle-value').textContent='0.0°';$('crop-size').value=90;$('crop-x').value=50;$('crop-y').value=50;$('ocr-status').textContent='Przeciągnij narożnik ramki, aby zmienić jej rozmiar, lub jej środek, aby ją przesunąć. Suwak „Wyprostuj zdjęcie” pozwala skorygować lekkie pochylenie; zielone linie powinny pokrywać się z siatką. Ramka powinna obejmować dokładnie całą siatkę 9 × 9 pól, bez marginesów. Następnie wybierz „Rozpoznaj cyfry” i sprawdź wynik przed wczytaniem planszy.';$('ocr-review').hidden=true;$('apply-image').hidden=true;drawPhoto();$('image-dialog').showModal();$('image-dialog').scrollTop=0;}
-async function importPhotoFile(e){const file=e.target.files[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error('Obraz jest zbyt duży. Wybierz plik do 20 MB.');await openPhoto(file);}catch(err){message('Nie udało się otworzyć obrazu. '+err.message);}finally{e.target.value='';}}
+function showImageReview(){ const thumbnail=$('ocr-thumbnail'),context=thumbnail.getContext('2d'),region=crop();context.fillStyle='white';context.fillRect(0,0,thumbnail.width,thumbnail.height);context.drawImage(photo,region.x,region.y,region.size,region.size,0,0,thumbnail.width,thumbnail.height);$('image-source').open=false;renderImageWindow('Sprawdź rozpoznaną planszę');$('ocr-review').hidden=false;$('apply-image').hidden=false;$('edit-image-crop').hidden=false;$('recognize').textContent='Rozpoznaj ponownie';$('recognize').classList.replace('primary','secondary');$('ocr-review-title').focus({preventScroll:true});imageWindow.body.scrollTop=0;}
+$('edit-image-crop').onclick=()=>{$('image-source').open=true;imageWindow.body.scrollTop=0;$('recognize').focus({preventScroll:true});};
+async function openPhoto(source,opener=imageOpener){$('image-source').open=true;renderImageWindow('Dopasuj ramkę do planszy');$('recognize').textContent='Rozpoznaj cyfry';$('recognize').classList.replace('secondary','primary');$('edit-image-crop').hidden=true;const next=await createImageBitmap(source);originalPhoto?.close?.();originalPhoto=next;photo=next;$('photo-angle').value=0;$('photo-angle-value').textContent='0.0°';$('crop-size').value=90;$('crop-x').value=50;$('crop-y').value=50;$('ocr-status').textContent='Przeciągnij narożnik ramki, aby zmienić jej rozmiar, lub jej środek, aby ją przesunąć. Suwak „Wyprostuj zdjęcie” pozwala skorygować lekkie pochylenie; zielone linie powinny pokrywać się z siatką. Ramka powinna obejmować dokładnie całą siatkę 9 × 9 pól, bez marginesów. Następnie wybierz „Rozpoznaj cyfry” i sprawdź wynik przed wczytaniem planszy.';$('ocr-review').hidden=true;$('apply-image').hidden=true;drawPhoto();imageOpener=opener;if(!imageDialog.open)imageWindow.open();else imageWindow.body.scrollTop=0;}
+async function importPhotoFile(e){const file=e.target.files[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error('Obraz jest zbyt duży. Wybierz plik do 20 MB.');await openPhoto(file,photoFileOpener);}catch(err){message('Nie udało się otworzyć obrazu. '+err.message);}finally{e.target.value='';}}
 $('image-file').onchange=importPhotoFile;
 $('camera-file').onchange=importPhotoFile;
 let enginePromise;
 function loadEngine(){if(!enginePromise)enginePromise=new Promise((resolve,reject)=>{if(window.Tesseract)return resolve(window.Tesseract);const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.onload=()=>resolve(window.Tesseract);script.onerror=()=>{enginePromise=null;script.remove();reject(Error('Nie udało się przygotować rozpoznawania cyfr. Sprawdź połączenie z internetem i spróbuj ponownie.'));};document.head.append(script);});return enginePromise;}
 $('image-dialog').addEventListener('cancel',e=>{if(ocrBusy)e.preventDefault();});
-$('recognize').onclick=async()=>{if(!photo||ocrBusy)return;ocrBusy=true;$('recognize').disabled=true;$('apply-image').hidden=true;$('ocr-review').hidden=true;document.querySelectorAll('#image-dialog input,#image-dialog .close,#retake-photo,#rotate-photo-left,#rotate-photo-right,#reset-photo-angle').forEach(e=>e.disabled=true);let worker,fallbackWorker,fallbackPromise;try{$('ocr-status').textContent='Przygotowuję rozpoznawanie cyfr… Pierwsze uruchomienie może potrwać chwilę.';const T=await loadEngine();worker=await T.createWorker('eng');await worker.setParameters({tessedit_char_whitelist:'123456789',tessedit_pageseg_mode:'10',user_defined_dpi:'300'});const region=crop(),values=Array(81).fill(0),uncertain=new Set();for(let i=0;i<81;i++){$('ocr-status').textContent=`Rozpoznawanie pola ${i+1} z 81…`;const prepared=SudokuOCR.prepareCell(photo,region,i);if(prepared){const result=await SudokuOCR.recognizeCell(worker,prepared,async()=>{if(!fallbackPromise)fallbackPromise=T.createWorker('eng',0,{legacyCore:true,legacyLang:true,cachePath:'sudoku-ocr-legacy-v1'}).then(w=>{fallbackWorker=w;return w;});return fallbackPromise;});values[i]=result.digit;if(result.uncertain)uncertain.add(i);}}$('review-grid').replaceChildren();values.forEach((v,i)=>{const input=document.createElement('input');input.type='text';input.inputMode='numeric';input.maxLength=1;input.value=v||'';if(uncertain.has(i)){input.classList.add('ocr-uncertain');input.title='Niepewny odczyt — sprawdź z obrazkiem';}input.setAttribute('aria-label',`Wiersz ${Math.floor(i/9)+1}, kolumna ${i%9+1}`);input.oninput=()=>input.value=Sudoku.normalizeDigits(input.value).replace(/[^1-9]/g,'').slice(0,1);$('review-grid').append(input);});showImageReview();$('ocr-status').textContent=`Rozpoznano ${values.filter(Boolean).length} cyfr. Sprawdź wynik z obrazkiem. Pola z niepewnym odczytem (${uncertain.size}) mają bursztynowe tło.`;}catch(err){$('ocr-status').textContent='Rozpoznawanie nie powiodło się. '+err.message;}finally{if(worker)await worker.terminate();if(fallbackWorker)await fallbackWorker.terminate();ocrBusy=false;$('recognize').disabled=false;document.querySelectorAll('#image-dialog input,#image-dialog .close,#retake-photo,#rotate-photo-left,#rotate-photo-right,#reset-photo-angle').forEach(e=>e.disabled=false);}};
-$('apply-image').onclick=()=>{const data=empty();data.values=[...$('review-grid').children].map(x=>Number(x.value)||0);$('image-dialog').close();replace(data,'Wczytano sprawdzoną planszę z obrazka.');};
+$('recognize').onclick=async()=>{if(!photo||ocrBusy)return;ocrBusy=true;imageWindow.close.disabled=true;$('recognize').disabled=true;$('apply-image').hidden=true;$('ocr-review').hidden=true;document.querySelectorAll('#image-dialog input,#retake-photo,#rotate-photo-left,#rotate-photo-right,#reset-photo-angle').forEach(e=>e.disabled=true);let worker,fallbackWorker,fallbackPromise;try{$('ocr-status').textContent='Przygotowuję rozpoznawanie cyfr… Pierwsze uruchomienie może potrwać chwilę.';const T=await loadEngine();worker=await T.createWorker('eng');await worker.setParameters({tessedit_char_whitelist:'123456789',tessedit_pageseg_mode:'10',user_defined_dpi:'300'});const region=crop(),values=Array(81).fill(0),uncertain=new Set();for(let i=0;i<81;i++){$('ocr-status').textContent=`Rozpoznawanie pola ${i+1} z 81…`;const prepared=SudokuOCR.prepareCell(photo,region,i);if(prepared){const result=await SudokuOCR.recognizeCell(worker,prepared,async()=>{if(!fallbackPromise)fallbackPromise=T.createWorker('eng',0,{legacyCore:true,legacyLang:true,cachePath:'sudoku-ocr-legacy-v1'}).then(w=>{fallbackWorker=w;return w;});return fallbackPromise;});values[i]=result.digit;if(result.uncertain)uncertain.add(i);}}$('review-grid').replaceChildren();values.forEach((v,i)=>{const input=document.createElement('input');input.type='text';input.inputMode='numeric';input.maxLength=1;input.value=v||'';if(uncertain.has(i)){input.classList.add('ocr-uncertain');input.title='Niepewny odczyt — sprawdź z obrazkiem';}input.setAttribute('aria-label',`Wiersz ${Math.floor(i/9)+1}, kolumna ${i%9+1}`);input.oninput=()=>input.value=Sudoku.normalizeDigits(input.value).replace(/[^1-9]/g,'').slice(0,1);$('review-grid').append(input);});showImageReview();$('ocr-status').textContent=`Rozpoznano ${values.filter(Boolean).length} cyfr. Sprawdź wynik z obrazkiem. Pola z niepewnym odczytem (${uncertain.size}) mają bursztynowe tło.`;}catch(err){$('ocr-status').textContent='Rozpoznawanie nie powiodło się. '+err.message;}finally{if(worker)await worker.terminate();if(fallbackWorker)await fallbackWorker.terminate();ocrBusy=false;imageWindow.close.disabled=false;$('recognize').disabled=false;document.querySelectorAll('#image-dialog input,#retake-photo,#rotate-photo-left,#rotate-photo-right,#reset-photo-angle').forEach(e=>e.disabled=false);}};
+$('apply-image').onclick=()=>{const data=empty();data.values=[...$('review-grid').children].map(x=>Number(x.value)||0);$('image-dialog').close();replace(data,'Wczytano sprawdzoną planszę z obrazka.',undefined,imageOpener);};
 save();
 render();
 
@@ -116,7 +178,14 @@ positionEntryControls();
 const toolbarMenus=[...document.querySelectorAll('.toolbar-menu')];
 function closeToolbarMenus(){toolbarMenus.forEach(menu=>menu.open=false);}
 for(const menu of toolbarMenus)menu.addEventListener('toggle',()=>{if(menu.open)toolbarMenus.filter(other=>other!==menu).forEach(other=>other.open=false);});
-document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{closeToolbarMenus();$(button.dataset.action).click();if(button.dataset.action==='hint-technique'){$('hint-name').focus();}}));
+document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>{
+ const action = button.dataset.action;
+ const opener = button.closest('.toolbar-menu')?.querySelector('summary') ?? button;
+ closeToolbarMenus();
+ if (Object.hasOwn(importActions, action)) importActions[action](opener);
+ else $(action).click();
+ if (action === 'hint-technique') $('hint-name').focus();
+}));
 $('clue-lock').addEventListener('click',event=>{
  const menu=event.currentTarget.closest('.toolbar-menu');
  menu.open=false;
