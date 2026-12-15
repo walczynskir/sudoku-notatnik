@@ -1,3 +1,7 @@
+## 1.49.22
+
+- Podglądy planszy używają wspólnego kadru i wyższego pasa koloru.
+
 ## 1.49.21
 
 - A+ powiększa etykiety trybu wpisywania, czyszczenia pola i importu planszy także w motywach z kompaktowymi kontrolkami.

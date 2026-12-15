@@ -66,8 +66,13 @@ const galleryPuzzle = [
   '060000280', '000419005', '000080079'
 ].join('');
 function previewBoard(theme) {
+  const scene = document.createElement('span');
+  scene.className = 'gc-theme-preview-scene gc-gallery-sudoku';
+  scene.dataset.gcPalette = theme;
+  scene.inert = true;
   const board = document.createElement('span');
   board.className = 'gc-gallery-sudoku-grid';
+  board.dir = 'ltr';
   for (const [index, digit] of Array.from(galleryPuzzle).entries()) {
     const selected = index === 40;
     if (digit === '0' && !selected) continue;
@@ -78,7 +83,8 @@ function previewBoard(theme) {
     else cell.textContent = digit;
     board.append(cell);
   }
-  return GamesChestThemeGallery.scene({ theme, image: catalogue.pictures[theme], layout: 'sudoku', items: [board] });
+  scene.append(board);
+  return scene;
 }
 function openGallery(trigger) {
   const active = current === 'contrast' ? previousTheme : current;
