@@ -1,3 +1,4 @@
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=0.99.0';
 (() => {
   const button = document.getElementById('fullscreen');
   const root = document.documentElement;
@@ -37,7 +38,6 @@
     if (compact() === open) return;
     if (open) previousScroll = scrollY;
     document.body.classList.toggle('sudoku-fullscreen', open);
-    document.body.toggleAttribute('data-gc-page-fullscreen', open);
     positionEntryControls();
     document.getElementById(open ? 'fullscreen-hint' : 'hint-home').append(hintResult);
     hintReveal.textContent = open ? 'Pokaż pola' : 'Pokaż pola i wyjaśnienie ruchu';
@@ -55,29 +55,12 @@
     }
   }
 
-  button.addEventListener('click', async () => {
-    if (compact()) {
-      if (document.fullscreenElement === root) {
-        try { await document.exitFullscreen(); } catch {}
-      }
-      setLayout(false);
-      return;
-    }
-    setLayout(true);
-    if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) return;
-    try { await root.requestFullscreen?.(); } catch {
-      // The compact layout also works when the browser disallows native fullscreen.
-    }
-  });
-  document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) setLayout(false);
-    else fitBoard();
-  });
+  bindGamePageFullscreen(document.body, { onChange: setLayout });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || document.fullscreenElement ||
         !compact() || document.querySelector('dialog[open]')) return;
     event.preventDefault();
-    setLayout(false);
+    button.click();
     GamesChestToolbar.focus(button);
   });
   window.addEventListener('resize', fitBoard);

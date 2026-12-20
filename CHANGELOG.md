@@ -1,3 +1,7 @@
+## 1.50.0
+
+- Na obsługiwanych urządzeniach gra uruchomiona z ikony korzysta z całego ekranu. Przycisk ⛶ przełącza między stroną gry a samą rozgrywką.
+
 ## 1.49.24
 
 - Czytelniejszy tekst pomocniczy w Ustawieniach i oknie „Jak grać?”.
