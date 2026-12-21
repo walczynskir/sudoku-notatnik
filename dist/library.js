@@ -21,11 +21,14 @@ api.setAutoNotes=value=>{if(typeof value!=='boolean')return false;autoNotes=valu
 api.getAutoNotes=()=>autoNotes;
 const pickerLevels=preview?previewLevels.map(l=>l.id):levels;
 if(preview){
- const tile=(l,i)=>`<label class="difficulty-choice"><input type="radio" name="library-difficulty" id="library-level-${l.id}" value="${l.id}" ${l.id==='gentle'?'checked':''}><span class="difficulty-tile gc-new-game-dialog__option"><span class="difficulty-bars gc-new-game-dialog__option-accent" aria-hidden="true">${'●'.repeat(i+1)}</span><span>${l.label}</span><small>${l.description}</small><small class="difficulty-progress" id="library-progress-${l.id}" hidden><span id="library-progress-${l.id}-label" class="difficulty-progress-label"></span><span aria-hidden="true">✓ <bdi id="library-progress-${l.id}-value" dir="ltr"></bdi></span></small></span></label>`;
+ const tile=(l,i)=>`<label class="difficulty-choice"><input type="radio" name="library-difficulty" id="library-level-${l.id}" value="${l.id}" ${l.id==='gentle'?'checked':''}><span class="difficulty-tile gc-new-game-dialog__option"><span class="difficulty-bars gc-new-game-dialog__option-accent" aria-hidden="true">${'●'.repeat(i+1)}</span><span>${l.label}</span><small data-gc-option-status class="difficulty-progress" id="library-progress-${l.id}" hidden><span id="library-progress-${l.id}-label" class="difficulty-progress-label"></span><span aria-hidden="true">✓ <bdi id="library-progress-${l.id}-value" dir="ltr"></bdi></span></small></span></label>`;
  const fieldset=dialog.querySelector('.difficulty-picker');
  fieldset.classList.add('technique-picker');
  fieldset.innerHTML=`
-  <legend>Poziom trudności</legend>
+  <legend><span data-gc-info-for="difficulty-info"><span>Poziom trudności</span></span></legend>
+  <div id="difficulty-info" class="setting-description" hidden>
+   ${previewLevels.map(l=>`<p><strong>${l.label}</strong> · <span>${l.description}</span></p>`).join('')}
+  </div>
   <div class="difficulty-options">${previewLevels.slice(0,4).map(tile).join('')}</div>
   <section class="advanced-levels" aria-labelledby="library-advanced-title">
    <h3 id="library-advanced-title">Szukasz ekstremalnego wyzwania?</h3>
