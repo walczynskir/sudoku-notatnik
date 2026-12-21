@@ -1,3 +1,7 @@
+## 1.50.1
+
+- Gra sprawdza manifest instalacji w sieci. Bez dostępu do sieci korzysta z ostatniej poprawnej kopii.
+
 ## 1.50.0
 
 - Na obsługiwanych urządzeniach gra uruchomiona z ikony korzysta z całego ekranu. Przycisk ⛶ przełącza między stroną gry a samą rozgrywką.

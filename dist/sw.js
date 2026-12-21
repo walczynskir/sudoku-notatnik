@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.50.0';
+const cacheName = cachePrefix + '1.50.1';
 const scope = self.registration.scope;
 const assetNames = [
 
@@ -111,6 +111,7 @@ const assetNames = [
   "vendor/games-chest-ui/beach.webp",
   "vendor/games-chest-ui/copper-portrait.webp",
   "vendor/games-chest-ui/copper-table.webp",
+  "vendor/games-chest-ui/pwa-manifest.js",
   "vendor/games-chest-ui/game-install.js",
   "vendor/games-chest-ui/game-update.js",
   "vendor/games-chest-ui/game-update.css",
@@ -197,7 +198,11 @@ self.addEventListener('message', event => {
   if (event.data === 'game-update-version') event.ports[0]?.postMessage(cacheName.slice(cachePrefix.length));
 });
 
+importScripts('./vendor/games-chest-ui/pwa-manifest.js');
+const handleManifest = self.createGameManifestHandler(cacheName, assetNames);
+
 self.addEventListener('fetch', event => {
+  if (handleManifest(event)) return;
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.href === new URL('version.json?check-update=1', scope).href) return;
