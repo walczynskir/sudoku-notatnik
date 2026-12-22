@@ -1,95 +1,71 @@
-(function(root) {
-'use strict';
+import { mountGameClock, formatGameTime } from './vendor/games-chest-ui/game-clock.js';
 
-function createTimer(now) {
- const newAttempt = partial => ({ms:0, partial, candidates:false, singles:0, hint:false, errors:false, edited:false, puzzle:null, finished:false, paused:false});
- let attempt = null;
- let started = null;
- let visible = false;
- const elapsed = () => attempt ? attempt.ms + (started === null ? 0 : Math.max(0, Math.floor(now() - started))) : 0;
- function pause() {
-  if (attempt) attempt.ms = elapsed();
-  started = null;
- }
- function resume() {
-  if (visible && attempt && !attempt.finished && !attempt.paused && started === null) started = now();
- }
+// Keep the original flat Sudoku save format. The clock owns all elapsed time
+// and pause state. Sudoku owns the puzzle identity and use of assistance.
+export function createSolveTimer(mount) {
+ const metadata = () => ({ candidates:false, singles:0, hint:false, errors:false, edited:false, puzzle:null });
+ let flags = metadata();
+ let clock;
  return {
-  restore(saved, hasBoard, solved) {
-   if (saved && Number.isSafeInteger(saved.ms) && saved.ms >= 0) {
-    attempt = {...newAttempt(true), ...saved};
-   }
-   else if (hasBoard && !solved) attempt = newAttempt(true);
-   resume();
+  restore(saved, hasBoard, solved, onCheckpoint, onPauseChange) {
+   const valid = saved && Number.isSafeInteger(saved.ms) && saved.ms >= 0;
+   flags = valid ? {...metadata(), ...saved} : metadata();
+   // An old completed board without a measurement must not acquire a time.
+   clock = mount({ saved: valid ? saved : null, started: hasBoard && !solved, onCheckpoint, onPauseChange });
   },
   reset(puzzle = null) {
-   attempt = puzzle ? {...newAttempt(false), puzzle} : null;
-   started = null;
+   flags = {...metadata(), puzzle};
+   clock.reset();
   },
-  setVisible(value) {
-   visible = value;
-   if (visible) resume();
-   else pause();
-  },
-  togglePause() {
-   if (!attempt || attempt.finished) return false;
-   attempt.paused = !attempt.paused;
-   if (attempt.paused) pause();
-   else resume();
-   return true;
-  },
-  get paused() { return Boolean(attempt?.paused); },
+  get paused() { return clock.paused; },
   update(hasBoard, solved, errors) {
-   if (!attempt && hasBoard && !solved) attempt = newAttempt(false);
-   if (!attempt || attempt.finished || attempt.paused) return false;
-   resume();
-   if (errors) attempt.errors = true;
-   if (!solved) return false;
-   pause();
-   attempt.finished = true;
-   return true;
+   const current = clock.snapshot();
+   if (current?.finished || clock.paused) return false;
+   if (!current) {
+    if (!flags.puzzle && (!hasBoard || solved)) return false;
+    clock.start();
+   }
+   if (errors) flags.errors = true;
+   return solved && clock.finish();
   },
   use(tool, count = 0) {
-   if (!attempt || attempt.finished || attempt.paused) return;
-   if (tool === 'singles') attempt.singles += count;
-   else attempt[tool] = true;
+   const current = clock.snapshot();
+   // Automatic notes can be supplied before the first render after reset.
+   if ((!current && !flags.puzzle) || current?.finished || clock.paused) return;
+   if (tool === 'singles') flags.singles += count;
+   else flags[tool] = true;
   },
-  snapshot: () => attempt && {...attempt, ms:elapsed()},
+  snapshot() {
+   const timing = clock.snapshot();
+   return timing && {...flags, ...timing};
+  },
  };
 }
 
-function ranked(result) {
+export function ranked(result) {
  return Boolean(result?.finished && result.puzzle && !(
   result.partial || result.edited || result.candidates || result.singles || result.hint || result.errors
  ));
 }
 
-function formatTime(seconds) {
- const pad = number => String(number).padStart(2, '0');
- const hours = Math.floor(seconds / 3600);
- const minutes = Math.floor(seconds / 60) % 60;
- return hours ? `${hours}:${pad(minutes)}:${pad(seconds % 60)}` : `${minutes}:${pad(seconds % 60)}`;
-}
+export const formatTime = seconds => formatGameTime(seconds * 1000);
 
-if (typeof module !== 'undefined') module.exports = {createTimer, ranked, formatTime};
-if (typeof document === 'undefined') return;
+if (typeof document !== 'undefined') setup(globalThis);
 
-const timer = createTimer(() => performance.now());
+function setup(root) {
 const storage = root.SudokuBackupStorage?.storage || root.localStorage;
 const preview = root.SudokuDifficulty.isPreview(root.location);
 const lastResultKey = preview ? 'sudoku-last-time-preview-v1' : 'sudoku-last-time-v1';
 let lastResult = null;
-let checkpoint;
-let refreshControls;
 try { lastResult = JSON.parse(storage.getItem(lastResultKey) || 'null'); } catch {}
 
-const clock = document.getElementById('solve-clock');
+const host = document.getElementById('solve-clock');
+let clock;
 const resultElement = document.getElementById('solve-result');
 const summary = document.getElementById('solve-times-summary');
-const timeLabel = clock.querySelector('time');
-const pauseButton = document.getElementById('solve-pause');
-const board = document.getElementById('board');
-const pausedControls = ['board', 'entry-controls', 'fullscreen-hint']
+// In A+ the grid can scroll beyond the viewport. Center the cover in the visible area.
+const board = document.querySelector('.board-viewport');
+const pausedControls = ['entry-controls', 'fullscreen-hint']
  .map(id => document.getElementById(id));
 pausedControls.push(document.querySelector('.quick-toolbar'), document.querySelector('.workspace > aside'));
 const translate = text => root.SudokuI18n?.text(text) ?? text;
@@ -119,28 +95,10 @@ function displayResult(container, result) {
  container.replaceChildren(...label, time(Math.floor(result.ms / 1000)), ' · ', describe(result));
 }
 
-function paintClock() {
- const attempt = timer.snapshot();
- clock.hidden = !attempt;
- if (!attempt) return;
- const display = formatTime(Math.floor(attempt.ms / 1000));
- if (timeLabel.textContent !== display) {
-  timeLabel.textContent = display;
-  timeLabel.dateTime = `PT${Math.floor(attempt.ms / 1000)}S`;
- }
-}
-
-function paintPause() {
- const attempt = timer.snapshot();
- pauseButton.hidden = !attempt || attempt.finished;
- const label = translate(timer.paused ? 'Wznów pomiar czasu' : 'Wstrzymaj pomiar czasu');
- if (pauseButton.title !== label) {
-  pauseButton.title = label;
-  pauseButton.setAttribute('aria-label', label);
- }
+function paintPause(result) {
+ host.hidden = !result;
  document.body.toggleAttribute('data-sudoku-paused', timer.paused);
  for (const element of pausedControls) element.inert = timer.paused;
- if (timer.paused) board.dataset.pauseLabel = translate('Gra wstrzymana');
 }
 
 function paintProgress() {
@@ -165,13 +123,20 @@ function paintProgress() {
  }));
 }
 
+const timer = createSolveTimer(options => {
+ clock = mountGameClock(host, {
+  ...options, cover: board, language: root.SudokuI18n?.language ?? 'pl',
+ });
+ const readout = host.querySelector('time');
+ const button = host.querySelector('button');
+ readout.id = 'solve-clock-readout';
+ button.id = 'solve-pause';
+ button.setAttribute('aria-describedby', readout.id);
+ return clock;
+});
+
 root.SudokuSolveTime = {
- restore(saved, hasBoard, solved, saveCheckpoint, onPauseChange) {
-  checkpoint = saveCheckpoint;
-  refreshControls = onPauseChange;
-  timer.restore(saved, hasBoard, solved);
-  timer.setVisible(!document.hidden);
- },
+ restore: timer.restore,
  reset: timer.reset,
  get paused() { return timer.paused; },
  use: timer.use,
@@ -184,8 +149,7 @@ root.SudokuSolveTime = {
    lastResult = result;
    try { storage.setItem(lastResultKey, JSON.stringify(lastResult)); } catch {}
   }
-  paintClock();
-  paintPause();
+  paintPause(result);
   if (solved && result?.finished) {
    if (resultElement.hidden || finished) displayResult(resultElement, result);
   }
@@ -196,27 +160,10 @@ root.SudokuSolveTime = {
  paintProgress,
 };
 
-pauseButton.addEventListener('click', () => {
- if (!timer.togglePause()) return;
- checkpoint?.();
- refreshControls?.();
- pauseButton.focus({preventScroll:true});
-});
-
-function syncVisibility(visible) {
- timer.setVisible(visible);
- paintClock();
- if (!visible) checkpoint?.();
-}
-document.addEventListener('visibilitychange', () => syncVisibility(!document.hidden));
-root.addEventListener('pagehide', () => syncVisibility(false));
-root.addEventListener('pageshow', () => syncVisibility(!document.hidden));
-setInterval(paintClock, 1000);
-setInterval(() => { if (!document.hidden && !timer.paused && timer.snapshot()?.finished === false) checkpoint?.(); }, 15000);
 document.addEventListener('sudoku-language-change', () => {
- paintPause();
+ clock.setLanguage(root.SudokuI18n.language);
  const result = timer.snapshot();
  if (!resultElement.hidden) displayResult(resultElement, result);
  if (document.getElementById('progress-dialog')?.open) paintProgress();
 });
-})(globalThis);
+}

@@ -30,6 +30,8 @@ Od wersji 1.22.0 cele dzienne, kolekcje setek i album 12 plakietek są dostępne
 
 ## Czas rozwiązania
 
+Od wersji 1.50.3 pomiar, pauzę i wznowienie obsługuje wspólny moduł `game-clock` z Games Chest UI. Sudoku nadal ustala początek próby, użycie pomocy i kwalifikację wyników. Format zapisu i klucze danych pozostają bez zmian.
+
 Licznik przy planszy mierzy czas od wczytania łamigłówki albo od pierwszej cyfry na pustej planszy. Pomiar zatrzymuje się po poprawnym rozwiązaniu, po ukryciu karty i po jej zamknięciu. Przycisk obok licznika wstrzymuje pomiar i zasłania planszę. Ponowne naciśnięcie odkrywa planszę i wznawia pomiar od zapisanego czasu. Starsza, rozpoczęta plansza pokazuje czas od wznowienia.
 
 W „Moich postępach” są ostatni wynik z informacją o użytych narzędziach oraz rekordy bez pomocy według poziomu. Dla każdej planszy z biblioteki, w tym łamigłówki dnia, zapisujemy najlepszy pełny czas bez automatycznych kandydatów, automatycznego wpisywania cyfr, podpowiedzi techniki i oznaczania błędów. Ręczne notatki są dozwolone. Zasady zdobywania plakietek opisano w [dokumentacji poziomów](docs/POZIOMY-PODGLAD.md).
@@ -99,3 +101,7 @@ W ustawieniach wybierz **Eksportuj kopię**, aby przenieść konfigurację, uko�
 ## Wspólna galeria motywów
 
 Gotowa gra w `dist/` zawiera galerię, palety i ilustracje z pakietu `@games-chest/ui`. Komplet tych plików generuje `npm run sync:ui` do świeżego katalogu `dist/vendor/games-chest-ui`. Przypięty commit pakietu zapisują `package.json`, `package-lock.json` i manifest publikacji. Pobrany pakiet można sprawdzić poleceniem `npm run check:ui`. `npm run test:gallery` uruchamia test przeglądarkowy po zainstalowaniu przeglądarki poleceniem `npx playwright install chromium`.
+
+### Test zegara
+
+Po instalacji zależności i przeglądarek uruchom `npm run test:clock -- chromium` oraz `npm run test:clock -- webkit`. Dla lokalnego Chrome ustaw `GC_BROWSER_CHANNEL=chrome` tylko przy pierwszym poleceniu. Zmienna `SUDOKU_PREVIOUS_DIST` może wskazywać katalog `dist` poprzedniego wydania, aby rozpocząć i wstrzymać partię w starszej wersji. Test wznawia ją w bieżącym wydaniu, sprawdza wyniki z pomocą i bez pomocy, A+, RTL, obrót, pełny ekran oraz powrót do ręcznie wpisywanej planszy bez połączenia z serwerem.

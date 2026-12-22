@@ -47,7 +47,7 @@ html[data-theme] .sudoku-fullscreen #entry-controls .keypad {
     gap: 4px 12px;
     align-items: start;
   }
-  .sudoku-fullscreen .board-panel > :not(.board-scroll, #mobile-entry-slot, #fullscreen-hint) { grid-column: 1 / -1; }
+  .sudoku-fullscreen .board-panel > :not(.board-viewport, #mobile-entry-slot, #fullscreen-hint) { grid-column: 1 / -1; }
   .sudoku-fullscreen #fullscreen-hint { grid-column: 2; }
   html[data-theme] .sudoku-fullscreen #entry-controls .keypad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

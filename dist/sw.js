@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.50.2';
+const cacheName = cachePrefix + '1.50.3';
 const scope = self.registration.scope;
 const assetNames = [
 
@@ -14,6 +14,8 @@ const assetNames = [
   "welcome-content.js",
   "app.js",
   "solve-time.js",
+  "vendor/games-chest-ui/game-clock.css",
+  "vendor/games-chest-ui/game-clock.js",
   "apple-touch-icon.png",
   "aurora.css",
   "camera.js",

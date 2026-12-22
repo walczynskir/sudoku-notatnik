@@ -1,7 +1,21 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {createTimer, ranked, formatTime} = require('../dist/solve-time.js');
+const {createSolveTimer, ranked, formatTime} = require('../dist/solve-time.js');
 const backup = require('../dist/progress-backup.js');
+
+const {createGameClock} = require('../dist/vendor/games-chest-ui/game-clock.js');
+
+function createTimer(now) {
+ const model = createGameClock(now);
+ const timer = createSolveTimer(({saved, started}) => {
+  model.restore(saved, {started});
+  return model;
+ });
+ timer.restore(null, false, false);
+ timer.setVisible = model.setVisible;
+ timer.togglePause = model.togglePause;
+ return timer;
+}
 
 const puzzle = {id:'1234567890abcdef', level:'starter'};
 

@@ -32,6 +32,8 @@
 
 # Wydania Sudoku
 
+- Pomiar, pauzę i maskę planszy podłączaj przez moduł `game-clock` Games Chest UI. W `solve-time.js` zachowuj zasady kwalifikacji rekordu, metadane pomocy, te same klucze i format czasu. Kolejność ładowania modułu przed `app.js` jest istotna dla odtworzenia partii. Przed zmianami zegara i po nich sprawdzaj testy z `tests/solve-time.test.cjs` i oba silniki opisane w [teście zegara](README.md#test-zegara).
+
 - Przed zmianami i publikacją pobierz aktualny `main` z repozytorium źródłowego i porównaj go z lokalnymi zmianami. GitHub Pages publikuje `dist/` bezpośrednio z tego repozytorium przez GitHub Actions.
 - Zachowaj wspólny identyfikator witryny Umami Games Chest i tag `sudoku` dla `rsudoku.pl`.
 - Jeśli aktualizacja gry wymaga zmiany wpisu katalogowego, przekaż konkretną zmianę w wątku Games Chest.

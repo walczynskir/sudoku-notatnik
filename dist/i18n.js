@@ -30,7 +30,7 @@ function text(source,lang=language,depth=0){
 const api={languages,resolveLanguage,text,get language(){return language;}};root.SudokuI18n=api;if(typeof module!=='undefined')module.exports=api;
 if(typeof document==='undefined')return;
 const originalText=new WeakMap(),originalAttributes=new WeakMap();
-const localizedGallery='.gc-game-header__language, .gc-theme-gallery, #theme-trigger, .gc-toolbar-panel, .gc-toolbar-more, .gc-new-game, .gc-new-game-dialog__close, [data-gc-dialog-cancel]';
+const localizedGallery='#solve-clock, .gc-game-header__language, .gc-theme-gallery, #theme-trigger, .gc-toolbar-panel, .gc-toolbar-more, .gc-new-game, .gc-new-game-dialog__close, [data-gc-dialog-cancel]';
 function translateNode(node){
  const value=node.nodeValue;if(!value?.trim()||node.parentElement?.closest('script,style,textarea,#language-select,[translate="no"]'))return;
  const saved=originalText.get(node),source=saved&&value===saved.translated?saved.source:value;
@@ -60,7 +60,7 @@ if(select){
 }
 apply();document.dispatchEvent(new Event('sudoku-language-change'));let queued=false;
 new MutationObserver(records=>{
- if(queued||records.every(({target})=>(target.nodeType===Node.ELEMENT_NODE?target:target.parentElement)?.closest(localizedGallery + ', #solve-clock time')))return;
+ if(queued||records.every(({target})=>(target.nodeType===Node.ELEMENT_NODE?target:target.parentElement)?.closest(localizedGallery)))return;
  queued=true;
  queueMicrotask(()=>{queued=false;apply();});
 }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});

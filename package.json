@@ -1,7 +1,7 @@
 {
   "name": "sudoku-notatnik",
   "private": true,
-  "version": "1.50.2",
+  "version": "1.50.3",
   "gamesChestUI": {
     "pageLayout": {
       "panelSelector": ".board-panel[data-gc-game-panel]",
@@ -10,7 +10,7 @@
     "game": "sudoku-notatnik",
     "site": "dist",
     "output": "dist/vendor/games-chest-ui",
-    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog",
+    "modules": "theme-gallery,contrast-control,game-toolbar,new-game-dialog,game-panel,game-header,pwa,welcome,settings,footer,game-page,credits-page,credits-notices,victory,backup,progress-overview,help-dialog,catalog,game-clock",
     "footer": {
       "versionId": "app-version",
       "versionLabel": "Wersja",
@@ -19,6 +19,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "test:clock": "node tests/clock-browser.cjs",
     "sync:ui": "node node_modules/@games-chest/ui/bin/game-ui.mjs sync",
     "check:ui": "node node_modules/@games-chest/ui/bin/game-ui.mjs check",
     "test:gallery": "node node_modules/@games-chest/ui/bin/game-ui.mjs test-gallery",
@@ -26,7 +27,7 @@
     "build:offline": "node node_modules/@games-chest/ui/bin/game-ui.mjs build-offline"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#04c3feddc0c7498d8c99be3220b2b6eb10c32db5",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#958a8ba55574e28896bf56bb1b4603ecf0f56820",
     "playwright": "1.58.2"
   }
 }

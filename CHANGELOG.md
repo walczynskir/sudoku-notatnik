@@ -1,3 +1,8 @@
+## 1.50.3
+
+- Wspólny zegar Games Chest UI z przyciskiem pauzy i wznowienia. Zachowano rozpoczęte próby, rekordy bez pomocy i zasady pomiaru.
+- Przy powiększeniu A+ komunikat pauzy jest wyśrodkowany w widocznej części planszy, także w językach pisanych od prawej do lewej.
+
 ## 1.50.2
 
 - Wspólna obsługa objaśnień opcji pod ⓘ i zwijanie ich przy zamykaniu okna.
