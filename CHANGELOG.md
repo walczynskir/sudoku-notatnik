@@ -1,3 +1,7 @@
+## 1.51.1
+
+- Filtr poziomu w historii ukończonych łamigłówek pokazuje wszystkie opcje jako przyciski radiowe.
+
 ## 1.51.0
 
 - „Moje postępy” zawierają historię ukończonych sudoku z filtrem poziomu, datą pierwszego ukończenia i rekordem czasu bez pomocy. Z historii można ponownie ułożyć wybraną planszę.

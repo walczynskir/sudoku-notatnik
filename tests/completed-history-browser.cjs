@@ -52,7 +52,12 @@ async function verify(browser, url) {
  const progress = page.locator('#my-progress');
  const details = page.locator('.completed-history');
  const rows = details.locator('.completed-history__list > li');
- const filter = details.locator('select');
+ const filter = details.locator('.completed-history__filter');
+ const radio = value => filter.locator(`input[value="${value}"]`);
+ const selectLevel = async value => {
+  await radio(value).locator('..').tap();
+  assert.ok(await radio(value).isChecked());
+ };
  const confirmation = page.locator('#confirm-dialog');
  const state = () => page.evaluate(() => JSON.parse(localStorage['sudoku-notatnik-v1']));
  const showing = id => rows.filter({ hasText:'#'+id });
@@ -63,8 +68,8 @@ async function verify(browser, url) {
   await details.waitFor();
   if (await details.getAttribute('open') === null) await details.locator('summary').tap();
   await page.waitForFunction(() => {
-   const select = document.getElementById('completed-level');
-   return select.options.length > 1 && !select.disabled;
+   const group = document.querySelector('.completed-history__filter');
+   return group.querySelectorAll('input').length > 1 && !group.disabled;
   });
  };
  const close = async () => {
@@ -92,10 +97,17 @@ async function verify(browser, url) {
 
  try {
   await page.goto(url);
-  if(live)assert.equal((await page.locator('#app-version').textContent()).trim(),'v1.51.0');
+  if(live)assert.equal((await page.locator('#app-version').textContent()).trim(),'v1.51.1');
   await start();
   const previous = await state();
   await open();
+  assert.equal(await filter.getByRole('radio').count(),7);
+  assert.ok(await radio('').isChecked());
+  await radio('').press('ArrowDown');
+  assert.ok(await radio('starter').isChecked());
+  assert.equal(await radio('starter').evaluate(input=>document.activeElement===input),true);
+  assert.equal(await radio('starter').evaluate(input=>getComputedStyle(input.parentElement).outlineStyle),'solid');
+  await selectLevel('');
   assert.equal(await rows.count(),15);
   assert.match(await rows.first().innerText(), new RegExp(recordId));
   assert.equal(await showing(recordId).locator('time').getAttribute('datetime'),dates[recordId].date);
@@ -104,13 +116,13 @@ async function verify(browser, url) {
   await details.locator('[data-history-more]').press('Enter');
   await waitForCount('.completed-history__list > li',18);
   assert.equal(await showing(unavailable).locator('button').count(),0);
-  await filter.selectOption('advanced');
+  await selectLevel('advanced');
   assert.match(await details.locator('[role=status]').innerText(), /Brak ukończonych/);
-  await filter.selectOption('gentle');
+  await selectLevel('gentle');
   assert.equal(await rows.count(),1);
   assert.match(await showing(legacyId).innerText(), /1:29/);
   assert.match(await showing(legacyId).innerText(), /Brak daty/);
-  await filter.selectOption('starter');
+  await selectLevel('starter');
   await showing(recordId).locator('button').tap();
   await confirmation.waitFor();
   await page.locator('#confirm-no').tap();
@@ -118,6 +130,7 @@ async function verify(browser, url) {
   await page.waitForFunction(() => document.activeElement?.id === 'my-progress');
 
   await open();
+  assert.ok(await radio('starter').isChecked());
   await replay(recordId,true);
   const restarted = await state();
   assert.equal(restarted.values.join(''),original.givens);
@@ -139,7 +152,7 @@ async function verify(browser, url) {
   const newId = await page.evaluate(() => SudokuSolveTime.snapshot().puzzle.id);
   await finish(42);
   await open();
-  await filter.selectOption('');
+  await selectLevel('');
   assert.match(await rows.first().innerText(),new RegExp(newId));
   assert.equal(await rows.first().locator('time').count(),1);
   assert.match(await showing(recordId).innerText(), /0:20/);
@@ -152,13 +165,15 @@ async function verify(browser, url) {
   });
   await page.setViewportSize({width:320,height:640});
   await open();
-  await filter.selectOption('starter');
+  await selectLevel('starter');
   assert.equal(await page.locator('html').getAttribute('dir'),'rtl');
   assert.equal(await page.locator('html').getAttribute('data-text-size'),'large');
   assert.equal(await details.locator('summary').innerText(),'الألغاز المكتملة');
   for(const [width,height] of [[320,640],[568,300]]){
    await page.setViewportSize({width,height});
    assert.ok(await details.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   assert.ok(await filter.locator('label').evaluateAll(labels=>labels.every(label=>
+    label.getBoundingClientRect().height>=44&&label.scrollWidth<=label.clientWidth+1)));
   }
   await close();
   if(!live){
@@ -167,7 +182,7 @@ async function verify(browser, url) {
    if(engine==='chromium')await context.setOffline(true);
    await page.reload();
    await open();
-   await filter.selectOption('gentle');
+   await selectLevel('gentle');
    await replay(legacyId,false);
    assert.equal(await page.evaluate(() => SudokuSolveTime.snapshot().puzzle.id),legacyId);
   }

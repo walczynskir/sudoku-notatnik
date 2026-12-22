@@ -98,16 +98,19 @@ const completedHistory=document.createElement('details');
 completedHistory.className='completed-history';
 completedHistory.innerHTML=`
  <summary>Ukończone łamigłówki</summary>
- <div class="completed-history__filter">
-  <label for="completed-level">Poziom trudności</label>
-  <select id="completed-level"><option value="">Wszystkie poziomy</option></select>
- </div>
+ <fieldset class="completed-history__filter" disabled>
+  <legend>Poziom trudności</legend>
+  <div class="completed-history__choices">
+   <label class="completed-history__all"><input type="radio" name="completed-level" value="" checked><span>Wszystkie poziomy</span></label>
+  </div>
+ </fieldset>
  <p class="completed-history__status" role="status" hidden></p>
  <button class="gc-dialog-button" type="button" data-history-retry hidden>Spróbuj ponownie</button>
  <ul class="completed-history__list" role="list"></ul>
  <button class="gc-dialog-button" type="button" data-history-more hidden>Pokaż więcej</button>`;
 dialog.querySelector('.progress-details').before(completedHistory);
-const historyLevel=completedHistory.querySelector('select');
+const historyLevel=completedHistory.querySelector('fieldset');
+const historyChoices=historyLevel.querySelector('.completed-history__choices');
 const historyList=completedHistory.querySelector('ul');
 const historyStatus=completedHistory.querySelector('[role="status"]');
 const historyMore=completedHistory.querySelector('[data-history-more]');
@@ -167,7 +170,8 @@ function historyRow(entry,dates){
  return row;
 }
 function paintHistory(retainRows=false){
- const entries=historyEntries.filter(entry=>!historyLevel.value||entry.level===historyLevel.value);
+ const level=historyLevel.querySelector('input:checked').value;
+ const entries=historyEntries.filter(entry=>!level||entry.level===level);
  const dates=new Intl.DateTimeFormat(root.SudokuI18n?.language||'pl',{dateStyle:'medium'});
  if(!retainRows)historyList.replaceChildren();
  for(const entry of entries.slice(historyList.childElementCount,historyLimit))historyList.append(historyRow(entry,dates));
@@ -176,8 +180,18 @@ function paintHistory(retainRows=false){
 }
 async function refreshHistory(){
  if(historyLoading||!completedHistory.open||!root.SudokuLibrary)return;
- if(historyLevel.options.length===1){
-  for(const [id,name] of Object.entries(root.SudokuLibrary.levelNames))historyLevel.add(new Option(name,id));
+ if(historyChoices.childElementCount===1){
+  for(const [id,name] of Object.entries(root.SudokuLibrary.levelNames)){
+   const label=document.createElement('label');
+   const radio=document.createElement('input');
+   const caption=document.createElement('span');
+   radio.type='radio';
+   radio.name='completed-level';
+   radio.value=id;
+   caption.textContent=name;
+   label.append(radio,caption);
+   historyChoices.append(label);
+  }
  }
  historyLoading=true;
  historyLevel.disabled=true;
