@@ -157,6 +157,7 @@ root.SudokuSolveTime = {
   return finished || Boolean(result?.errors && !alreadyChecked);
  },
  ranked,
+ formatTime,
  paintProgress,
 };
 

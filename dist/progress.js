@@ -94,7 +94,138 @@ const collectionRewardCards=(root.SudokuTheme?.collectionRewards||[]).map(({id,n
  return {goal,meter,status,choose};
 });
 document.body.append(dialog);
-const paintProgress = root.GamesChestProgressOverview.mount({ trigger: button, dialog, beforeOpen: paint });
+const completedHistory=document.createElement('details');
+completedHistory.className='completed-history';
+completedHistory.innerHTML=`
+ <summary>Ukończone łamigłówki</summary>
+ <div class="completed-history__filter">
+  <label for="completed-level">Poziom trudności</label>
+  <select id="completed-level"><option value="">Wszystkie poziomy</option></select>
+ </div>
+ <p class="completed-history__status" role="status" hidden></p>
+ <button class="gc-dialog-button" type="button" data-history-retry hidden>Spróbuj ponownie</button>
+ <ul class="completed-history__list" role="list"></ul>
+ <button class="gc-dialog-button" type="button" data-history-more hidden>Pokaż więcej</button>`;
+dialog.querySelector('.progress-details').before(completedHistory);
+const historyLevel=completedHistory.querySelector('select');
+const historyList=completedHistory.querySelector('ul');
+const historyStatus=completedHistory.querySelector('[role="status"]');
+const historyMore=completedHistory.querySelector('[data-history-more]');
+const historyRetry=completedHistory.querySelector('[data-history-retry]');
+const historyPageSize=15;
+let historyEntries=[],historyLimit=historyPageSize,historyLoading=false,replayRequest;
+
+function setHistoryStatus(text=''){
+ historyStatus.textContent=text;
+ historyStatus.hidden=!text;
+}
+function historyRow(entry,dates){
+ const row=document.createElement('li');
+ row.tabIndex=-1;
+ const title=document.createElement('strong');
+ const id=document.createElement('bdi');
+ id.dir='ltr';
+ id.textContent='#'+entry.id;
+ title.append('Sudoku ',id);
+ const metadata=document.createElement('dl');
+ const add=(label,value)=>{
+  const term=document.createElement('dt'),data=document.createElement('dd');
+  term.textContent=label;
+  data.append(value);
+  metadata.append(term,data);
+ };
+ let date='Brak daty';
+ if(entry.date){
+  date=document.createElement('time');
+  date.dateTime=entry.date;
+  date.textContent=dates.format(dateFromKey(entry.date));
+  date.translate=false;
+ }
+ let time='Brak rekordu';
+ if(entry.seconds!==undefined){
+  time=document.createElement('bdi');
+  time.dir='ltr';
+  time.textContent=root.SudokuSolveTime.formatTime(entry.seconds);
+ }
+ add('Poziom trudności',root.SudokuLibrary.levelNames[entry.level]??'Nieznany poziom');
+ add('Pierwsze ukończenie',date);
+ add('Najlepszy czas bez pomocy',time);
+ row.append(title,metadata);
+ if(entry.canReplay){
+  const replay=document.createElement('button');
+  replay.type='button';
+  replay.className='gc-dialog-button';
+  replay.textContent='Zagraj ponownie';
+  replay.setAttribute('aria-label',`Zagraj ponownie w sudoku ${entry.id}`);
+  replay.onclick=()=>replayCompleted(entry.id);
+  row.append(replay);
+ }else{
+  const unavailable=document.createElement('p');
+  unavailable.textContent='Plansza niedostępna w bibliotece.';
+  row.append(unavailable);
+ }
+ return row;
+}
+function paintHistory(retainRows=false){
+ const entries=historyEntries.filter(entry=>!historyLevel.value||entry.level===historyLevel.value);
+ const dates=new Intl.DateTimeFormat(root.SudokuI18n?.language||'pl',{dateStyle:'medium'});
+ if(!retainRows)historyList.replaceChildren();
+ for(const entry of entries.slice(historyList.childElementCount,historyLimit))historyList.append(historyRow(entry,dates));
+ historyMore.hidden=entries.length<=historyLimit;
+ setHistoryStatus(entries.length?'':historyEntries.length?'Brak ukończonych łamigłówek na tym poziomie.':'Brak ukończonych łamigłówek.');
+}
+async function refreshHistory(){
+ if(historyLoading||!completedHistory.open||!root.SudokuLibrary)return;
+ if(historyLevel.options.length===1){
+  for(const [id,name] of Object.entries(root.SudokuLibrary.levelNames))historyLevel.add(new Option(name,id));
+ }
+ historyLoading=true;
+ historyLevel.disabled=true;
+ historyRetry.hidden=historyMore.hidden=true;
+ historyList.replaceChildren();
+ setHistoryStatus('Wczytywanie biblioteki…');
+ try{
+  historyEntries=await root.SudokuLibrary.completedHistory(tracker.data.records);
+  paintHistory();
+ }catch{
+  historyList.replaceChildren();
+  historyRetry.hidden=false;
+  setHistoryStatus('Nie udało się wczytać biblioteki. Sprawdź internet i spróbuj ponownie.');
+ }finally{
+  historyLevel.disabled=!historyRetry.hidden;
+  historyLoading=false;
+ }
+}
+async function replayCompleted(id){
+ if(replayRequest)return;
+ const request=new AbortController();
+ replayRequest=request;
+ setHistoryStatus('Wczytywanie planszy…');
+ try{
+  const loaded=await root.SudokuLibrary.replay(id,{dialog,opener:button,signal:request.signal});
+  if(!loaded&&!request.signal.aborted){
+   setHistoryStatus('Nie udało się wczytać planszy. Spróbuj ponownie; obecne sudoku pozostaje bez zmian.');
+   historyStatus.scrollIntoView({block:'nearest'});
+  }
+ }finally{
+  if(replayRequest===request)replayRequest=null;
+ }
+}
+historyLevel.onchange=()=>{historyLimit=historyPageSize;paintHistory();};
+historyMore.onclick=()=>{
+ const firstNewRow=historyList.childElementCount;
+ historyLimit+=historyPageSize;
+ paintHistory(true);
+ historyList.children[firstNewRow]?.focus();
+};
+historyRetry.onclick=refreshHistory;
+completedHistory.addEventListener('toggle',()=>{if(dialog.open)refreshHistory();});
+const paintProgress = root.GamesChestProgressOverview.mount({
+ trigger:button,dialog,beforeOpen:paint,onOpen:refreshHistory,onClose(){
+  replayRequest?.abort();
+  replayRequest=null;
+ }
+});
 const statisticsReset=createStatisticsReset('sudoku-statistics-baseline-v1','#progress-dialog .progress-details',
  ()=>({...tracker.summary(),ids:Object.keys(tracker.data.records)}),
  ()=>{if(dialog.open)paint();});
@@ -222,6 +353,6 @@ dialog.querySelector('#daily-goal').onchange=event=>{if(event.target.value==='cu
 dialog.querySelector('#custom-daily-goal').onchange=event=>{const n=Number(event.target.value);if(n<1){dialog.querySelector('.goal-error').textContent='Wpisz liczbę całkowitą od 1 do 99.';return;}setDaily(n);};
 persist();paintLaunch();
 let displayedDay=dateKey();function refreshDay(){if(displayedDay===dateKey())return;displayedDay=dateKey();tracker.setDailyGoal(tracker.daily().target);persist();paintLaunch();if(dialog.open)paint();}document.addEventListener('visibilitychange',refreshDay);setInterval(refreshDay,60000);
-document.addEventListener('sudoku-language-change',()=>{if(dialog.open){const custom=dialog.querySelector('#daily-goal').value==='custom',draft=dialog.querySelector('#custom-daily-goal').value;paint();if(custom){dialog.querySelector('#daily-goal').value='custom';dialog.querySelector('.custom-goal-label').hidden=false;dialog.querySelector('#custom-daily-goal').hidden=false;dialog.querySelector('#custom-daily-goal').value=draft;}}else paintLaunch();});
+document.addEventListener('sudoku-language-change',()=>{if(dialog.open){const custom=dialog.querySelector('#daily-goal').value==='custom',draft=dialog.querySelector('#custom-daily-goal').value;paint();if(completedHistory.open&&!historyLevel.disabled&&!replayRequest)paintHistory();if(custom){dialog.querySelector('#daily-goal').value='custom';dialog.querySelector('.custom-goal-label').hidden=false;dialog.querySelector('#custom-daily-goal').hidden=false;dialog.querySelector('#custom-daily-goal').value=draft;}}else paintLaunch();});
 root.SudokuProgress={refreshTechniqueBadges(){paintLaunch();if(dialog.open)paintBadges();},backupData:()=>structuredClone(tracker.data),restoreBackup(data,completed){for(const key of ['records','goals','awards','dailyGoals','dailyAwards','badges','unlockedThemes','dailyTarget','weeklyTarget'])tracker.data[key]=structuredClone(data[key]);if(tracker.restoreCompleted(completed))persist();knownBadges.clear();for(const badge of tracker.badges().filter(b=>b.earned))knownBadges.add(badge.id);paintLaunch();if(dialog.open)paint();},retrySave(){persist();return storageOK;},get storageAvailable(){return storageOK;},getDailyGoal:()=>tracker.daily().target,setDailyGoal:setDaily,begin(record,dailyDate){tracker.begin(record,dailyDate);persist();},assist(){if(active){tracker.assist(active.id);persist();}},onBoard(record,solved,options={}){active=record;if(!record)return;if(options.errors)tracker.assist(record.id);if(solved)tracker.finish(record);persist();announceBadges();paintLaunch();if(dialog.open)paint();}};
 })(globalThis);

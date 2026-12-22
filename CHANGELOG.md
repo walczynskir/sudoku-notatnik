@@ -1,3 +1,7 @@
+## 1.51.0
+
+- „Moje postępy” zawierają historię ukończonych sudoku z filtrem poziomu, datą pierwszego ukończenia i rekordem czasu bez pomocy. Z historii można ponownie ułożyć wybraną planszę.
+
 ## 1.50.4
 
 - Opisy pod ⓘ rozwijają się po kliknięciu lub dotknięciu i zachowują wysokość okna.

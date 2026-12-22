@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.50.4';
+const cacheName = cachePrefix + '1.51.0';
 const scope = self.registration.scope;
 const assetNames = [
 

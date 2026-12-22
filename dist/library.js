@@ -20,6 +20,8 @@ try{autoNotes=localStorage.getItem('sudoku-library-notes')==='true';}catch{}
 api.setAutoNotes=value=>{if(typeof value!=='boolean')return false;autoNotes=value;let saved=true;try{localStorage.setItem('sudoku-library-notes',String(value));}catch{saved=false;}if(typeof root.Event==='function')document.dispatchEvent?.(new root.Event('sudoku-library-notes-change'));return saved;};
 api.getAutoNotes=()=>autoNotes;
 const pickerLevels=preview?previewLevels.map(l=>l.id):levels;
+const levelNames=preview?Object.fromEntries(previewLevels.map(({id,label})=>[id,label])):labels;
+api.levelNames=levelNames;
 if(preview){
  const tile=(l,i)=>`<label class="difficulty-choice"><input type="radio" name="library-difficulty" id="library-level-${l.id}" value="${l.id}" ${l.id==='gentle'?'checked':''}><span class="difficulty-tile gc-new-game-dialog__option"><span class="difficulty-bars gc-new-game-dialog__option-accent" aria-hidden="true">${'●'.repeat(i+1)}</span><span>${l.label}</span><small data-gc-option-status class="difficulty-progress" id="library-progress-${l.id}" hidden><span id="library-progress-${l.id}-label" class="difficulty-progress-label"></span><span aria-hidden="true">✓ <bdi id="library-progress-${l.id}-value" dir="ltr"></bdi></span></small></span></label>`;
  const fieldset=dialog.querySelector('.difficulty-picker');
@@ -42,7 +44,7 @@ if(preview){
 const levelInputs=pickerLevels.map(level=>$('library-level-'+level));
 function selectedLevel(){return preview?(levelInputs.find(input=>input.checked)?.value||'gentle'):levelSelect.value;}
 for(const input of levelInputs)input.onchange=()=>{if(input.checked){levelSelect.value=input.value;paintRepeatNotice();}};
-const completed=new Set(),recent=new Map(),cache=new Map();let manifestPromise,manifest=null,epoch=0,current=null;
+const completed=new Set(),recent=new Map(),cache=new Map();let manifestPromise,manifest=null,puzzleLevels,epoch=0,current=null;
 const progressByLevel=new Map();
 const backup=root.SudokuProgressBackup;
 let times={};
@@ -61,6 +63,23 @@ api.bestTimes=()=>{
  for(const [level,seconds] of Object.values(times))best[level]=Math.min(best[level]??Infinity,seconds);
  return best;
 };
+api.completedHistory=async function(records={}){
+ try{readProgress();}catch{}
+ const dates=isolated?{}:records;
+ const ids=new Set([...completed,...Object.keys(dates)]);
+ if(!ids.size)return [];
+ await getManifest();
+ puzzleLevels??=new Map(pickerLevels.flatMap(level=>
+  manifest.levels[level].chunks.flatMap(chunk=>chunk.ids.map(id=>[id,level]))));
+ return [...ids].filter(id=>/^[a-f0-9]{16}$/.test(id)).map(id=>{
+  const record=dates[id],best=times[id],libraryLevel=puzzleLevels.get(id);
+  const knownLevel=preview?record?.techniqueLevel:record?.level;
+  const level=libraryLevel??[knownLevel,best?.[0]].find(value=>pickerLevels.includes(value));
+  const date=record?.date;
+  return {id,level,date:/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date))?date:null,
+   seconds:best?.[1],canReplay:Boolean(libraryLevel)};
+ }).sort((a,b)=>(b.date??'').localeCompare(a.date??''));
+};
 function persist(){try{readProgress();localStorage.setItem(storageKey,JSON.stringify({completed:[...completed],recent:[...recent.values()].slice(-1000),times}));}catch{status.textContent='Postęp nie może być zapisany na tym urządzeniu. Nadal możesz grać.';}}
 function timedPuzzle(record){
  const level=preview?record?.previewLevel:record?.level;
@@ -71,7 +90,7 @@ function recordTime(record,result){
     timedPuzzle(record)?.level!==result.puzzle.level)return false;
  const level=result.puzzle.level,seconds=Math.floor(result.ms/1000),previous=times[record.id];
  if(previous?.[0]===level&&previous[1]<=seconds)return false;
- times[record.id]=[level,seconds];
+ times[record.id]=[level,Math.min(seconds,previous?.[1]??seconds)];
  return true;
 }
 function paintRepeatNotice(){
@@ -137,7 +156,7 @@ async function showPicker(opener){
 openPicker.onclick=()=>showPicker(openPicker);
 quickStart.onclick=()=>{
  const choice=lastChoice();
- return choice?loadPuzzle(choice.isDaily,choice.level):showPicker(quickStart);
+ return choice?loadPuzzle(choice):showPicker(quickStart);
 };
 dialog.addEventListener('close',()=>{epoch++;setBusy(false);});
 const showNewGameDialog=root.GamesChestNewGameDialog.mount(dialog,{sharedWindow:true});
@@ -148,10 +167,10 @@ function openNewGameDialog(opener){
 levelSelect.onchange=paintRepeatNotice;
 document.addEventListener?.('sudoku-language-change',paintLevelProgress);
 
-async function loadPuzzle(isDaily,level=selectedLevel()){
+async function loadPuzzle({isDaily=false,level=selectedLevel(),replay}={}){
  if(start.disabled)return;
- const fromPicker=dialog.open;
- const fillNotes=fromPicker?notesCheckbox.checked:autoNotes;
+ const fromPicker=!replay&&dialog.open;
+ const fillNotes=!replay&&(fromPicker?notesCheckbox.checked:autoNotes);
  const request=++epoch;
  const dailyDate=isDaily?new Date().toISOString().slice(0,10):null;
  setBusy(true);
@@ -160,19 +179,23 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
   const data=await getManifest();
   const entries=data.levels[level].chunks;
   const ids=entries.flatMap(c=>c.ids);
-  const id=isDaily?dailyId(ids,dailyDate):chooseId(ids,completed,Math.random,current?.id);
+  const id=replay?.id??(isDaily?dailyId(ids,dailyDate):chooseId(ids,completed,Math.random,current?.id));
   const chunk=entries.find(c=>c.ids.includes(id));
+  if(!chunk)throw Error('puzzle');
   const records=await getChunk(chunk.file);
   const record=records.find(p=>p.id===id);
   if(!record||!/^[0-9]{81}$/.test(record.givens)||!Number.isFinite(record.rating))throw Error('puzzle');
   if(request!==epoch||(fromPicker&&!dialog.open))return;
-  if(!fromPicker&&document.querySelector('dialog[open]'))return;
+  if(replay){
+   if(replay.signal.aborted||!replay.dialog.open)return;
+  }else if(!fromPicker&&document.querySelector('dialog[open]'))return;
 
   const sourceLevel=preview?chunk.file.split('-')[0]:level,previewLevel=preview?level:undefined;
   const values=[...record.givens].map(Number);
   const board=Sudoku.validate({values,givens:values});
   if(fillNotes)board.notes=board.values.map((_,i)=>Sudoku.candidates(board.values,i));
   if(fromPicker)dialog.close();
+  replay?.dialog.close();
   let accepted=false;
   replace(board,isDaily?'Wczytano dzisiejszą łamigłówkę. Miłego rozwiązywania!':'Wczytano sudoku z biblioteki. Miłego rozwiązywania!',()=>{
    if(accepted)return;
@@ -183,8 +206,10 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
    persist();
    if(preview)root.SudokuTechniqueRewards?.begin?.({...record,previewLevel});
    if(!isolated)root.SudokuProgress?.begin({...record,level:sourceLevel,techniqueLevel:previewLevel},dailyDate);
-  },fromPicker?pickerOpener:quickStart,{id:record.id,level});
+  },replay?.opener??(fromPicker?pickerOpener:quickStart),{id:record.id,level});
+  return true;
  }catch{
+  if(replay)return false;
   if(request!==epoch||(fromPicker&&!dialog.open))return;
   const error='Nie udało się wczytać planszy. Spróbuj ponownie; obecne sudoku pozostaje bez zmian.';
   if(!fromPicker){
@@ -196,9 +221,10 @@ async function loadPuzzle(isDaily,level=selectedLevel()){
   if(request===epoch)setBusy(false);
  }
 }
+api.replay=(id,source)=>loadPuzzle({level:puzzleLevels?.get(id),replay:{id,...source}});
 api.restart=()=>{if(!current)return;if(preview)root.SudokuTechniqueRewards?.begin?.({...current,previewLevel:current.previewLevel});if(!isolated)root.SudokuProgress?.begin({...current,techniqueLevel:current.previewLevel},current.dailyDate||null);return timedPuzzle(current);};
 api.hintOptions=()=>preview&&current?.previewLevel?{maxTier:previewLevels.find(l=>l.id===current.previewLevel)?.tier}:{};
-start.onclick=()=>loadPuzzle(false);daily.onclick=()=>loadPuzzle(true);
+start.onclick=()=>loadPuzzle();daily.onclick=()=>loadPuzzle({isDaily:true});
 if(!state.givens&&recent.has(initial.values.join(''))&&matchesGivens(initial.values.join(''),state.values)){state.givens=[...initial.values];initial.givens=[...initial.values];save();render();}
 api.onRender(initial.values.join(''),state.values.every(Boolean)&&!Sudoku.conflicts(state.values).some(Boolean),state.values);
 if(preview&&current)getManifest().catch(()=>{});

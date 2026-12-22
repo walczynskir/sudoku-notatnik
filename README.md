@@ -34,7 +34,7 @@ Od wersji 1.50.3 pomiar, pauzę i wznowienie obsługuje wspólny moduł `game-cl
 
 Licznik przy planszy mierzy czas od wczytania łamigłówki albo od pierwszej cyfry na pustej planszy. Pomiar zatrzymuje się po poprawnym rozwiązaniu, po ukryciu karty i po jej zamknięciu. Przycisk obok licznika wstrzymuje pomiar i zasłania planszę. Ponowne naciśnięcie odkrywa planszę i wznawia pomiar od zapisanego czasu. Starsza, rozpoczęta plansza pokazuje czas od wznowienia.
 
-W „Moich postępach” są ostatni wynik z informacją o użytych narzędziach oraz rekordy bez pomocy według poziomu. Dla każdej planszy z biblioteki, w tym łamigłówki dnia, zapisujemy najlepszy pełny czas bez automatycznych kandydatów, automatycznego wpisywania cyfr, podpowiedzi techniki i oznaczania błędów. Ręczne notatki są dozwolone. Zasady zdobywania plakietek opisano w [dokumentacji poziomów](docs/POZIOMY-PODGLAD.md).
+W „Moich postępach” są ostatni wynik z informacją o użytych narzędziach oraz rekordy bez pomocy według poziomu. Dla każdej planszy z biblioteki, w tym łamigłówki dnia, zapisujemy najlepszy pełny czas bez automatycznych kandydatów, automatycznego wpisywania cyfr, podpowiedzi techniki i oznaczania błędów. Ręczne notatki są dozwolone. W sekcji „Ukończone łamigłówki” możesz filtrować plansze według poziomu, sprawdzić datę pierwszego ukończenia i rekord oraz rozpocząć ponowną próbę. Zasady zdobywania plakietek opisano w [dokumentacji poziomów](docs/POZIOMY-PODGLAD.md).
 
 ## Uruchomienie lokalne
 
