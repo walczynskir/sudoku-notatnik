@@ -1,3 +1,7 @@
+## 1.50.4
+
+- Opisy pod ⓘ rozwijają się po kliknięciu lub dotknięciu i zachowują wysokość okna.
+
 ## 1.50.3
 
 - Wspólny zegar Games Chest UI z przyciskiem pauzy i wznowienia. Zachowano rozpoczęte próby, rekordy bez pomocy i zasady pomiaru.
