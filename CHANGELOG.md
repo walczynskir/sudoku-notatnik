@@ -1,3 +1,7 @@
+## 1.51.2
+
+- Po aktualizacji gra wczytuje style i skrypty interfejsu z adresów przypisanych do wydania biblioteki UI.
+
 ## 1.51.1
 
 - Filtr poziomu w historii ukończonych łamigłówek pokazuje wszystkie opcje jako przyciski radiowe.
