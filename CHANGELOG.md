@@ -1,3 +1,7 @@
+## 1.52.2
+
+- Ujednolicono ukraińskie wskazówki i opisy ustawień. Ujednolicono nazwy gier w menu „Inne gry” także przy pierwszym otwarciu offline.
+
 ## 1.52.1
 
 - Ujednolicono język etykiet dostępności przy wyborze języka i otwieraniu Ustawień.
