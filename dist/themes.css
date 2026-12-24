@@ -6,7 +6,7 @@
 [data-theme="ink"] .brand,[data-theme="ink"] h1,[data-theme="ink"] h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.5px}
 [data-theme="ink"] .brand{font-weight:700}
 [data-theme="ink"] .brand-sub,[data-theme="ink"] .eyebrow,[data-theme="ink"] .help,[data-theme="ink"] #status,[data-theme="ink"] footer,[data-theme="ink"] #app-version,[data-theme="ink"] .board-bottom,[data-theme="ink"] .text-button{color:var(--muted)}
-[data-theme="ink"] header{border-color:var(--line)}
+[data-theme="ink"] header:where(:not([data-gc-game-header], .gc-game-header)){border-color:var(--line)}
 [data-theme="ink"] button,[data-theme="ink"] dialog,[data-theme="ink"] .card,[data-theme="ink"] .play-launch,[data-theme="ink"] .quick-toolbar,[data-theme="ink"] .toolbar-dropdown,[data-theme="ink"] .segmented,[data-theme="ink"] .language-picker select{border-radius:3px}
 [data-theme="ink"] .card,[data-theme="ink"] dialog,[data-theme="ink"] .toolbar-dropdown,[data-theme="ink"] .quick-toolbar>button,[data-theme="ink"] .quick-toolbar summary{background:var(--paper);border-color:var(--line)}
 [data-theme="ink"] .card{box-shadow:none;border-top:2px solid #a59c8a}
@@ -196,7 +196,7 @@
 
 :where([data-theme="sage"], [data-theme="herbal"]) :is(.card, dialog) { background-color: var(--paper); }
 :where([data-theme="sage"], [data-theme="herbal"]) .cell { --cell-paper: var(--paper); }
-[data-theme="ink"] :is(header, .quick-toolbar, .game-actions) :is(button:not(.primary), summary, select):not(:disabled) {
+[data-theme="ink"] :is(header:where(:not([data-gc-game-header], .gc-game-header)), .quick-toolbar, .game-actions) :is(button:not(.primary), summary, select):not(:disabled) {
   border-color: var(--palette-control-line);
 }
 
@@ -219,17 +219,6 @@
   border-radius: 1rem;
   opacity: .8;
   pointer-events: none;
-}
-
-:root[data-scenic-reward] #play-launch button.secondary {
-  background-color: var(--paper);
-  color: var(--ink);
-}
-
-:root[data-scenic-reward] #play-launch button:disabled {
-  background-color: var(--paper);
-  color: var(--muted);
-  opacity: 1;
 }
 
 :root[data-scenic-reward] .sudoku-fullscreen .sudoku-scenery {

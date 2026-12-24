@@ -1,11 +1,11 @@
 /* Mandarynka: a separate orange-and-white variant inspired by the supplied habit-app reference. */
 :root[data-theme="tangerine"]{--bg:var(--palette-bg);--ink:var(--palette-ink);--muted:var(--palette-muted);--green:var(--palette-accent);--line:var(--palette-line);--accent:var(--palette-wash);--tangerine-orange:#ffab00;--tangerine-amber:#ffab00}
 [data-theme="tangerine"] body{background:var(--bg);color:#30291f}
-[data-theme="tangerine"] header{background:#ffab00;border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #a36b0015}
-[data-theme="tangerine"] .brand,[data-theme="tangerine"] .logo,[data-theme="tangerine"] .header-text-size{color:#30291f}
+[data-theme="tangerine"] header:where(:not([data-gc-game-header], .gc-game-header)){background:#ffab00;border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #a36b0015}
+[data-theme="tangerine"] .brand,[data-theme="tangerine"] .logo,[data-theme="tangerine"] .header-text-size:where(:not(.gc-game-header *)){color:#30291f}
 [data-theme="tangerine"] .forma-preview{color:#493a20;border-color:#6e4b0033}
-[data-theme="tangerine"] .header-preferences select{background:var(--palette-paper);color:#493a20;border-color:#fff;border-radius:12px;font-weight:600}
-[data-theme="tangerine"] .header-text-size input{accent-color:#9b4f00}
+[data-theme="tangerine"] .header-preferences select:where(:not(.gc-game-header *)){background:var(--palette-paper);color:#493a20;border-color:#fff;border-radius:12px;font-weight:600}
+[data-theme="tangerine"] .header-text-size input:where(:not(.gc-game-header *)){accent-color:#9b4f00}
 [data-theme="tangerine"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
 [data-theme="tangerine"] .board-panel{background:var(--palette-paper);border:1px solid #ece2cd;box-shadow:0 8px 26px #7555000a}
 [data-theme="tangerine"] button:not(.cell){background:var(--palette-paper);color:#493a20;font-weight:600}

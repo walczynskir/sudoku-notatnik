@@ -1,11 +1,11 @@
 /* Energia: vivid app surfaces inspired by the supplied mobile UI references. */
 :root[data-theme="energy"]{--bg:var(--palette-bg);--ink:var(--palette-ink);--muted:var(--palette-muted);--green:var(--palette-accent);--line:var(--palette-line);--accent:var(--palette-wash);--energy-purple:#6235c3;--energy-amber:#ffb800}
 [data-theme="energy"] body{background:var(--bg);color:#302441}
-[data-theme="energy"] header{background:linear-gradient(110deg,#7134cf 0%,#a42ba8 65%,#c7288b 100%);border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #6235c31a}
-[data-theme="energy"] .brand,[data-theme="energy"] .logo,[data-theme="energy"] .header-text-size{color:#fff}
+[data-theme="energy"] header:where(:not([data-gc-game-header], .gc-game-header)){background:linear-gradient(110deg,#7134cf 0%,#a42ba8 65%,#c7288b 100%);border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #6235c31a}
+[data-theme="energy"] .brand,[data-theme="energy"] .logo,[data-theme="energy"] .header-text-size:where(:not(.gc-game-header *)){color:#fff}
 [data-theme="energy"] .forma-preview{color:#fff;border-color:#ffffff66}
-[data-theme="energy"] .header-preferences select{background:var(--palette-paper);color:#48227e;border-color:#fff;border-radius:12px;font-weight:600}
-[data-theme="energy"] .header-text-size input{accent-color:#ffb800}
+[data-theme="energy"] .header-preferences select:where(:not(.gc-game-header *)){background:var(--palette-paper);color:#48227e;border-color:#fff;border-radius:12px;font-weight:600}
+[data-theme="energy"] .header-text-size input:where(:not(.gc-game-header *)){accent-color:#ffb800}
 [data-theme="energy"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
 [data-theme="energy"] .board-panel{background:var(--palette-paper);border:1px solid #e3daf2;box-shadow:0 8px 26px #49217c0a}
 [data-theme="energy"] button:not(.cell){background:var(--palette-paper);color:#48227e;font-weight:600}

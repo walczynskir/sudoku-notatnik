@@ -1,3 +1,7 @@
+## 1.52.3
+
+- Belka w pionowym pełnym ekranie i pola wspólnego nagłówka korzystają z palety biblioteki.
+
 ## 1.52.2
 
 - Ujednolicono ukraińskie wskazówki i opisy ustawień. Ujednolicono nazwy gier w menu „Inne gry” także przy pierwszym otwarciu offline.

@@ -40,7 +40,7 @@
     color: var(--ink);
     border-color: var(--line);
   }
-  & :is(button:not(.cell), summary, select, textarea, input[type="number"]) {
+  & :is(button:not(.cell), summary, select, textarea, input[type="number"]):where(:not(.gc-game-header *, .gc-game-toolbar *)) {
     background-color: var(--palette-paper);
     color: var(--ink);
     border-color: var(--line);

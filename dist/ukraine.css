@@ -1,11 +1,11 @@
 /* Ukraina: blue and yellow accents with a quiet white puzzle surface. */
 :root[data-theme="ukraine"]{--bg:var(--palette-bg);--ink:var(--palette-ink);--muted:var(--palette-muted);--green:var(--palette-accent);--line:var(--palette-line);--accent:var(--palette-wash);--paper:var(--palette-paper);--ukraine-orange:var(--palette-accent);--ukraine-amber:var(--palette-accent)}
 [data-theme="ukraine"] body{background:var(--palette-bg);color:var(--palette-ink)}
-[data-theme="ukraine"] header{background:var(--palette-accent);border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #0755a108}
-[data-theme="ukraine"] .brand,[data-theme="ukraine"] .logo,[data-theme="ukraine"] .header-text-size{color:var(--palette-ink)}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)){background:var(--palette-accent);border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #0755a108}
+[data-theme="ukraine"] .brand,[data-theme="ukraine"] .logo,[data-theme="ukraine"] .header-text-size:where(:not(.gc-game-header *)){color:var(--palette-ink)}
 [data-theme="ukraine"] .forma-preview{color:var(--palette-ink);border-color:#0755a133}
-[data-theme="ukraine"] .header-preferences select{background:var(--palette-paper);color:var(--palette-ink);border-color:#fff;border-radius:12px;font-weight:600}
-[data-theme="ukraine"] .header-text-size input{accent-color:var(--palette-accent)}
+[data-theme="ukraine"] .header-preferences select:where(:not(.gc-game-header *)){background:var(--palette-paper);color:var(--palette-ink);border-color:#fff;border-radius:12px;font-weight:600}
+[data-theme="ukraine"] .header-text-size input:where(:not(.gc-game-header *)){accent-color:var(--palette-accent)}
 [data-theme="ukraine"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
 [data-theme="ukraine"] .board-panel{background:var(--palette-paper);border:1px solid var(--palette-line);box-shadow:0 8px 26px #102c4a05}
 [data-theme="ukraine"] button:not(.cell){background:var(--palette-paper);color:var(--palette-ink);font-weight:600}
@@ -82,11 +82,11 @@
 }
 @media(max-width:360px){[data-theme="ukraine"] .quick-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-[data-theme="ukraine"] header{background:var(--palette-paper);border-bottom:1px solid var(--palette-line);box-shadow:none}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)){background:var(--palette-paper);border-bottom:1px solid var(--palette-line);box-shadow:none}
 [data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active{color:#fff}
 [data-theme="ukraine"] .board-panel,[data-theme="ukraine"] .card{box-shadow:none}
 
-[data-theme="ukraine"] header{background:var(--palette-accent);border-bottom:8px solid var(--palette-primary-bg)}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)){background:var(--palette-accent);border-bottom:8px solid var(--palette-primary-bg)}
 [data-theme="ukraine"] .cell.selected{background:#ffe66b;box-shadow:inset 0 0 0 2px #775600}
 [data-theme="ukraine"] .cell.hint-source{background:#d9ecff;box-shadow:inset 0 0 0 2px #1765ad}
 [data-theme="ukraine"] .solved-banner{background:var(--palette-wash);border-color:var(--palette-accent);color:var(--palette-ink)}
@@ -95,11 +95,11 @@
 [data-theme="ukraine"] .quick-toolbar>button,[data-theme="ukraine"] .quick-toolbar summary{white-space:normal;overflow-wrap:anywhere;min-width:0;padding-inline:5px}
 
 /* Flag colours belong to navigation and actions; the puzzle stays neutral. */
-[data-theme="ukraine"] header :is(.brand,.logo,.header-text-size,.local,.forma-preview){color:#fff}
-[data-theme="ukraine"] header .header-text-size input{accent-color:var(--palette-primary-bg)}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)) :is(.brand,.logo,.header-text-size,.local,.forma-preview){color:#fff}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)) .header-text-size input{accent-color:var(--palette-primary-bg)}
 [data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active{background:var(--palette-primary-bg);border-color:var(--palette-primary-border);color:var(--palette-ink)}
 [data-theme="ukraine"] button.primary:hover,[data-theme="ukraine"] .quick-toolbar #open-library:hover{background:#ffe66b}
 [data-theme="ukraine"] :is(.goal-meter,.collection-meter,.collection-launch-meter,.badge-card progress){accent-color:var(--palette-primary-bg)}
 [data-theme="ukraine"] progress::-webkit-progress-value{background:var(--palette-primary-bg)}
 [data-theme="ukraine"] progress::-moz-progress-bar{background:var(--palette-primary-bg)}
-[data-theme="ukraine"] header :is(button,select):focus-visible{outline-color:var(--palette-primary-bg)}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)) :is(button,select):focus-visible{outline-color:var(--palette-primary-bg)}
