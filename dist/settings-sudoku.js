@@ -7,6 +7,9 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
  const error=get('settings-save-error');
  const status=get('preferences-status');
  function renderSettings(){
+  const title=settings.render(document.documentElement.lang);
+  button.title=title;
+  button.querySelector('[data-gc-toolbar-label]').textContent=title;
   const strings=settingsDialogStrings[document.documentElement.lang]||settingsDialogStrings.en;
   for(const [id,key] of [['settings-autosave','autosave'],['settings-display-heading','display'],['settings-save-error-text','error'],['settings-save-retry','retry']]){
    if(get(id).textContent!==strings[key])get(id).textContent=strings[key];
@@ -41,7 +44,6 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
   onOpen:()=>{
    globalThis.SudokuPreferences.prepare();
    renderSettings();
-   settings.render(document.documentElement.lang);
    dialog.querySelector('.settings-body').scrollTop=0;
   }
  });

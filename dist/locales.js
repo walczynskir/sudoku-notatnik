@@ -1,4 +1,5 @@
 (function(root){const catalog={
+  "Język": ["Language", "Idioma", "Sprache", "语言", "भाषा", "Langue", "اللغة", "Lingua", "Мова"],
   "Wszystkie poziomy": ["All levels", "Todos los niveles", "Alle Stufen", "所有难度", "सभी स्तर", "Tous les niveaux", "كل المستويات", "Tutti i livelli", "Усі рівні"],
   "Spróbuj ponownie": ["Try again", "Volver a intentar", "Erneut versuchen", "重试", "फिर कोशिश करें", "Réessayer", "حاول مجددًا", "Riprova", "Спробувати ще раз"],
   "Pokaż więcej": ["Show more", "Mostrar más", "Mehr anzeigen", "显示更多", "और दिखाएँ", "Afficher plus", "عرض المزيد", "Mostra altro", "Показати ще"],

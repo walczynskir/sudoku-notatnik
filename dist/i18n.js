@@ -38,13 +38,14 @@ function translateNode(node){
  originalText.set(node,{source,translated});if(value!==translated)node.nodeValue=translated;
 }
 function translateElement(el){
- if(el.closest('#language-select, '+localizedGallery))return;
+ if(el.closest('#open-preferences, #language-select, '+localizedGallery))return;
  let stored=originalAttributes.get(el);if(!stored){stored={};originalAttributes.set(el,stored);}
  for(const attr of ['aria-label','title','placeholder']){if(!el.hasAttribute(attr))continue;const value=el.getAttribute(attr),old=stored[attr],source=old&&old.translated===value?old.source:value,translated=text(source);stored[attr]={source,translated};if(value!==translated)el.setAttribute(attr,translated);}
 }
 function apply(){
  const html=document.documentElement;
  const direction=language==='ar'?'rtl':'ltr';
+ if(select && select.getAttribute('aria-label')!==text('Język'))select.setAttribute('aria-label',text('Język'));
  if(html.lang!==language)html.lang=language;
  if(html.dir!==direction)html.dir=direction;
  const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode())translateNode(node);

@@ -1,3 +1,7 @@
+## 1.52.1
+
+- Ujednolicono język etykiet dostępności przy wyborze języka i otwieraniu Ustawień.
+
 ## 1.52.0
 
 - Belka gry w pełnym ekranie domyślnie chowa się w poziomie. Przycisk ☰ udostępnia akcje gry. Widoczność belki można zmienić w Ustawieniach.
