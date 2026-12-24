@@ -1,3 +1,7 @@
+## 1.52.4
+
+- Przypięta belka w pionowym pełnym ekranie pokazuje kolor każdego przycisku na tle motywu gry.
+
 ## 1.52.3
 
 - Belka w pionowym pełnym ekranie i pola wspólnego nagłówka korzystają z palety biblioteki.
