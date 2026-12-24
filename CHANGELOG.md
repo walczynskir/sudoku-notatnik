@@ -1,3 +1,7 @@
+## 1.52.0
+
+- Belka gry w pełnym ekranie domyślnie chowa się w poziomie. Przycisk ☰ udostępnia akcje gry. Widoczność belki można zmienić w Ustawieniach.
+
 ## 1.51.2
 
 - Po aktualizacji gra wczytuje style i skrypty interfejsu z adresów przypisanych do wydania biblioteki UI.

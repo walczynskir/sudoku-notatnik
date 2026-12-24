@@ -1,4 +1,4 @@
-import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.15.0-85c30b876e3b';
+import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/shared-settings.js?v=1.18.0-3e01e762e8a9';
 /* Shared settings presentation; Sudoku keeps its existing controllers and keys. */
 (() => {
  const localStorage=globalThis.SudokuBackupStorage?.storage||globalThis.localStorage;
@@ -12,7 +12,7 @@ import { bindSettingsInfo, mountSettingsDialog } from './vendor/games-chest-ui/s
    if(get(id).textContent!==strings[key])get(id).textContent=strings[key];
   }
   for(const node of dialog.querySelectorAll('[data-setting-applies]'))node.textContent=strings[node.dataset.settingApplies];
-  for(const button of dialog.querySelectorAll('.setting-info')){
+  for(const button of dialog.querySelectorAll('.setting-item:not([data-gc-settings-toolbar] *) .setting-info')){
    const name=button.closest('.setting-item').querySelector('.setting-name').textContent;
    const label=strings.about+name;if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);
   }
