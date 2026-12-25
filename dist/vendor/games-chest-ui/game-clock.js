@@ -120,6 +120,7 @@ export function mountGameClock(host, {
     }
     const ms = attempt?.ms ?? 0;
     value.textContent = formatGameTime(ms);
+    value.toggleAttribute('data-partial', !!attempt?.partial);
     value.dateTime = 'PT' + Math.floor(ms / 1000) + 'S';
     if (timer.running) tick = win.setTimeout(paintTime, 1000 - ms % 1000);
   }
@@ -173,6 +174,37 @@ export function mountGameClock(host, {
       mask(false);
       host.replaceChildren();
       host.classList.remove('gc-game-clock');
+    },
+  };
+}
+
+// Keep the timer outside the inert card area, even with display:contents seats.
+export function mountSolitaireClock(panel, options = {}) {
+  const host = panel.ownerDocument.createElement('div');
+  const meter = panel.querySelector(':scope > .gc-solitaire-panel__progress');
+  const play = panel.querySelector(':scope > .gc-solitaire-panel__play');
+  (meter ?? panel).append(host);
+  const clock = mountGameClock(host, { ...options, cover: play });
+  const destroy = clock.destroy;
+  clock.destroy = () => { destroy(); host.remove(); };
+  return clock;
+}
+
+// A background tab must never overwrite a newer move in another tab.
+// Games own normal writes, checkpoints update only the timing field.
+export function createClockStore(key, storage = () => localStorage) {
+  let lastWrite;
+  function write(game, timing) {
+    const next = JSON.stringify({ ...game, timing });
+    storage().setItem(key, next);
+    lastWrite = next;
+  }
+  return {
+    write,
+    checkpoint(timing) {
+      if (!lastWrite || storage().getItem(key) !== lastWrite) return false;
+      write(JSON.parse(lastWrite), timing);
+      return true;
     },
   };
 }

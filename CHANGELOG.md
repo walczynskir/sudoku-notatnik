@@ -1,3 +1,7 @@
+## 1.52.5
+
+- Przycisk aktualizacji pokazuje postęp. Po wolnym pobieraniu gra sama otwiera nową wersję. W razie błędu możesz ponowić próbę.
+
 ## 1.52.4
 
 - Przypięta belka w pionowym pełnym ekranie pokazuje kolor każdego przycisku na tle motywu gry.
