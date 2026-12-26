@@ -1,3 +1,7 @@
+## 1.55.0
+
+- Pięć szybkich dotknięć numeru wersji w stopce pozwala sprawdzić aktualizację i uruchomić grę ponownie z gotowym wydaniem. Automatyczne aktualizacje nadal działają w tle.
+
 ## 1.54.0
 
 - Gra pobiera aktualizacje w tle. Po zamknięciu wszystkich kart gry kolejne uruchomienie wczyta gotowe wydanie i zapis partii. Powrót z tła nie przerywa gry.
