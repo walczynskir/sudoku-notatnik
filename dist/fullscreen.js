@@ -1,4 +1,4 @@
-import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.22.0-f903801fd7fa';
+import { bindGamePageFullscreen } from './vendor/games-chest-ui/game-page.js?v=1.27.1-267c01a4ce05';
 (() => {
   const button = document.getElementById('fullscreen');
   const root = document.documentElement;

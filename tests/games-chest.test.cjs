@@ -27,6 +27,7 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
       getAttribute() { return null; },
       toggleAttribute() {},
       contains() { return false; },
+      before() {},
       querySelector(selector) {
         if (selector === ':scope > .game-picker-header') return null;
         if (!selectors.has(selector)) selectors.set(selector, element());
@@ -52,7 +53,7 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
   }));
   vm.runInNewContext(readFileSync(require.resolve('../dist/vendor/games-chest-ui/games-chest-menu.js'), 'utf8'), {
     document, URL, URLSearchParams, Event, performance,
-    GamesChestDialogWindow: { mount: () => ({ close: element(), render() {} }) },
+    GamesChestDialogWindow: { mount: () => ({ body: element(), close: element(), render() {} }) },
     indexedDB: { open() { throw new Error('Storage unavailable'); } },
     window: { addEventListener() {} },
     navigator: { onLine: false },
