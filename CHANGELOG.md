@@ -1,3 +1,7 @@
+## 1.56.0
+
+- W pełnym ekranie gra domyślnie utrzymuje włączony ekran na obsługiwanych urządzeniach. Możesz to wyłączyć w Ustawieniach.
+
 ## 1.55.1
 
 - Ikony pauzy i wznowienia przy zegarze są mniejsze i bez ramki. Pole dotykowe nadal ma 44 × 44 px.

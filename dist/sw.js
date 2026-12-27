@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.55.1';
+const cacheName = cachePrefix + '1.56.0';
 const scope = self.registration.scope;
 const assetNames = [
 
@@ -114,6 +114,7 @@ const assetNames = [
   "vendor/games-chest-ui/copper-portrait.webp",
   "vendor/games-chest-ui/copper-table.webp",
   "vendor/games-chest-ui/pwa-manifest.js",
+  "vendor/games-chest-ui/pwa-identity.js",
   "vendor/games-chest-ui/game-install.js",
   "vendor/games-chest-ui/game-update.js",
   "vendor/games-chest-ui/game-update.css",
