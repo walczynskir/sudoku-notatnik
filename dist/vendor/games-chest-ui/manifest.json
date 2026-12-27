@@ -1,8 +1,8 @@
 {
   "format": 1,
   "package": "@games-chest/ui",
-  "version": "1.31.0",
-  "revision": "b7191fcdcd105b954c9bba8be8c2823329d23c25",
+  "version": "1.31.1",
+  "revision": "495343508075acea4446da6616ee1bef78dbe7b5",
   "game": "sudoku-notatnik",
   "modules": [
     "backup",
@@ -77,7 +77,7 @@
     "classic-control-borders.css": "f5f974938624ef25d3cf49ab500fd168e61b898b52b46e8a45c26daaf2e83427",
     "shared-palettes.css": "08ddc31ccd5cc89285e52f1f0cde49efc3e2c535770ef4414048b590d4dbe914",
     "game-clock.js": "dd4899d60b6fa4d15e6b7afb7dcf224798ab88fc4c345f6e13ff6e0de29dcd35",
-    "game-clock.css": "b54c339ebef2abd5abbd9dc744a8eb629a7e22ae3df088820294f2b83644367b",
+    "game-clock.css": "e866a2ac85c3fbaf43dca5fae3d11c734cbfba2f27d2a80ba76af47c06cfccbc",
     "game-panel.css": "80e2d056df299c714715dfd0a2315929347333ca2f3df4c80e0fdf7b225f70d0",
     "game-header.css": "9dd97e7e4d41a88e93efe5b23f1650ddac421207b311d8691b612342fd073b60",
     "game-header.js": "7a257db7ee1af3ab211205bd3630443c3b38f961d583b450d0b7013d591e4dec",
