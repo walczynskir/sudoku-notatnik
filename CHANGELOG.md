@@ -1,3 +1,7 @@
+## 1.57.0
+
+- Nowa ikona gry w nagłówku, na karcie przeglądarki i przy instalacji na iOS i Androidzie. W oknie „Inne gry” dostępny jest pełny zestaw ikon także bez sieci.
+
 ## 1.56.1
 
 - Strzałka ↓ w oknie pozwala przewinąć treść i znika po dotarciu do końca.

@@ -1,4 +1,4 @@
-import { mountGameClock, formatGameTime } from './vendor/games-chest-ui/game-clock.js?v=1.35.0-2e72a23fcfcb';
+import { mountGameClock, formatGameTime } from './vendor/games-chest-ui/game-clock.js?v=1.38.0-8b713c00dcc4';
 
 // Keep the original flat Sudoku save format. The clock owns all elapsed time
 // and pause state. Sudoku owns the puzzle identity and use of assistance.
