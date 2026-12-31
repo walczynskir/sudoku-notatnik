@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 const html = readFileSync(require.resolve('../dist/index.html'), 'utf8');
 
-test('the game picker retains the Games Chest link and the Sudoku analytics tag', () => {
+test('the game picker loads the shared catalog and retains the Sudoku analytics tag', () => {
   assert.match(html, /<dialog id="game-picker" translate="no"><\/dialog>/);
   assert.match(html, /src="vendor\/games-chest-ui\/games-chest-menu\.js\?v=[^"]+" data-game="sudoku"/);
   const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
@@ -17,6 +17,7 @@ test('the game picker retains the Games Chest link and the Sudoku analytics tag'
 });
 
 test('one picker grid omits Sudoku and puts recent games first', async () => {
+  let legacyLink = { remove() { legacyLink = null; } };
   function element() {
     const children = [];
     const selectors = new Map();
@@ -29,6 +30,7 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
       contains() { return false; },
       before() {},
       querySelector(selector) {
+        if (selector === '.all-games') return legacyLink;
         if (selector === ':scope > .game-picker-header') return null;
         if (!selectors.has(selector)) selectors.set(selector, element());
         return selectors.get(selector);
@@ -71,8 +73,6 @@ test('one picker grid omits Sudoku and puts recent games first', async () => {
     const id = new URL(link.href).pathname.slice(1);
     assert.equal(link.children[1].textContent, id === 'piec-w-rzedzie' ? 'Gomoku' : 'Gra ' + id);
   }
-  const allGames = picker.querySelector('.all-games');
-  assert.equal(allGames.textContent, 'Wszystkie gry');
-  assert.equal(allGames.href, 'https://games-chest.com/');
-  assert.equal(allGames.target, undefined);
+  assert.equal(picker.querySelector('.all-games'), null);
+  assert.deepEqual(picker.children, [picker.querySelector('#game-picker-list')]);
 });
