@@ -365,6 +365,9 @@ dialog.querySelector('.goal-summary').textContent=w.complete?`🏆 Cel zrealizow
 function setDaily(target){if(!tracker.setDailyGoal(target)){dialog.querySelector('.goal-error').textContent='Wpisz liczbę całkowitą od 1 do 99.';return false;}dialog.querySelector('.goal-error').textContent='';persist();announceBadges();paint();document.dispatchEvent(new Event('sudoku-goal-change'));return true;}
 dialog.querySelector('#daily-goal').onchange=event=>{if(event.target.value==='custom'){dialog.querySelector('.custom-goal-label').hidden=false;const input=dialog.querySelector('#custom-daily-goal');input.hidden=false;input.value=String(tracker.daily().target||3);input.focus();return;}setDaily(Number(event.target.value));};
 dialog.querySelector('#custom-daily-goal').onchange=event=>{const n=Number(event.target.value);if(n<1){dialog.querySelector('.goal-error').textContent='Wpisz liczbę całkowitą od 1 do 99.';return;}setDaily(n);};
+root.GamesChestCoins?.configure({
+ rules:()=>root.SudokuDifficulty.levels.map(({id,label},i)=>[root.SudokuLibrary?.levelNames?.[id]||label,[75,100,150,200,250,300][i]])
+});
 persist();paintLaunch();
 let displayedDay=dateKey();function refreshDay(){if(displayedDay===dateKey())return;displayedDay=dateKey();tracker.setDailyGoal(tracker.daily().target);persist();paintLaunch();if(dialog.open)paint();}document.addEventListener('visibilitychange',refreshDay);setInterval(refreshDay,60000);
 document.addEventListener('sudoku-language-change',()=>{if(dialog.open){const custom=dialog.querySelector('#daily-goal').value==='custom',draft=dialog.querySelector('#custom-daily-goal').value;paint();if(completedHistory.open&&!historyLevel.disabled&&!replayRequest)paintHistory();if(custom){dialog.querySelector('#daily-goal').value='custom';dialog.querySelector('.custom-goal-label').hidden=false;dialog.querySelector('#custom-daily-goal').hidden=false;dialog.querySelector('#custom-daily-goal').value=draft;}}else paintLaunch();});

@@ -1,3 +1,8 @@
+## 1.58.0
+
+- W oknie „Moje postępy” znajdziesz saldo Chest Coins (GC), zasady i pięć ostatnich operacji. Pierwsze rozwiązanie planszy z biblioteki daje od 75 do 300 GC zależnie od poziomu (75, 100, 150, 200, 250 lub 300).
+- Ramka „Szmaragd” kosztuje 500 GC, a „Północ” 1500 GC.
+
 ## 1.57.0
 
 - Nowa ikona gry w nagłówku, na karcie przeglądarki i przy instalacji na iOS i Androidzie. W oknie „Inne gry” dostępny jest pełny zestaw ikon także bez sieci.

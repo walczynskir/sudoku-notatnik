@@ -105,3 +105,9 @@ Gotowa gra w `dist/` zawiera galerię, palety i ilustracje z pakietu `@games-che
 ### Test zegara
 
 Po instalacji zależności i przeglądarek uruchom `npm run test:clock -- chromium` oraz `npm run test:clock -- webkit`. Dla lokalnego Chrome ustaw `GC_BROWSER_CHANNEL=chrome` tylko przy pierwszym poleceniu. Zmienna `SUDOKU_PREVIOUS_DIST` może wskazywać katalog `dist` poprzedniego wydania, aby rozpocząć i wstrzymać partię w starszej wersji. Test wznawia ją w bieżącym wydaniu, sprawdza wyniki z pomocą i bez pomocy, A+, RTL, obrót, pełny ekran oraz powrót do ręcznie wpisywanej planszy bez połączenia z serwerem.
+
+## Chest Coins
+
+W oknie „Moje postępy” znajdziesz saldo Chest Coins (GC), zasady i pięć ostatnich operacji. Pierwsze rozwiązanie planszy z biblioteki daje od 75 do 300 GC zależnie od poziomu (75, 100, 150, 200, 250 lub 300).
+
+Ramka „Szmaragd” kosztuje 500 GC, a „Północ” 1500 GC. Saldo jest lokalne i oddzielne dla każdej gry. Monety działają offline. Odtworzenie kopii postępów nie przyznaje monet. Wyczyszczenie danych witryny może usunąć saldo.
