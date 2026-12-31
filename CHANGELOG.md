@@ -1,3 +1,7 @@
+## 1.59.0
+
+- „Inne gry” korzystają z nowych, sprawdzonych adresów również offline. Zachowano historię ostatnich gier i identyfikatory zapisów. Z poprzedniego adresu można skopiować zapis i portfel z potwierdzeniami.
+
 ## 1.58.0
 
 - W oknie „Moje postępy” znajdziesz saldo Chest Coins (GC), zasady i pięć ostatnich operacji. Pierwsze rozwiązanie planszy z biblioteki daje od 75 do 300 GC zależnie od poziomu (75, 100, 150, 200, 250 lub 300).

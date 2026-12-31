@@ -1,7 +1,7 @@
 {
   "name": "sudoku-notatnik",
   "private": true,
-  "version": "1.58.0",
+  "version": "1.59.0",
   "gamesChestUI": {
     "pageLayout": {
       "panelSelector": ".board-panel[data-gc-game-panel]",
@@ -34,7 +34,7 @@
     "build:offline": "node node_modules/@games-chest/ui/bin/game-ui.mjs build-offline"
   },
   "devDependencies": {
-    "@games-chest/ui": "github:walczynskir/games-chest-ui#f63d7ffc3d5a2f547d4ada03bb095ed6bfa503e3",
+    "@games-chest/ui": "github:walczynskir/games-chest-ui#504ced2603abdfd7ed6c0958058dc0accc4940e7",
     "playwright": "1.58.2"
   }
 }
