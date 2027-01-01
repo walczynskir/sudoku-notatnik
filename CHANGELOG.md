@@ -1,3 +1,7 @@
+## 1.61.1
+
+- Na Androidzie po przejściu z „Innych gier” można otworzyć instrukcję instalacji i skopiować adres gry również w oknie poprzedniej aplikacji.
+
 ## 1.61.0
 
 - W oknie „Inne gry” lista sięga do dolnej krawędzi. Pełny katalog gier pozostaje pod filtrem „Wszystkie”.
