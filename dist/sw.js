@@ -1,5 +1,5 @@
 const cachePrefix = 'sudoku-offline-';
-const cacheName = cachePrefix + '1.61.3';
+const cacheName = cachePrefix + '1.61.4';
 const scope = self.registration.scope;
 const assetNames = [
   "favicon-16.png", "favicon-32.png", "logo.svg", "maskable.svg",
